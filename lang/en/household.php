@@ -140,6 +140,7 @@ return [
         'kind' => [
             'music' => 'Music',
             'books' => 'Book',
+            'comics' => 'Comic',
             'audiobooks' => 'Audiobook',
             'podcasts' => 'Podcast',
         ],
@@ -159,6 +160,7 @@ return [
             'films-and-series' => 'Films & series',
             'music' => 'Music',
             'books' => 'Books',
+            'comics' => 'Comics',
             'audiobooks' => 'Audiobooks',
             'podcasts' => 'Podcasts',
         ],

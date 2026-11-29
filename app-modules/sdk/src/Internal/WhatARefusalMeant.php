@@ -192,6 +192,7 @@ final readonly class WhatARefusalMeant
         RefusalCode::NotHeld,
         RefusalCode::Unrecognised,
         RefusalCode::RegistryRefused,
+        RefusalCode::PullThrottled,
         RefusalCode::NothingToProve,
         RefusalCode::StrangerReplacing,
         RefusalCode::ProjectEdited,
@@ -263,6 +264,7 @@ final readonly class WhatARefusalMeant
         RefusalCode::AnotherReading,
         RefusalCode::ManifestUnkept,
         RefusalCode::VpnDeclined,
+        RefusalCode::MediaShared,
     ];
 
     /**
@@ -313,6 +315,7 @@ final readonly class WhatARefusalMeant
         RefusalCode::Unconforming,
         RefusalCode::KeyUnreadable,
         RefusalCode::UndeclaredForm,
+        RefusalCode::UnclaimedRecipe,
         RefusalCode::Occupied,
         RefusalCode::SchemeRefused,
         RefusalCode::AddressRefused,
