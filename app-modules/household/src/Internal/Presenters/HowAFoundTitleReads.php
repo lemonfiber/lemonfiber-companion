@@ -52,6 +52,9 @@ final readonly class HowAFoundTitleReads
     /** A title that is a book. */
     public const string BOOKS = 'household.search.kind.books';
 
+    /** A title that is a comic. */
+    public const string COMICS = 'household.search.kind.comics';
+
     /** A title that is an audiobook. */
     public const string AUDIOBOOKS = 'household.search.kind.audiobooks';
 
@@ -105,6 +108,7 @@ final readonly class HowAFoundTitleReads
             KindOfTitle::Series => Medium::Series->saidOnTheScreen(),
             KindOfTitle::Music => self::MUSIC,
             KindOfTitle::Books => self::BOOKS,
+            KindOfTitle::Comics => self::COMICS,
             KindOfTitle::Audiobooks => self::AUDIOBOOKS,
             KindOfTitle::Podcasts => self::PODCASTS,
         };

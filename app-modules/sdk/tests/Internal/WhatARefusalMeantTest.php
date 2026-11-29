@@ -268,7 +268,7 @@ it('reads only another run holding the stack as busy, of every code it knows', f
 it('answers a conflict that is not other work in the stack\'s own words', function (RefusalCode $code): void {
     expect($code->status())->toBe(409)
         ->and(WhatARefusalMeant::inItsOwnWords(refusedFor($code)))->toBe('The stack said no.');
-})->with([RefusalCode::ManifestUnkept, RefusalCode::VpnDeclined]);
+})->with([RefusalCode::ManifestUnkept, RefusalCode::VpnDeclined, RefusalCode::MediaShared]);
 
 it('reads a code it does not know by the status it came with, and never as other work holding the stack', function (): void {
     // A stack newer than this app can refuse with a code this build has no case

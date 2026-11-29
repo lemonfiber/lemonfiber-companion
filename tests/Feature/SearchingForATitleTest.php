@@ -201,11 +201,12 @@ it('opens a found title with the token its search vouched for it with, and with 
         ->and(theFoundPage($asking, rumours())->title()?->vouched()->vouches())->toBeFalse();
 });
 
-it('names music, books, audiobooks and podcasts by their own kind on the page', function (): void {
+it('names music, books, comics, audiobooks and podcasts by their own kind on the page', function (): void {
     $screen = theSearchTab(AStackThatFindsTitles::finding(WhatASearchFound::lastly(
         'What you ask for now waits for a yes.',
         AFoundTitle::listed('7', KindOfTitle::Music, 'Dune: Original Soundtrack', WhenItCameOut::in(2021), WhereAFoundTitleStands::Askable),
         AFoundTitle::listed('8', KindOfTitle::Books, 'Dune', WhenItCameOut::unstated(), WhereAFoundTitleStands::Here),
+        AFoundTitle::listed('11', KindOfTitle::Comics, 'Dune: House Atreides', WhenItCameOut::in(2020), WhereAFoundTitleStands::Here),
         AFoundTitle::listed('9', KindOfTitle::Audiobooks, 'Dune Messiah', WhenItCameOut::in(2007), WhereAFoundTitleStands::OnItsWay),
         AFoundTitle::listed('10', KindOfTitle::Podcasts, 'Dune Pod', WhenItCameOut::unstated(), WhereAFoundTitleStands::Askable),
     )));
@@ -215,6 +216,7 @@ it('names music, books, audiobooks and podcasts by their own kind on the page', 
     expect(WhatTheDeviceWouldDraw::by($screen)->said())->toContain(
         aSearchLine('household.search.line', ['year' => '2021', 'kind' => aSearchLine('household.search.kind.music'), 'stands' => aSearchLine('household.search.askable')]),
         aSearchLine('household.search.line_undated', ['kind' => aSearchLine('household.search.kind.books'), 'stands' => aSearchLine('household.search.already_here')]),
+        aSearchLine('household.search.line', ['year' => '2020', 'kind' => aSearchLine('household.search.kind.comics'), 'stands' => aSearchLine('household.search.already_here')]),
         aSearchLine('household.search.line', ['year' => '2007', 'kind' => aSearchLine('household.search.kind.audiobooks'), 'stands' => aSearchLine(Waiting::Getting->saidToTheMember())]),
         aSearchLine('household.search.line_undated', ['kind' => aSearchLine('household.search.kind.podcasts'), 'stands' => aSearchLine('household.search.askable')]),
     );

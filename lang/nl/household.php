@@ -134,6 +134,7 @@ return [
         'kind' => [
             'music' => 'Muziek',
             'books' => 'Boek',
+            'comics' => 'Strip',
             'audiobooks' => 'Luisterboek',
             'podcasts' => 'Podcast',
         ],
@@ -153,6 +154,7 @@ return [
             'films-and-series' => 'Films & series',
             'music' => 'Muziek',
             'books' => 'Boeken',
+            'comics' => 'Strips',
             'audiobooks' => 'Luisterboeken',
             'podcasts' => 'Podcasts',
         ],
