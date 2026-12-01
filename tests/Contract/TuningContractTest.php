@@ -392,9 +392,9 @@ it('sends the channel to open, and the stream to renew and to stop', function ()
     }
 
     expect($sent)->toBe([
-        ['/api/actions/tune', ['id' => 'c1', 'stream' => null, 'stop' => null]],
-        ['/api/actions/tune', ['id' => null, 'stream' => 's1', 'stop' => null]],
-        ['/api/actions/tune', ['id' => null, 'stream' => 's1', 'stop' => true]],
+        ['/api/actions/tune', ['device' => null, 'id' => 'c1', 'stream' => null, 'stop' => null]],
+        ['/api/actions/tune', ['device' => null, 'id' => null, 'stream' => 's1', 'stop' => null]],
+        ['/api/actions/tune', ['device' => null, 'id' => null, 'stream' => 's1', 'stop' => true]],
     ]);
 });
 
