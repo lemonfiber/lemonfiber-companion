@@ -604,14 +604,6 @@ final readonly class UnreadOnEnvelopesAToL
             'because' => 'The adapter that writes the configuration a moved service reads, once the move is taken. `N2-R31` asks a move in place to name the stack\'s own service and the plugin that would take its place, which are read; no `N` requirement asks it to name the adapter (`N1-R17`).',
         ],
         [
-            'path' => 'LifecycleEnvelope.moves[].approvals',
-            'because' => 'As `LifecycleEnvelope.installing[].approvals`: a move in place installs its plugin, and what it would be approved by is the same.',
-        ],
-        [
-            'path' => 'LifecycleEnvelope.moves[].taking',
-            'because' => 'As `LifecycleEnvelope.installing[].approvals`: the services a moved plugin has take a privileged shape are what those approvals would be given for.',
-        ],
-        [
             'path' => 'LifecycleEnvelope.networks_created',
             'because' => 'Every network of the project the engine held none of, created before a start or named by a rehearsal. No `N` requirement asks what a verb came to to name a network, for `LifecycleEnvelope.swept`\'s reason (`N1-R17`).',
         ],
@@ -926,14 +918,6 @@ final readonly class UnreadOnEnvelopesAToL
         [
             'path' => 'LifecycleEnvelope.installing[].offer',
             'because' => 'The name one part\'s install offer goes by. The report\'s own `offer` answers them all, and the web API\'s `up` takes no offer, so the phone gives no yes to it (`N2-R36`).',
-        ],
-        [
-            'path' => 'LifecycleEnvelope.installing[].approvals',
-            'because' => 'Each line a part\'s install would be approved by, and each service in it that takes a privileged shape with what the shape gives it (`ARCH-R475`). `N25-R11` asks the app to approve a shape for a plugin\'s own install and update, and no `N` requirement asks it of a start, a switch or an update of the stack. This app sends no approval in `approved`, so the stack refuses a start whose install takes a shape with nothing of the form written or started, and keeps a move that takes one on offer, naming the service and why (`N1-R17`).',
-        ],
-        [
-            'path' => 'LifecycleEnvelope.installing[].taking',
-            'because' => 'As `LifecycleEnvelope.installing[].approvals`: the services that take a privileged shape are what those approvals would be given for.',
         ],
     ];
 }

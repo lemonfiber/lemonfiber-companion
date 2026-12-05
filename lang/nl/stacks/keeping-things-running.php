@@ -156,6 +156,8 @@ return [
         'nothing_starts' => 'Er start niets',
         'nothing_kept' => 'Er blijft niets draaien',
         'stopped_with' => 'De opdracht die stopt wat erbuiten valt',
+        'installs_offline' => 'Wisselen installeert elk offline vanuit deze build, en daarna wisselen de forms. Een service extra toegang geven is voor elke service een aparte ja, en wisselen geeft die aan geen enkele.',
+        'installs_beyond_the_shapes' => 'Een van deze vraagt een goedkeuring naast de extra toegang hieronder, en die wordt in de terminal gegeven. Wissel daar.',
     ],
     'why_it_ended' => [
         'released' => 'Beëindigd: vrijgegeven',

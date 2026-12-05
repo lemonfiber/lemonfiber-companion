@@ -120,6 +120,15 @@ enum WireField: string implements NamesAWireField
     /** Which walk a walkthrough was; and the privileged shape a plugin's service takes. */
     case Shape = 'shape';
 
+    /** Every service an install would have take a privileged shape: a plugin's own, a part a start offers, and a move an update offers. */
+    case Taking = 'taking';
+
+    /** Whether a service taking a privileged shape is added to the group owning its devices on the engine's host. */
+    case Grouped = 'grouped';
+
+    /** Every approval an install asks apart from its offer, on a part a start offers and a move an update offers. */
+    case Approvals = 'approvals';
+
     /** What something is called in the core's words: a check, or a stalled item. */
     case Title = 'title';
 
@@ -264,13 +273,7 @@ enum WireField: string implements NamesAWireField
      */
     case Why = 'why';
 
-    /**
-     * What a plugin's change replaced, on the `overridden` arm of an origin.
-     *
-     * Read into {@see \Modules\Kernel\Api\WhatItReplaced} with its own
-     * origin, so no screen calls a replaced value the stack's own when the
-     * operator or another plugin set it.
-     */
+    /** What a plugin's change replaced, on the `overridden` arm of an origin. */
     case Replaced = 'replaced';
 
     /** Whether a replaced value is withheld because the setting holds a credential. */
@@ -572,24 +575,10 @@ enum WireField: string implements NamesAWireField
      */
     case Stance = 'stance';
 
-    /**
-     * Why nothing was written, where the reason is not that nobody said yes:
-     * on a setting's review, and on each of the four ways of moving in.
-     *
-     * A different word on the wire from `refused`, which this enum already
-     * carries for a request a household member was turned down for. Two cases
-     * because they are two fields, and one case serving both would be this app
-     * deciding they are the same thing.
-     */
+    /** Why nothing was written, where the reason is not that nobody said yes: on a setting's review, and on each of the four ways of moving in; a field apart from `refused`. */
     case Refusal = 'refusal';
 
-    /**
-     * A kind, by the name the stack gives it: the kind of event set apart
-     * from an alert preset, and the kind of record an import carries across.
-     *
-     * A row's field, not the envelope's `kind`, which the transport reads
-     * before this app ever sees a payload.
-     */
+    /** A row's kind, by the name the stack gives it: an event set apart from an alert preset, and a record an import carries across. */
     case Kind = 'kind';
 
     /** The kinds of notification a stack raises as it is configured, and the kinds a member can ask for. */

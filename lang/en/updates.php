@@ -71,6 +71,7 @@ return [
         'took' => ':plugin now runs in place of :service',
         'did_not_take' => ':plugin did not take the place of :service, which runs as before',
         'why_unsaid' => 'The stack did not say why.',
+        'beyond_the_shapes' => 'A move that asks an approval beyond the extra access above stays on offer. Take it at the terminal.',
     ],
 
     'would_be_noticed' => 'The household will see the difference',

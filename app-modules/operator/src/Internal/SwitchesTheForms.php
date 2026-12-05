@@ -18,8 +18,10 @@ use Modules\Kernel\Api\Obstacle;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\TheFormsToSwitchTo;
+use Modules\Kernel\Api\TheShapesTaken;
 use Modules\Kernel\Api\TheSwitch;
 use Modules\Kernel\Api\WhatBecameOfTheWork;
+use Modules\Kernel\Api\WhatIsApprovedApart;
 use Modules\Kernel\Api\WhetherItWasRehearsed;
 use Modules\Kernel\Api\WhyTheWorkEnded;
 use Modules\Operator\Internal\Presenters\HowTheSwitchReads;
@@ -40,6 +42,7 @@ trait SwitchesTheForms
 {
     /** @use FollowsOneJobAtATime<TheSwitchTurnedOutToBe> */
     use FollowsOneJobAtATime;
+    use ApprovesEachShapeApart;
 
     /** @var list<string> the forms chosen as the active set, by name */
     public array $switchingTo = [];
@@ -49,6 +52,9 @@ trait SwitchesTheForms
 
     /** The forms a yes sends, where the report on the screen is a rehearsal of them. */
     public ?TheFormsToSwitchTo $switchMayBeMade = null;
+
+    /** What the installs the last switch report offered ask apart from their offer. */
+    public ?WhatIsApprovedApart $switchAsksApart = null;
 
     /** Whether what was last sent made the switch rather than rehearsed it. */
     public bool $switchWasMade = false;
@@ -68,6 +74,7 @@ trait SwitchesTheForms
     {
         $this->switchAsked = null;
         $this->switchMayBeMade = null;
+        $this->approvedShapes = [];
         $this->forget();
 
         $declared = $this->forms()->names ?? [];
@@ -99,6 +106,8 @@ trait SwitchesTheForms
             return;
         }
 
+        $forms = $forms->approving($this->theShapesApproved());
+        $this->switchAsked = $forms;
         $this->switchMayBeMade = null;
         $this->switchWasMade = true;
         $this->forget();
@@ -126,6 +135,20 @@ trait SwitchesTheForms
     public function howTheSwitchIsGoing(): TheSwitchTurnedOutToBe
     {
         return $this->whatBecameOfTheJob();
+    }
+
+    protected function askedApart(): WhatIsApprovedApart
+    {
+        return $this->switchAsksApart ?? WhatIsApprovedApart::nothing();
+    }
+
+    protected function leftUnapproved(): TheShapesTaken
+    {
+        $asked = $this->switchAsked;
+
+        return $this->switchWasMade && $asked instanceof TheFormsToSwitchTo && $asked->offer()->wasNamed()
+            ? $this->askedApart()->taking()->leftOutOf($asked->approved())
+            : TheShapesTaken::these();
     }
 
     protected function whatTheJobCameTo(Stack $stack, Session $session, Job $job): TheSwitchTurnedOutToBe
@@ -173,7 +196,8 @@ trait SwitchesTheForms
                 return new HowTheSwitchReads()->running();
             },
             answered: function (TheSwitch $switch): TheSwitchTurnedOutToBe {
-                $this->switchMayBeMade = $switch->did() === WhetherItWasRehearsed::Rehearsed ? $this->switchAsked : null;
+                $this->switchAsksApart = $switch->installs()->asks();
+                $this->switchMayBeMade = $switch->did() === WhetherItWasRehearsed::Rehearsed && $switch->mayBeAgreed() ? $this->switchAsked?->quoting($switch->offer()) : null;
 
                 if (! $this->switchMayBeMade instanceof TheFormsToSwitchTo) {
                     $this->again();

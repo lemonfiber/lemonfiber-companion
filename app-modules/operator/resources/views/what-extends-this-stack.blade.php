@@ -19,14 +19,7 @@
          is offered to do beneath it. --}}
     <x-operator::emphasis>{{ __($this->answer()->refused->said) }}</x-operator::emphasis>
     <x-operator::refused-in-its-words :refused="$this->answer()->refused->words" />
-    @forelse ($this->answer()->refused->unapproved as $shape)
-        <x-operator::entry>
-            <x-operator::emphasis>{{ __('plugins.shape_unapproved', ['service' => $shape->service]) }}</x-operator::emphasis>
-            <x-design::body>{{ __($shape->neededFor) }}</x-design::body>
-        </x-operator::entry>
-    @empty
-        {{-- Every service taking a shape was allowed it, or none takes one. --}}
-    @endforelse
+    <x-operator::shapes-unapproved :shapes="$this->answer()->refused->unapproved" />
     <x-operator::quiet-action :label="__('plugins.back')" tap="backToThePlugins()" />
 @elseif ($this->answer()->stands->hasEnded())
     <x-operator::why-it-ended :stands="$this->answer()->stands" />

@@ -21,6 +21,7 @@ use Modules\Kernel\Api\Fingerprint;
 use Modules\Kernel\Api\Form;
 use Modules\Kernel\Api\Job;
 use Modules\Kernel\Api\Nonce;
+use Modules\Kernel\Api\PluginLines;
 use Modules\Kernel\Api\ServiceId;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
@@ -290,6 +291,12 @@ it('carries the offer a start of a form named back with its yes, and none with a
 
     expect($form->body()?->all())->toBe(['forms' => ['library'], 'services' => [], 'offer' => 'the-installs-offer', 'approved' => []])
         ->and($service->body()?->all())->toBe(['forms' => [], 'services' => ['sonarr'], 'offer' => null, 'approved' => []]);
+});
+
+it('carries every shape approved apart from the offer with the yes to a start, as the stack spells each', function (): void {
+    $sent = whatWasSentSaying(AgreedTo::theForm(WhatToDoWithIt::Start, Form::called('library'))->quoting(AnOffer::named('the-installs-offer'))->approving(PluginLines::under('approved', 'egress-guard@gluetun', 'render@tdarr')));
+
+    expect($sent->body()?->all())->toBe(['forms' => ['library'], 'services' => [], 'offer' => 'the-installs-offer', 'approved' => ['egress-guard@gluetun', 'render@tdarr']]);
 });
 
 it('asks for a start at the same door as a stop', function (): void {

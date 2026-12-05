@@ -156,14 +156,6 @@ final readonly class UnreadOnEnvelopesMToZ
             'because' => 'As `LifecycleEnvelope.moves[].configured_by`: `N2-R31` asks an update\'s confirmation to name each move\'s service and the plugin that would take its place, which are read, and no `N` requirement asks it to name the adapter that writes the moved service\'s configuration (`N1-R17`).',
         ],
         [
-            'path' => 'UpdateEnvelope.moves[].approvals',
-            'because' => 'As `LifecycleEnvelope.installing[].approvals`: an update takes a move in place, and what it would be approved by is the same.',
-        ],
-        [
-            'path' => 'UpdateEnvelope.moves[].taking',
-            'because' => 'As `LifecycleEnvelope.installing[].approvals`: the services a moved plugin has take a privileged shape are what those approvals would be given for.',
-        ],
-        [
             'path' => 'UpdateEnvelope.unvetted',
             'because' => WhatThisAppDoesNotRead::THE_OPERATORS_OVERLAY,
         ],

@@ -15,6 +15,7 @@ use Modules\Kernel\Api\Form;
 use Modules\Kernel\Api\HearingTheStart;
 use Modules\Kernel\Api\HowOftenAScreenLooks;
 use Modules\Kernel\Api\ItsContent;
+use Modules\Kernel\Api\PluginLines;
 use Modules\Kernel\Api\Rehearsing;
 use Modules\Kernel\Api\SecureStorage;
 use Modules\Kernel\Api\ServiceId;
@@ -25,6 +26,7 @@ use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\WhatStartingItWouldComeTo;
 use Modules\Kernel\Api\WhatToDoWithIt;
 use Modules\Kernel\Api\WhetherToWait;
+use Modules\Operator\Internal\AgreesToTheInstallsAStartNames;
 use Modules\Operator\Internal\AwaitsAnOutcome;
 use Modules\Operator\Internal\FollowsWhatTheVerbCameTo;
 use Modules\Operator\Internal\OffersTheAppsSettings;
@@ -116,6 +118,7 @@ final class WhatToDoWithThis extends NativeComponent implements AwaitsAnOutcome
     }
     use ShowsWhatTheYesWillRun;
     use SaysWhatAStopWouldInterrupt;
+    use AgreesToTheInstallsAStartNames;
 
     /** What the operator has been asked about, where a verb is waiting on a yes. */
     public ?AgreedTo $asking = null;
@@ -254,45 +257,6 @@ final class WhatToDoWithThis extends NativeComponent implements AwaitsAnOutcome
         $this->send(($offered instanceof AnOffer ? $agreed->quoting($offered) : $agreed)->letting($waiting));
     }
 
-    /**
-     * Start the form again with a yes to the installs its start named.
-     *
-     * The yes is the start that was sent, carrying the name the stack gave
-     * those installs, so what is agreed to is what the operator read. Only a
-     * start of a form takes one, and only where the stack named an offer: an
-     * install it could not read answers none.
-     */
-    public function installAndStart(): void
-    {
-        $sent = $this->sent;
-
-        if ($this->answer()->waitsForTheStack || ! $sent instanceof AgreedTo || ! $this->mayInstallAndStart()) {
-            return;
-        }
-
-        $this->send($sent->quoting(AnOffer::named($this->whatItCameTo()->installOffer)));
-    }
-
-    /** Whether the start sent here can be agreed to again with a yes to the installs it named. */
-    public function mayInstallAndStart(): bool
-    {
-        $sent = $this->sent;
-
-        return $sent instanceof AgreedTo && $sent->startsAForm() && $this->whatItCameTo()->installOffer !== '';
-    }
-
-    /** The catalogue key for where a yes to the installs a start named is given. */
-    public function howTheInstallsAreAgreed(): string
-    {
-        $sent = $this->sent;
-
-        return match (true) {
-            ! $sent instanceof AgreedTo || ! $sent->startsAForm() => 'health.installs.by_its_form',
-            ! $this->mayInstallAndStart() => 'health.installs.unreadable',
-            default => 'health.installs.offline',
-        };
-    }
-
     /** Put the question away without doing anything about it. */
     public function neverMind(): void
     {
@@ -421,7 +385,7 @@ final class WhatToDoWithThis extends NativeComponent implements AwaitsAnOutcome
     protected function offerAgain(AgreedTo $sent): void
     {
         if ($sent->startsAForm()) {
-            $this->send($sent->quoting(AnOffer::none()));
+            $this->send($sent->quoting(AnOffer::none())->approving(PluginLines::none()));
 
             return;
         }

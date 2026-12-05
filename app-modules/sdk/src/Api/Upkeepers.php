@@ -74,7 +74,7 @@ final readonly class Upkeepers implements KeepingCurrent
 
         try {
             $envelope = $client->act(
-                new UpdateAction(wait: $agreed->waiting()->waits(), offer: Quoted::offer($agreed->offer()), confirm: true),
+                new UpdateAction(wait: $agreed->waiting()->waits(), offer: Quoted::offer($agreed->offer()), confirm: true, approved: Quoted::approvals($agreed->approved())),
                 IdempotencyKey::from($this->entropy->nonce())->sent(),
             );
 

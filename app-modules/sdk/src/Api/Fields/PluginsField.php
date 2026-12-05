@@ -104,12 +104,6 @@ enum PluginsField: string implements NamesAWireField
     /** Every answer an installed plugin's adapter gave outside its contract. */
     case Nonconforming = 'nonconforming';
 
-    /** Every service an install would have take a privileged shape. */
-    case Taking = 'taking';
-
-    /** Whether a service taking a privileged shape is added to the group owning its devices on the engine's host. */
-    case Grouped = 'grouped';
-
     /** Each placeholder a starting file names a secret by. */
     case Placeholders = 'placeholders';
 

@@ -11,14 +11,12 @@ use function is_string;
 
 use Lemonfiber\Sdk\Envelope\Envelope;
 use Lemonfiber\Sdk\Generated\LifecycleEnvelope;
-use Modules\Kernel\Api\AnInstallAStartOffers;
 use Modules\Kernel\Api\AnOffer;
 use Modules\Kernel\Api\APortHeld;
 use Modules\Kernel\Api\HowAServiceRuns;
 use Modules\Kernel\Api\HowTheStackIsRunning;
 use Modules\Kernel\Api\PluginLines;
 use Modules\Kernel\Api\TheCommandLine;
-use Modules\Kernel\Api\TheInstallsAStartOffers;
 use Modules\Kernel\Api\ThePortsHeld;
 use Modules\Kernel\Api\TheServicesLeftOut;
 use Modules\Kernel\Api\WhatElseAVerbSaid;
@@ -27,6 +25,7 @@ use Modules\Kernel\Api\WhereAServiceEndedUp;
 use Modules\Kernel\Api\WhereTheServicesEndedUp;
 use Modules\Kernel\Api\WhetherItWasRehearsed;
 use Modules\Sdk\Api\Fields\LifecycleField;
+use Modules\Sdk\Internal\InstallsOfferedSent;
 use Modules\Sdk\Internal\InTheOrderSent;
 use Modules\Sdk\Internal\MovesInPlaceSent;
 use Modules\Sdk\Internal\Optional;
@@ -100,33 +99,10 @@ final readonly class Lifecycles
 
         return WhatElseAVerbSaid::these(
             MovesInPlaceSent::guards($data, LifecycleIsUnreadable::missing(WireField::Guards)),
-            TheInstallsAStartOffers::these(...self::installs($data)),
+            InstallsOfferedSent::in($data),
             PluginLines::under(LifecycleField::Unrendered->value, ...$unrendered),
             Optional::text($data, LifecycleField::Rendering, LifecycleIsUnreadable::missing(LifecycleField::Rendering)),
         );
-    }
-
-    /**
-     * Each part a start offers to install.
-     *
-     * @param  array<mixed>                $data
-     * @return list<AnInstallAStartOffers>
-     */
-    private static function installs(array $data): array
-    {
-        $found = [];
-
-        foreach (self::listedOrNone($data, LifecycleField::Installing) as $position => $row) {
-            $refused = LifecycleIsUnreadable::entry(LifecycleField::Installing, $position);
-
-            if (! is_array($row)) {
-                throw $refused;
-            }
-
-            $found[] = AnInstallAStartOffers::of(Required::text($row, WireField::Plugin, $refused), Optional::text($row, WireField::Why, $refused));
-        }
-
-        return $found;
     }
 
     /**

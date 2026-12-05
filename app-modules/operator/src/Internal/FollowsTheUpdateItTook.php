@@ -9,7 +9,9 @@ use Modules\Kernel\Api\Job;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\TakingAnUpdate;
+use Modules\Kernel\Api\TheShapesTaken;
 use Modules\Kernel\Api\Upkeep;
+use Modules\Kernel\Api\WhatIsApprovedApart;
 use Modules\Kernel\Api\WhyTheWorkEnded;
 use Modules\Operator\Internal\Presenters\HowARefusalReads;
 use Modules\Operator\Internal\Presenters\HowTheLastUpdateReads;
@@ -36,6 +38,7 @@ trait FollowsTheUpdateItTook
 {
     /** @use FollowsOneJobAtATime<HowTheLastUpdateWent> */
     use FollowsOneJobAtATime;
+    use ApprovesEachShapeApart;
 
     /** The update last sent, so a request other work held can be sent again as it was agreed to. */
     public ?TakingAnUpdate $taken = null;
@@ -66,6 +69,18 @@ trait FollowsTheUpdateItTook
         }
 
         $this->takeIt($taken);
+    }
+
+    /** What the moves the update in question would take ask apart from its offer. */
+    protected function askedApart(): WhatIsApprovedApart
+    {
+        return $this->asking instanceof TakingAnUpdate ? $this->asking->movesInPlace()->asks() : WhatIsApprovedApart::nothing();
+    }
+
+    /** Each service the update last taken here left unapproved to take its shape, which keeps its move on offer. */
+    protected function leftUnapproved(): TheShapesTaken
+    {
+        return $this->taken instanceof TakingAnUpdate ? $this->taken->movesInPlace()->asks()->taking()->leftOutOf($this->taken->approved()) : TheShapesTaken::these();
     }
 
     protected function whileNoJobIsFollowed(): HowTheLastUpdateWent

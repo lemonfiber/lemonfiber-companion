@@ -268,6 +268,24 @@ final readonly class HowAPluginAccountReads
     }
 
     /**
+     * Each service taking a privileged shape, each with its switch at its place among them while one can be approved, on where the operator approved it.
+     *
+     * @param  list<string>             $approved every shape the operator has approved
+     * @return list<AShapeTakenAsShown>
+     */
+    public function taking(TheShapesTaken $taking, array $approved, bool $approvable): array
+    {
+        $approvals = $this->lines($taking->approvals());
+        $shown = [];
+
+        foreach ($taking as $taken) {
+            $shown[] = $this->shape($taken, $approvable ? $this->switchFor($taken->approval(), $approvals, $approved) : null);
+        }
+
+        return $shown;
+    }
+
+    /**
      * Each service left unapproved to take its privileged shape, as a refusal names it.
      *
      * @return list<AShapeTakenAsShown>

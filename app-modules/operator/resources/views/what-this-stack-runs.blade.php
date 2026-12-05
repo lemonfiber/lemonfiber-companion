@@ -133,6 +133,7 @@
                         <x-design::strong>{{ __('stacks.switch.refused') }}</x-design::strong>
                         <x-operator::refused-in-its-words :refused="$this->howTheSwitchIsGoing()->refused" />
                     </x-design::notice>
+                    <x-operator::shapes-unapproved :shapes="$this->shapesUnapproved()" />
                 @elseif ($this->howTheSwitchIsGoing()->change !== null)
                     <x-design::notice>
                         <x-design::strong>{{ __($this->howTheSwitchIsGoing()->change->didSaid) }}</x-design::strong>
@@ -161,6 +162,26 @@
                     @if ($this->howTheSwitchIsGoing()->change->stopCommand !== '')
                         <x-design::note>{{ __('stacks.switch.stopped_with') }}</x-design::note>
                         <x-design::verbatim>{{ $this->howTheSwitchIsGoing()->change->stopCommand }}</x-design::verbatim>
+                    @endif
+                    {{-- Each part the switch offers to install from this build, and
+                         each service among them taking a privileged shape, each
+                         approved apart from the switch's yes. --}}
+                    @forelse ($this->howTheSwitchIsGoing()->change->installs as $install)
+                        <x-operator::entry>
+                            @if ($loop->first)
+                                <x-design::heading>{{ __('health.installs.heading') }}</x-design::heading>
+                                <x-operator::note>{{ __($this->howTheSwitchIsGoing()->change->installsSaid) }}</x-operator::note>
+                            @endif
+                            <x-design::body>{{ __('health.installs.would_install', ['plugin' => $install->plugin]) }}</x-design::body>
+                            @if ($install->why !== '')
+                                <x-operator::note>{{ $install->why }}</x-operator::note>
+                            @endif
+                        </x-operator::entry>
+                    @empty
+                        {{-- It offers to install nothing, which is the ordinary case. --}}
+                    @endforelse
+                    @if ($this->howTheSwitchIsGoing()->change->installs !== [])
+                        <x-operator::shapes-taken :shapes="$this->shapesOnOffer($this->howTheSwitchIsGoing()->change->mayBeApplied)" :approvable="$this->howTheSwitchIsGoing()->change->mayBeApplied" approving="approveTheShape" />
                     @endif
                     @if ($this->howTheSwitchIsGoing()->change->mayBeApplied)
                         <x-operator::offered-action :label="__('stacks.switch.apply')" tap="makeTheSwitch()" :offer="$this->offered(SwitchingTheForms::Switch)" />

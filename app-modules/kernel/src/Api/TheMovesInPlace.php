@@ -36,6 +36,18 @@ final readonly class TheMovesInPlace implements Countable, IteratorAggregate
         return new self(array_values($moves));
     }
 
+    /** What their installs all ask apart from the offer, in order. */
+    public function asks(): WhatIsApprovedApart
+    {
+        $asks = WhatIsApprovedApart::nothing();
+
+        foreach ($this->moves as $move) {
+            $asks = $asks->and($move->asks());
+        }
+
+        return $asks;
+    }
+
     /** @return Traversable<int, AMoveInPlace> */
     public function getIterator(): Traversable
     {

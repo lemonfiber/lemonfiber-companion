@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Operator\Internal\Presenters;
 
+use function count;
+
 use Modules\Kernel\Api\ARefusalInItsWords;
 use Modules\Kernel\Api\Obstacle;
 use Modules\Kernel\Api\TheCommandLine;
@@ -74,7 +76,7 @@ final readonly class HowTheSwitchReads
             stands: WhereTheWorkStands::answered(),
             change: new TheSwitchAsShown(
                 didSaid: $rehearsed ? self::REHEARSED : self::CARRIED_OUT,
-                mayBeApplied: $rehearsed,
+                mayBeApplied: $rehearsed && $switch->mayBeAgreed(),
                 stopped: $this->names($switch->stopped()),
                 started: $this->names($switch->started()),
                 kept: $this->names($switch->kept()),
@@ -82,8 +84,23 @@ final readonly class HowTheSwitchReads
                     with: static fn(TheCommandLine $command): AsText => AsText::of($command->asTyped()),
                     none: static fn(): AsText => AsText::nothing(),
                 )->said,
+                installs: new HowAVerbEndedReads()->installs($switch->installs()),
+                installsSaid: $this->installsSaid($switch),
             ),
         );
+    }
+
+    /** The catalogue key for where a yes to the installs it offers is given, or empty where it offers none. */
+    private function installsSaid(TheSwitch $switch): string
+    {
+        $beyond = $switch->installs()->asks()->asksBeyondTheShapes();
+
+        return match (true) {
+            count($switch->installs()) === 0 => '',
+            ! $switch->offer()->wasNamed() => 'health.installs.unreadable',
+            $beyond => 'stacks.switch.installs_beyond_the_shapes',
+            default => 'stacks.switch.installs_offline',
+        };
     }
 
     /** @return list<string> */

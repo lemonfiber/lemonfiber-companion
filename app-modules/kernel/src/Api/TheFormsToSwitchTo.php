@@ -9,7 +9,7 @@ namespace Modules\Kernel\Api;
  */
 final readonly class TheFormsToSwitchTo
 {
-    private function __construct(private Forms $forms) {}
+    private function __construct(private Forms $forms, private AnOffer $offer, private PluginLines $approved) {}
 
     /** These forms as the active set; none at all is refused. */
     public static function these(Form ...$forms): self
@@ -18,7 +18,31 @@ final readonly class TheFormsToSwitchTo
             throw SwitchNamesNoForm::atAll();
         }
 
-        return new self(Forms::these(...$forms));
+        return new self(Forms::these(...$forms), AnOffer::none(), PluginLines::none());
+    }
+
+    /** The same forms, given to what the rehearsal offered under this name. */
+    public function quoting(AnOffer $offer): self
+    {
+        return new self($this->forms, $offer, $this->approved);
+    }
+
+    /** The same forms, approving these shapes apart from the offer, each written `<shape>@<service>`. */
+    public function approving(PluginLines $shapes): self
+    {
+        return new self($this->forms, $this->offer, $shapes);
+    }
+
+    /** The name the rehearsal gave the installs it offered, or none. */
+    public function offer(): AnOffer
+    {
+        return $this->offer;
+    }
+
+    /** Every shape approved apart from the offer, or none. */
+    public function approved(): PluginLines
+    {
+        return $this->approved;
     }
 
     public function forms(): Forms

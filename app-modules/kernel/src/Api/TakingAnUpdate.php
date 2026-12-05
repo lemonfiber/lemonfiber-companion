@@ -28,7 +28,8 @@ final readonly class TakingAnUpdate implements AnAction
         private AnOffer $offer,
         private TheMovesInPlace $moves,
         private WhatBecameOfTheMovesInPlace $guards,
-        private WhetherToWait $waiting = WhetherToWait::GoAheadNow,
+        private WhetherToWait $waiting,
+        private PluginLines $approved,
     ) {}
 
     /**
@@ -44,7 +45,7 @@ final readonly class TakingAnUpdate implements AnAction
             throw NothingToTake::from($upkeep->againstThePins());
         }
 
-        return new self($upkeep->changing(), $upkeep->cannotBePutBack(), $upkeep->offer(), $upkeep->movesInPlace(), $upkeep->guards());
+        return new self($upkeep->changing(), $upkeep->cannotBePutBack(), $upkeep->offer(), $upkeep->movesInPlace(), $upkeep->guards(), WhetherToWait::GoAheadNow, PluginLines::none());
     }
 
     /**
@@ -110,7 +111,19 @@ final readonly class TakingAnUpdate implements AnAction
     /** The same update, letting what is still coming down land first or not. */
     public function letting(WhetherToWait $waiting): self
     {
-        return new self($this->changing, $this->cannotBePutBack, $this->offer, $this->moves, $this->guards, $waiting);
+        return new self($this->changing, $this->cannotBePutBack, $this->offer, $this->moves, $this->guards, $waiting, $this->approved);
+    }
+
+    /** The same update, approving these shapes apart from the offer, each written `<shape>@<service>`. */
+    public function approving(PluginLines $shapes): self
+    {
+        return new self($this->changing, $this->cannotBePutBack, $this->offer, $this->moves, $this->guards, $this->waiting, $shapes);
+    }
+
+    /** Every shape approved apart from the offer, or none. */
+    public function approved(): PluginLines
+    {
+        return $this->approved;
     }
 
     /** Whether what is still coming down lands first. */
