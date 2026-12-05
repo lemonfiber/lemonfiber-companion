@@ -7,15 +7,15 @@
 # request that changes whether a requirement is met changes its row.
 
 requirement = [
-  { id = "N26-R1", state = "open" },
+  { id = "N26-R1", state = "done", evidence = ["app-modules/operator/src/Internal/Screens/WhatTheAutomationIsDoing.php", "app-modules/operator/src/Internal/Presenters/HowTheAutomationsRead.php", "tests/Feature/SeeingWhatTheAutomationIsDoingTest.php"] },
   { id = "N26-R2", state = "open" },
   { id = "N26-R3", state = "open" },
   { id = "N26-R4", state = "open" },
   { id = "N26-R5", state = "open" },
   { id = "N26-R6", state = "open" },
   { id = "N26-R7", state = "open" },
-  { id = "N26-R8", state = "open" },
-  { id = "N26-R9", state = "open" },
+  { id = "N26-R8", state = "done", evidence = ["app-modules/kernel/src/Api/ASyncPreviewed.php", "app-modules/operator/src/Internal/Screens/WhatTheAutomationIsDoing.php", "tests/Contract/WatchingTheAutomationsContractTest.php", "tests/Feature/SeeingWhatTheAutomationIsDoingTest.php"] },
+  { id = "N26-R9", state = "done", evidence = ["app-modules/operator/src/Internal/Presenters/HowTheSyncReads.php", "app-modules/sdk/src/Internal/WhatEachSyncSays.php", "tests/Feature/SeeingWhatTheAutomationIsDoingTest.php"] },
   { id = "N26-R10", state = "open" },
   { id = "N26-R11", state = "open" },
   { id = "N26-R12", state = "open" },
@@ -26,4 +26,7 @@ requirement = [
   { id = "N26-R17", state = "open" },
   { id = "N26-R18", state = "open" },
   { id = "N26-R19", state = "open" },
+  { id = "N26-R20", state = "partial", evidence = ["app-modules/operator/src/Internal/Screens/WhatTheAutomationIsDoing.php", "tests/Feature/SeeingWhatTheAutomationIsDoingTest.php", "tests/Feature/AMemberNeverOpensTheOperatorsScreensTest.php"] },
+  { id = "N26-R21", state = "open" },
+  { id = "N26-R22", state = "open" },
 ]

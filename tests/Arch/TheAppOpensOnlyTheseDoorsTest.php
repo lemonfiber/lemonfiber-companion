@@ -259,6 +259,7 @@ const VERBS_THE_APP_ASKS_FOR = [
     // service to search again. The yes is only ever sent after a description,
     // which is the one thing `AnUpgradeDescribed` can be built from.
     'quality-upgrade' => 'upgrades what is already in the library, having first said what that comes to kind by kind',
+    'quality-sync' => 'holds each curator\'s quality profiles to the preset, having first shown every create, removal and score change it would write',
 
     // A copy of the stack's configuration, of the whole stack or one service.
     // It overwrites nothing; what it can remove is older copies, which the

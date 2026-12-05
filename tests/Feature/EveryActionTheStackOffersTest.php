@@ -41,7 +41,7 @@ use Tests\Support\WhatTheReadersRead;
  * them, and no list was ever held to being true.
  */
 const OFFERED = [
-    'Adoption', 'Alert', 'Alerts', 'Archives', 'Askable', 'AskableKinds', 'Asked', 'Backup', 'Boot', 'Bandwidth', 'Beside', 'Bundle', 'Capabilities', 'Catalogue', 'Channels', 'Clients', 'Config', 'Copying',
+    'Adoption', 'Alert', 'Alerts', 'Archives', 'Askable', 'AskableKinds', 'Asked', 'Automations', 'Backup', 'Boot', 'Bandwidth', 'Beside', 'Bundle', 'Capabilities', 'Catalogue', 'Channels', 'Clients', 'Config', 'Copying',
     'Credentials', 'Dashboard', 'Doctor', 'Error', 'Forms', 'FrontDoor', 'Glossary', 'Grant', 'Guide', 'Held', 'History', 'Hosting',
     'Handoff', 'Household', 'Import', 'InFlight', 'Invitation', 'Job', 'Keys', 'DeviceKeys', 'DeviceKey', 'DeviceChallenge', 'KeyClaim', 'Lifecycle', 'Log', 'Migration', 'Music', 'News', 'NewsItems', 'Notify', 'NotifyMine', 'Outbound', 'Pairing', 'PartWay', 'Pausing', 'Playing', 'PluginCatalogue', 'Plugins', 'Preview',
     'Provenance', 'Pull', 'PushEndpoint', 'PushEndpoints', 'Quality', 'Queue', 'Ran', 'Removal', 'Repair', 'Replacement', 'Replay', 'Reset', 'Restore', 'Seed', 'SelfUpdate', 'Served', 'Settings', 'Settled', 'Space', 'Stack',
@@ -111,13 +111,13 @@ const ELSEWHERE = [
 /**
  * Kinds nobody has offered yet.
  *
- * None. A kind the stack grows lands here only after somebody has looked:
- * moving one up to `OFFERED` is the work, and moving one to `ELSEWHERE` needs
- * a requirement written first.
+ * A kind the stack grows lands here only after somebody has looked: moving one
+ * up to `OFFERED` is the work, and moving one to `ELSEWHERE` needs a
+ * requirement written first.
  *
  * @var list<string>
  */
-const NOT_YET = [];
+const NOT_YET = ['Subtitles', 'SubtitleFlag'];
 
 it('every kind the stack offers has been looked at', function (): void {
     // A set difference rather than a membership test in a loop, and the

@@ -72,10 +72,6 @@ final readonly class UnreadOnEnvelopesMToZ
             'because' => WhatThisAppDoesNotRead::NEVER_ASKED_FOR_A_REHEARSAL,
         ],
         [
-            'path' => 'QualityEnvelope.rehearsed',
-            'because' => WhatThisAppDoesNotRead::NEVER_ASKED_FOR_A_REHEARSAL,
-        ],
-        [
             'path' => 'RanEnvelope.due',
             'because' => 'Whether a time fell due or a run was asked for at once. This app asks only at once, where it always holds; whether anything ran is read off `ran` and `held` (`N2-R41`).',
         ],
@@ -158,6 +154,14 @@ final readonly class UnreadOnEnvelopesMToZ
         [
             'path' => 'UpdateEnvelope.moves[].configured_by',
             'because' => 'As `LifecycleEnvelope.moves[].configured_by`: `N2-R31` asks an update\'s confirmation to name each move\'s service and the plugin that would take its place, which are read, and no `N` requirement asks it to name the adapter that writes the moved service\'s configuration (`N1-R17`).',
+        ],
+        [
+            'path' => 'UpdateEnvelope.moves[].approvals',
+            'because' => 'As `LifecycleEnvelope.installing[].approvals`: an update takes a move in place, and what it would be approved by is the same.',
+        ],
+        [
+            'path' => 'UpdateEnvelope.moves[].taking',
+            'because' => 'As `LifecycleEnvelope.installing[].approvals`: the services a moved plugin has take a privileged shape are what those approvals would be given for.',
         ],
         [
             'path' => 'UpdateEnvelope.unvetted',
@@ -377,6 +381,10 @@ final readonly class UnreadOnEnvelopesMToZ
                 . 'diff. Carried only where the preset was put back over a hand-edit, and this app does not '
                 . 'offer that: `N24-R5` shows a hand-edit as respected and keeps the re-assert off this surface, '
                 . 'so no answer it asks for carries one.',
+        ],
+        [
+            'path' => 'QualityEnvelope.explained',
+            'because' => 'One release\'s score explained. Carried only where the read is asked with `release` and `media_type`, which this app never sends, and no `N` requirement asks the app to explain a release\'s score (`N1-R17`).',
         ],
         [
             'path' => 'PreviewEnvelope.installing',
@@ -820,6 +828,10 @@ final readonly class UnreadOnEnvelopesMToZ
         [
             'path' => 'UndoEnvelope.reversed[].action.service',
             'because' => 'The service a run or an unreplaced certificate is about. `target` names what the change was against and `does` says what going back did, and both are drawn; the service beside them is the instruction the stack carried out with.',
+        ],
+        [
+            'path' => 'UndoEnvelope.reversed[].action.curator',
+            'because' => 'The curator a quality sync is left on. `target` names the curator the change was against and `does` says what going back did, and both are drawn; the curator beside them is the target said again.',
         ],
         [
             'path' => 'UndoEnvelope.reversed[].action.running',

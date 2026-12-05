@@ -136,7 +136,7 @@ final readonly class CredentialsKept
 
         return WhatTheStoreProtects::said(
             Required::text($protection, WireField::Summary, CredentialsIsUnreadable::missing(WireField::Summary)),
-            Remarks::of(...self::sentences($protection, CredentialsField::Against)),
+            Remarks::of(...self::sentences($protection, WireField::Against)),
             Remarks::of(...self::sentences($protection, CredentialsField::NotAgainst)),
         );
     }

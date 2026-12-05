@@ -341,6 +341,9 @@ final readonly class WhatARefusalMeant
         RefusalCode::NothingToPlayFrom,
         RefusalCode::NotInTheHousehold,
         RefusalCode::SignsNoDeviceIn,
+        RefusalCode::NotALanguage,
+        RefusalCode::Unflagged,
+        RefusalCode::NoReleaseToExplain,
     ];
     /**
      * The status a stack turns away a session it will not accept with.

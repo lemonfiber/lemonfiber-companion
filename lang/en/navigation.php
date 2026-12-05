@@ -53,6 +53,7 @@ return [
         'watcher' => 'Outside watcher',
         'queue' => 'Queue healing',
         'scheduled' => 'Scheduled runs',
+        'automations' => 'Automations',
         'set_up_with' => 'Set up with',
         'decided' => 'What setup decided',
         'while_nobody_was_looking' => 'Unwatched hours',

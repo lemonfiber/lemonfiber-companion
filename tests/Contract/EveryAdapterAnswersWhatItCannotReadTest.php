@@ -67,7 +67,8 @@ const AN_ENVELOPE_BY_NAME = 'envelope:';
  * answers it with the `hosting` envelope, so that act is given the reading.
  * An invitation's job finishes as an invitation, which no path of the stand-in
  * answers with, so it is given {@see THE_WORK_AN_INVITATION_BECOMES}.
- * A quality choice is given the quality reading, and a choice for music and an
+ * A quality choice and a quality sync, previewed or applied, are given the
+ * quality reading, and a choice for music and an
  * upgrade the envelopes each is answered with. So are a finished copy, the
  * listing a restore answers without a yes, and a finished restore, what a
  * start, a stop or a restart came to, both what stopping seeding would cost
@@ -85,6 +86,7 @@ function theAnswerACallIsGiven(string $which, string $asked): string
         $which === 'Keepers::handOver' => Api::HOSTING_ENDPOINT,
         $which === 'Ushers::whatBecameOf' => THE_WORK_AN_INVITATION_BECOMES,
         $which === 'Graders::confirm' => Api::QUALITY_ENDPOINT,
+        $which === 'Automators::previewTheSync', $which === 'Automators::sync' => Api::QUALITY_ENDPOINT,
         $which === 'Graders::choose' => sprintf('%sMusicEnvelope', AN_ENVELOPE_BY_NAME),
         str_starts_with($which, 'Upgraders::') => sprintf('%sUpgradeEnvelope', AN_ENVELOPE_BY_NAME),
         $which === 'Scouts::whatBecameOf' => sprintf('%sAdoptionEnvelope', AN_ENVELOPE_BY_NAME),
