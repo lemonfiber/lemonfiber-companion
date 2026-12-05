@@ -24,28 +24,16 @@
             </x-design::notice>
             <x-operator::its-proof :proof="$curator->proof" />
 
-            @foreach ($curator->formatsCreated as $format)
-                <x-design::body>{{ __('automations.sync.format_created', ['format' => $format]) }}</x-design::body>
-            @endforeach
-            @foreach ($curator->formatsRemoved as $format)
-                <x-design::body>{{ __('automations.sync.format_removed', ['format' => $format]) }}</x-design::body>
-            @endforeach
-            @foreach ($curator->profilesCreated as $profile)
-                <x-design::body>{{ __('automations.sync.profile_created', ['profile' => $profile]) }}</x-design::body>
-            @endforeach
-            @foreach ($curator->scores as $score)
-                @if ($score->from === null)
-                    <x-design::body>{{ __('automations.sync.score_new', ['profile' => $score->profile, 'format' => $score->format, 'to' => $score->to]) }}</x-design::body>
-                @else
-                    <x-design::body>{{ __('automations.sync.score', ['profile' => $score->profile, 'format' => $score->format, 'from' => $score->from, 'to' => $score->to]) }}</x-design::body>
-                @endif
-            @endforeach
-            @foreach ($curator->limits as $limit)
-                <x-design::body>{{ __('automations.sync.limit_changed', ['profile' => $limit->profile, 'limit' => __($limit->limitSaid), 'from' => $limit->from, 'to' => $limit->to]) }}</x-design::body>
-            @endforeach
-            @foreach ($curator->differences as $difference)
+            @forelse ($curator->changes as $change)
+                <x-design::body>{{ __($change->said, $change->limitSaid === '' ? $change->with : [...$change->with, 'limit' => __($change->limitSaid)]) }}</x-design::body>
+            @empty
+                <x-design::body>{{ __('automations.sync.writes_nothing') }}</x-design::body>
+            @endforelse
+            @forelse ($curator->differences as $difference)
                 <x-design::note>{{ $difference }}</x-design::note>
-            @endforeach
+            @empty
+                <x-design::note>{{ __('automations.sync.no_differences') }}</x-design::note>
+            @endforelse
         </x-design::section>
     @empty
         <x-design::row :headline="__('automations.sync.none')" />
@@ -72,7 +60,7 @@
             <x-design::body>{{ __($automation->kindSaid) }}</x-design::body>
             <x-operator::its-proof :proof="$automation->proof" />
             @if ($automation->opensTheSync)
-                <x-design::action :label="__('automations.sync.open')" tap="openTheSync()" tone="tonal" />
+                <x-design::action :label="__('automations.sync.open')" :answers-to="__('automations.sync.open_for', ['name' => $automation->name])" tap="openTheSync()" tone="tonal" />
             @endif
         </x-design::section>
     @empty

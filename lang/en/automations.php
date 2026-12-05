@@ -24,6 +24,9 @@ return [
     ],
     'sync' => [
         'open' => 'Quality sync',
+        'open_for' => 'Open the quality sync of :name',
+        'writes_nothing' => 'Writes nothing to this curator',
+        'no_differences' => 'The stack noted no difference for this curator',
         'title' => 'Quality sync',
         'read_back' => 'A curator is in sync only where the read-back found the formats and scores written. A write the curator accepted is not proof.',
         'none' => 'No curator is held to the preset by a quality sync',

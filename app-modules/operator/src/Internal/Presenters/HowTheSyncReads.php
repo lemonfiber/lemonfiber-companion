@@ -11,10 +11,10 @@ use Modules\Kernel\Api\Instant;
 use Modules\Kernel\Api\Obstacle;
 use Modules\Kernel\Api\TheNamesASyncWrites;
 use Modules\Kernel\Api\TheQualityChosen;
+use Modules\Kernel\Api\WhatASyncWouldChange;
 use Modules\Kernel\Api\WhereASyncStands;
+use Modules\Operator\Internal\ViewModels\AChangeAsShown;
 use Modules\Operator\Internal\ViewModels\ACuratorsSyncAsShown;
-use Modules\Operator\Internal\ViewModels\ALimitChangeAsShown;
-use Modules\Operator\Internal\ViewModels\AScoreChangeAsShown;
 use Modules\Operator\Internal\ViewModels\HowTheReadingWent;
 use Modules\Operator\Internal\ViewModels\TheSyncAsShown;
 use Modules\Operator\Internal\ViewModels\WhatApplyingDidAsShown;
@@ -50,31 +50,12 @@ final readonly class HowTheSyncReads
 
     private function curator(ACuratorsSync $sync, Instant $now): ACuratorsSyncAsShown
     {
-        $scores = [];
-
-        foreach ($sync->diff()->scores() as $score) {
-            $scores[] = $score->from(
-                was: static fn(int $from): AScoreChangeAsShown => new AScoreChangeAsShown($score->profile(), $score->format(), $from, $score->to()),
-                unscored: static fn(): AScoreChangeAsShown => new AScoreChangeAsShown($score->profile(), $score->format(), null, $score->to()),
-            );
-        }
-
-        $limits = [];
-
-        foreach ($sync->diff()->limits() as $limit) {
-            $limits[] = new ALimitChangeAsShown($limit->profile(), $limit->limit()->saidOnTheScreen(), $limit->from(), $limit->to());
-        }
-
         return new ACuratorsSyncAsShown(
             curator: $sync->curator(),
             mediaType: $sync->mediaType(),
             stateSaid: $sync->stands()->saidOnTheScreen(),
             tone: $this->tone($sync->stands())->value,
-            formatsCreated: $this->names($sync->diff()->formatsCreated()),
-            formatsRemoved: $this->names($sync->diff()->formatsRemoved()),
-            profilesCreated: $this->names($sync->diff()->profilesCreated()),
-            scores: $scores,
-            limits: $limits,
+            changes: $this->changes($sync->diff()),
             differences: $this->names($sync->differences()),
             proof: HowTheAutomationsRead::proof($sync->proof(), $now),
             applied: $sync->applied()->either(
@@ -82,6 +63,38 @@ final readonly class HowTheSyncReads
                 nothing: static fn(): WhatApplyingDidAsShown => WhatApplyingDidAsShown::nothing(),
             ),
         );
+    }
+
+    /** @return list<AChangeAsShown> */
+    private function changes(WhatASyncWouldChange $diff): array
+    {
+        $changes = [];
+
+        foreach ($diff->formatsCreated() as $format) {
+            $changes[] = new AChangeAsShown('automations.sync.format_created', ['format' => $format], '');
+        }
+
+        foreach ($diff->formatsRemoved() as $format) {
+            $changes[] = new AChangeAsShown('automations.sync.format_removed', ['format' => $format], '');
+        }
+
+        foreach ($diff->profilesCreated() as $profile) {
+            $changes[] = new AChangeAsShown('automations.sync.profile_created', ['profile' => $profile], '');
+        }
+
+        foreach ($diff->scores() as $score) {
+            $with = ['profile' => $score->profile(), 'format' => $score->format(), 'to' => (string) $score->to()];
+            $changes[] = $score->from(
+                was: static fn(int $from): AChangeAsShown => new AChangeAsShown('automations.sync.score', [...$with, 'from' => (string) $from], ''),
+                unscored: static fn(): AChangeAsShown => new AChangeAsShown('automations.sync.score_new', $with, ''),
+            );
+        }
+
+        foreach ($diff->limits() as $limit) {
+            $changes[] = new AChangeAsShown('automations.sync.limit_changed', ['profile' => $limit->profile(), 'from' => (string) $limit->from(), 'to' => (string) $limit->to()], $limit->limit()->saidOnTheScreen());
+        }
+
+        return $changes;
     }
 
     /** @return list<string> */

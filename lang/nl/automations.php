@@ -24,6 +24,9 @@ return [
     ],
     'sync' => [
         'open' => 'Kwaliteitssynchronisatie',
+        'open_for' => 'Kwaliteitssync van :name openen',
+        'writes_nothing' => 'Schrijft niets naar deze curator',
+        'no_differences' => 'De stack zag geen verschil voor deze curator',
         'title' => 'Kwaliteitssynchronisatie',
         'read_back' => 'Een curator is alleen gelijk waar het teruglezen de geschreven formaten en scores vond. Een schrijfactie die de curator aannam is geen bewijs.',
         'none' => 'Geen curator wordt door een kwaliteitssynchronisatie aan de voorinstelling gehouden',

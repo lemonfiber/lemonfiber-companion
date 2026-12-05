@@ -10,11 +10,7 @@ namespace Modules\Operator\Internal\ViewModels;
 final readonly class ACuratorsSyncAsShown
 {
     /**
-     * @param list<string>               $formatsCreated
-     * @param list<string>               $formatsRemoved
-     * @param list<string>               $profilesCreated
-     * @param list<AScoreChangeAsShown>  $scores
-     * @param list<ALimitChangeAsShown>  $limits
+     * @param list<AChangeAsShown> $changes
      * @param list<string>               $differences
      */
     public function __construct(
@@ -22,11 +18,7 @@ final readonly class ACuratorsSyncAsShown
         public string $mediaType,
         public string $stateSaid,
         public string $tone,
-        public array $formatsCreated,
-        public array $formatsRemoved,
-        public array $profilesCreated,
-        public array $scores,
-        public array $limits,
+        public array $changes,
         public array $differences,
         public ItsProofAsShown $proof,
         public WhatApplyingDidAsShown $applied,
