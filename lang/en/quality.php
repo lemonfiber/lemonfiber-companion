@@ -13,6 +13,8 @@ return [
         'held' => 'Held, not recorded: this machine would have to transcode it in software',
         'reapplied' => 'The preset was put back over the configuration you edited',
         'would-reapply' => 'A rehearsal: putting the preset back would overwrite the configuration you edited, and nothing has been written',
+        'synced' => 'Each curator\'s difference from the preset was recorded and applied',
+        'would-sync' => 'A rehearsal: each curator\'s difference from the preset is shown, and nothing has been written',
     ],
     'held_unexplained' => 'The stack held it without naming a preset that would transcode here.',
     'confirm' => 'Choose it anyway',

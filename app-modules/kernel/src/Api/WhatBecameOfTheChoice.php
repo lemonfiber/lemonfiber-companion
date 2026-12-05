@@ -34,6 +34,12 @@ enum WhatBecameOfTheChoice: string
     /** Putting the preset back was rehearsed, and nothing was written. */
     case WouldReapply = 'would-reapply';
 
+    /** Each curator's difference from the preset was recorded and applied. */
+    case Synced = 'synced';
+
+    /** A sync was rehearsed: each curator's difference was answered, and nothing was written. */
+    case WouldSync = 'would-sync';
+
     /** The catalogue key for this, as an operator reads it. */
     public function saidOnTheScreen(): string
     {

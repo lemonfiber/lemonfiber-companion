@@ -288,8 +288,8 @@ it('carries the offer a start of a form named back with its yes, and none with a
     $form = whatWasSentSaying(AgreedTo::theForm(WhatToDoWithIt::Start, Form::called('library'))->quoting(AnOffer::named('the-installs-offer')));
     $service = whatWasSentSaying(AgreedTo::theService(WhatToDoWithIt::Start, ServiceId::called('sonarr'))->quoting(AnOffer::named('the-installs-offer')));
 
-    expect($form->body()?->all())->toBe(['forms' => ['library'], 'services' => [], 'offer' => 'the-installs-offer'])
-        ->and($service->body()?->all())->toBe(['forms' => [], 'services' => ['sonarr'], 'offer' => null]);
+    expect($form->body()?->all())->toBe(['forms' => ['library'], 'services' => [], 'offer' => 'the-installs-offer', 'approved' => []])
+        ->and($service->body()?->all())->toBe(['forms' => [], 'services' => ['sonarr'], 'offer' => null, 'approved' => []]);
 });
 
 it('asks for a start at the same door as a stop', function (): void {

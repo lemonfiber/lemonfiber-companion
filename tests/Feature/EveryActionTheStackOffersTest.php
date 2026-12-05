@@ -111,13 +111,13 @@ const ELSEWHERE = [
 /**
  * Kinds nobody has offered yet.
  *
- * None. A kind the stack grows lands here only after somebody has looked:
- * moving one up to `OFFERED` is the work, and moving one to `ELSEWHERE` needs
- * a requirement written first.
+ * A kind the stack grows lands here only after somebody has looked: moving one
+ * up to `OFFERED` is the work, and moving one to `ELSEWHERE` needs a
+ * requirement written first.
  *
  * @var list<string>
  */
-const NOT_YET = [];
+const NOT_YET = ['Automations', 'Subtitles', 'SubtitleFlag'];
 
 it('every kind the stack offers has been looked at', function (): void {
     // A set difference rather than a membership test in a loop, and the

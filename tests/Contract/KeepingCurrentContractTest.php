@@ -715,8 +715,8 @@ it('carries the offer the operator read back with the update taken', function ()
     howItWasTaken(new Upkeepers(new PinnedClients(), SequencedEntropy::counting()), TakingAnUpdate::offeredBy(theSameStandingWithAnUpdateAvailable()->offering(AnOffer::none())));
 
     expect($sent)->toBe([
-        ['wait' => false, 'service' => null, 'offer' => AStackThatKeepsCurrent::THE_OFFER, 'confirm' => true],
-        ['wait' => false, 'service' => null, 'offer' => null, 'confirm' => true],
+        ['wait' => false, 'service' => null, 'offer' => AStackThatKeepsCurrent::THE_OFFER, 'confirm' => true, 'approved' => []],
+        ['wait' => false, 'service' => null, 'offer' => null, 'confirm' => true, 'approved' => []],
     ]);
 });
 
