@@ -441,6 +441,7 @@ final readonly class EveryAdapterCallThatReads
             'SubtitleFinders::subtitles' => static fn(): object => new SubtitleFinders($clients, $entropy)->subtitles($stack, $session),
             'SubtitleFinders::fetchEveryMissing' => static fn(): object => new SubtitleFinders($clients, $entropy)->fetchEveryMissing($stack, $session),
             'SubtitleFinders::fetchFor' => static fn(): object => new SubtitleFinders($clients, $entropy)->fetchFor($stack, $session, ASubtitledItem::whole(KindOfTitle::Series, 42)),
+            'SubtitleFinders::whatBecameOf' => static fn(): object => new SubtitleFinders($clients, $entropy)->whatBecameOf($stack, $session, Job::named('a-job')),
             'SubtitleFinders::prove' => static fn(): object => new SubtitleFinders($clients, $entropy)->prove($stack, $session),
             'Automators::sync' => static fn(): object => new Automators($clients, $entropy)->sync($stack, $session, self::aSyncPreviewed()),
             'Schedulers::scheduled' => static fn(): object => new Schedulers($clients, $entropy)->scheduled($stack, $session),
