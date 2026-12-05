@@ -25,11 +25,6 @@ final readonly class WhatAFetchFound implements IteratorAggregate
         return new self(array_values($each));
     }
 
-    public function isEmpty(): bool
-    {
-        return $this->each === [];
-    }
-
     /** @return Traversable<int, ALanguageFetched> */
     public function getIterator(): Traversable
     {

@@ -330,7 +330,9 @@ it('reads a quality answer with no sync as no curator, and a refused write with 
 
     expect(whatTheSyncCameTo(automatorsAnswering(MockResponse::make((string) json_encode($none)))->previewTheSync(aStackRunningAutomations(), Session::of('a-session-not-a-secret'))))->toBe('applied')
         ->and(whatTheSyncCameTo(automatorsAnswering(MockResponse::make((string) json_encode(whatAStackSaysOfItsSync(['applied' => ['outcome' => 'refused', 'why' => 'the key was refused']]))))->previewTheSync(aStackRunningAutomations(), Session::of('a-session-not-a-secret'))))
-        ->toEndWith('applied refused the key was refused');
+        ->toEndWith('applied refused the key was refused')
+        ->and(whatTheSyncCameTo(automatorsAnswering(MockResponse::make((string) json_encode(whatAStackSaysOfItsSync(['applied' => null]))))->previewTheSync(aStackRunningAutomations(), Session::of('a-session-not-a-secret'))))
+        ->toEndWith('applied nothing');
 });
 
 it('builds no yes from an answer that was not a rehearsal', function (): void {

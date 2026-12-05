@@ -25,11 +25,6 @@ final readonly class TheSubtitleProviders implements IteratorAggregate
         return new self(array_values($each));
     }
 
-    public function isEmpty(): bool
-    {
-        return $this->each === [];
-    }
-
     /** @return Traversable<int, ASubtitleProvider> */
     public function getIterator(): Traversable
     {

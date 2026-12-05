@@ -25,11 +25,6 @@ final readonly class TheFetches implements IteratorAggregate
         return new self(array_values($each));
     }
 
-    public function isEmpty(): bool
-    {
-        return $this->each === [];
-    }
-
     /** @return Traversable<int, AFetch> */
     public function getIterator(): Traversable
     {
