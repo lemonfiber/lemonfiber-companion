@@ -16,6 +16,7 @@ use Modules\Operator\Internal\Screens\SignIntoAStack;
 use Modules\Operator\Internal\Screens\WhatExtendsThisStack;
 use Modules\Operator\Internal\Screens\WhatIsLeftAloneHere;
 use Modules\Operator\Internal\Screens\WhatTheAutomationIsDoing;
+use Modules\Operator\Internal\Screens\WhereTheSubtitlesStand;
 use Modules\Stacks\Api\AStacksScreen;
 use Modules\Wayfinding\Api\TheHouseholdsTabs;
 use Native\Mobile\Edge\NativeRouter;
@@ -235,4 +236,11 @@ it('keeps a member from what the automation is doing and its quality sync', func
         ->and(everyOperatorsScreenAMemberIsKeptFrom()[AStacksScreen::Automations->value])->toBe(WhatTheAutomationIsDoing::class)
         ->and(whatIsBuiltFor(aKeychainHoldingBothSessions(), WhatTheAutomationIsDoing::class, aHouseSignedInto(A_MEMBERS_HOUSE)))->toBe(whereAMemberLands())
         ->and(whatIsBuiltFor(aKeychainHoldingBothSessions(), WhatTheAutomationIsDoing::class, aHouseSignedInto(THE_OPERATORS_HOUSE)))->toBe(WhatTheAutomationIsDoing::class);
+});
+
+it('keeps a member from the subtitle finder, its providers and its fetches', function (): void {
+    expect(everyOperatorsScreenAMemberIsKeptFrom())->toHaveKey(AStacksScreen::Subtitles->value)
+        ->and(everyOperatorsScreenAMemberIsKeptFrom()[AStacksScreen::Subtitles->value])->toBe(WhereTheSubtitlesStand::class)
+        ->and(whatIsBuiltFor(aKeychainHoldingBothSessions(), WhereTheSubtitlesStand::class, aHouseSignedInto(A_MEMBERS_HOUSE)))->toBe(whereAMemberLands())
+        ->and(whatIsBuiltFor(aKeychainHoldingBothSessions(), WhereTheSubtitlesStand::class, aHouseSignedInto(THE_OPERATORS_HOUSE)))->toBe(WhereTheSubtitlesStand::class);
 });

@@ -41,6 +41,7 @@ use Modules\Operator\Internal\Screens\WhatThisStackIsSetTo;
 use Modules\Operator\Internal\Screens\WhatThisStackRuns;
 use Modules\Operator\Internal\Screens\WhatToDoWithThis;
 use Modules\Operator\Internal\Screens\WhatWouldBePutRight;
+use Modules\Operator\Internal\Screens\WhereTheSubtitlesStand;
 use Modules\Operator\Internal\Screens\WhereThisGotTo;
 use Native\Mobile\Edge\NativeComponent;
 use Tests\Support\Fakes\AScreenUnderTheLock;
@@ -75,6 +76,7 @@ const EVERY_SCREEN_FOLLOWING_WORK = [
     TakingItOffThisMachine::class,
     TakingSomebodyOut::class,
     TheScheduledRuns::class,
+    WhereTheSubtitlesStand::class,
     WatchingOneArrive::class,
     WhatIsAlreadyOnThisMachine::class,
     WhatThisMachineKeepsHere::class,

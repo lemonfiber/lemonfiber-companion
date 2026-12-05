@@ -77,6 +77,7 @@ use Modules\Operator\Internal\Screens\WhatWouldBePutRight;
 use Modules\Operator\Internal\Screens\WhatYouAreToldAbout;
 use Modules\Operator\Internal\Screens\WhereAlertsGoHere;
 use Modules\Operator\Internal\Screens\WhereTheHouseholdComesIn;
+use Modules\Operator\Internal\Screens\WhereTheSubtitlesStand;
 use Modules\Operator\Internal\Screens\WhereThisComesFrom;
 use Modules\Operator\Internal\Screens\WhereThisGotTo;
 use Modules\Operator\Internal\Screens\WhichAppToWatchOn;
@@ -196,6 +197,7 @@ final class OperatorServiceProvider extends ServiceProvider
             Router::native(AStacksScreen::Queue->value, TheQueueHealingItself::class);
             Router::native(AStacksScreen::Scheduled->value, TheScheduledRuns::class);
             Router::native(AStacksScreen::Automations->value, WhatTheAutomationIsDoing::class);
+            Router::native(AStacksScreen::Subtitles->value, WhereTheSubtitlesStand::class);
             Router::native(AStacksScreen::Settled->value, WhatThisStackWasSetUpWith::class);
             Router::native(AStacksScreen::Decided->value, WhatSetupDecided::class);
             Router::native(AStacksScreen::Served->value, HowThisStackIsServed::class);

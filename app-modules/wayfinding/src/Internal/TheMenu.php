@@ -40,6 +40,7 @@ enum TheMenu: string
     case Queue = 'queue';
     case Scheduled = 'scheduled';
     case Automations = 'automations';
+    case Subtitles = 'subtitles';
     case SetUpWith = 'set_up_with';
     case Decided = 'decided';
     case AlreadyInstalled = 'already_installed';
@@ -75,7 +76,7 @@ enum TheMenu: string
         return match ($this) {
             self::Requests, self::Allowance, self::ViewAsMember, self::PlayingNow, self::StuckDownloads, self::FollowADownload => WhereInTheMenu::Household,
             self::InviteSomeone, self::FrontDoor, self::WatchApps, self::Passwords, self::AppKeys, self::PairAPhone, self::Serving => WhereInTheMenu::Access,
-            self::Storage, self::Backups, self::AfterARestart, self::WhileNobodyWasLooking, self::Watcher, self::Queue, self::Scheduled, self::Automations, self::SetUpWith, self::Decided, self::AlreadyInstalled, self::OtherPrograms, self::About, self::Uninstall => WhereInTheMenu::Machine,
+            self::Storage, self::Backups, self::AfterARestart, self::WhileNobodyWasLooking, self::Watcher, self::Queue, self::Scheduled, self::Automations, self::Subtitles, self::SetUpWith, self::Decided, self::AlreadyInstalled, self::OtherPrograms, self::About, self::Uninstall => WhereInTheMenu::Machine,
             self::General, self::OwnSettings, self::CopiesRun, self::LeftAlone, self::Quality, self::Connections, self::Plugins, self::Bandwidth, self::OutgoingTraffic, self::Alerts, self::WhereAlertsGo, self::History, self::Sources => WhereInTheMenu::Settings,
             self::GetHelp, self::Glossary, self::ServicesExplained => WhereInTheMenu::Help,
         };
@@ -106,6 +107,7 @@ enum TheMenu: string
             self::Queue => AStacksScreen::Queue,
             self::Scheduled => AStacksScreen::Scheduled,
             self::Automations => AStacksScreen::Automations,
+            self::Subtitles => AStacksScreen::Subtitles,
             self::SetUpWith => AStacksScreen::Settled,
             self::Decided => AStacksScreen::Decided,
             self::AlreadyInstalled => AStacksScreen::AlreadyHere,
@@ -172,6 +174,7 @@ enum TheMenu: string
             self::Queue => ['healing', 'bandage'],
             self::Scheduled => ['schedule', 'calendar.badge.clock'],
             self::Automations => ['precision_manufacturing', 'gearshape.2'],
+            self::Subtitles => ['subtitles', 'captions.bubble'],
             self::SetUpWith => ['fact_check', 'checklist'],
             self::Decided => ['edit_note', 'square.and.pencil'],
             self::AlreadyInstalled => ['inventory_2', 'shippingbox'],

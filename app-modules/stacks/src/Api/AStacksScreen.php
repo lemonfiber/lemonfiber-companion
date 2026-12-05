@@ -65,6 +65,9 @@ enum AStacksScreen: string
     /** Every automation the stack runs, each with its proof, and its quality sync. */
     case Automations = '/stacks/{stack}/automations';
 
+    /** The subtitle finder, each item missing a language, and fetching now and its proof. */
+    case Subtitles = '/stacks/{stack}/subtitles';
+
     /** What setup settled, as facts about the stack. */
     case Settled = '/stacks/{stack}/settled';
 

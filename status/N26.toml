@@ -29,4 +29,8 @@ requirement = [
   { id = "N26-R20", state = "partial", evidence = ["app-modules/operator/src/Internal/Screens/WhatTheAutomationIsDoing.php", "tests/Feature/SeeingWhatTheAutomationIsDoingTest.php", "tests/Feature/AMemberNeverOpensTheOperatorsScreensTest.php"] },
   { id = "N26-R21", state = "open" },
   { id = "N26-R22", state = "open" },
+  { id = "N26-R23", state = "done", evidence = ["app-modules/operator/src/Internal/Screens/WhereTheSubtitlesStand.php", "app-modules/operator/src/Internal/Presenters/HowTheSubtitlesRead.php", "app-modules/sdk/src/Api/TheSubtitlesRead.php", "tests/Contract/FindingSubtitlesContractTest.php", "tests/Feature/SeeingWhereTheSubtitlesStandTest.php"] },
+  { id = "N26-R24", state = "done", evidence = ["app-modules/operator/resources/views/where-the-subtitles-stand.blade.php", "tests/Feature/SeeingWhereTheSubtitlesStandTest.php"] },
+  { id = "N26-R25", state = "done", evidence = ["app-modules/operator/src/Internal/FetchesSubtitlesNow.php", "app-modules/sdk/src/Api/SubtitleFinders.php", "app-modules/sdk/src/Internal/WhatEachFetchCameTo.php", "tests/Contract/FindingSubtitlesContractTest.php", "tests/Feature/SeeingWhereTheSubtitlesStandTest.php"] },
+  { id = "N26-R26", state = "done", evidence = ["app-modules/operator/src/Internal/Screens/WhereTheSubtitlesStand.php", "tests/Feature/AMemberNeverOpensTheOperatorsScreensTest.php"] },
 ]

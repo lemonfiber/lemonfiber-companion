@@ -29,9 +29,6 @@ enum StatusField: string implements NamesAWireField
     /** Which of a disturbance's two shapes this one is. */
     case Bound = 'bound';
 
-    /** What a disturbance with no clock on it waits for. */
-    case Until = 'until';
-
     /** The run-and-exit services, as their runs left them. */
     case Scheduled = 'scheduled';
 

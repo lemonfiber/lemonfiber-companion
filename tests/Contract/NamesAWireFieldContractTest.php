@@ -69,6 +69,7 @@ use Modules\Sdk\Api\Fields\StatusField;
 use Modules\Sdk\Api\Fields\StopSeedingField;
 use Modules\Sdk\Api\Fields\StoredField;
 use Modules\Sdk\Api\Fields\SubstitutionField;
+use Modules\Sdk\Api\Fields\SubtitlesField;
 use Modules\Sdk\Api\Fields\TitleField;
 use Modules\Sdk\Api\Fields\TraceField;
 use Modules\Sdk\Api\Fields\TunedField;
@@ -137,6 +138,7 @@ function everyFieldNamedOnTheWire(): array
         ...PairingField::cases(),
         ...PluginCatalogueField::cases(),
         ...AutomationsField::cases(),
+        ...SubtitlesField::cases(),
         ...PluginsField::cases(),
         ...PreviewField::cases(),
         ...ProvenanceField::cases(),

@@ -22,7 +22,9 @@ use Modules\Kernel\Api\Awaiting;
 use Modules\Kernel\Api\Category;
 use Modules\Kernel\Api\Conclusion;
 use Modules\Kernel\Api\Cost;
+use Modules\Kernel\Api\HowAFetchWent;
 use Modules\Kernel\Api\HowAMonitorStands;
+use Modules\Kernel\Api\HowAProviderStands;
 use Modules\Kernel\Api\HowAServiceRuns;
 use Modules\Kernel\Api\HowDeliveryStands;
 use Modules\Kernel\Api\HowDriftWasJudged;
@@ -100,6 +102,7 @@ use Modules\Kernel\Api\WhereAMemberStands;
 use Modules\Kernel\Api\WhereAPhoneKeyLives;
 use Modules\Kernel\Api\WhereASyncStands;
 use Modules\Kernel\Api\WhereTheAskingStands;
+use Modules\Kernel\Api\WhereTheFinderStands;
 use Modules\Kernel\Api\WhereTheFrontDoorStands;
 use Modules\Kernel\Api\WhereTheHandoffStands;
 use Modules\Kernel\Api\WhereTheInvitationStands;
@@ -238,6 +241,9 @@ final readonly class TheWireUnions
         WhereASyncStands::class => 'state',
         WhichLimit::class => 'limit',
         HowTheSyncWent::class => 'outcome',
+        WhereTheFinderStands::class => 'state',
+        HowAFetchWent::class => 'state',
+        HowAProviderStands::class => 'state',
         WhatAStepCameTo::class => 'came',
         WhenARecipeRuns::class => 'on',
         APrivilegedShape::class => 'shape',

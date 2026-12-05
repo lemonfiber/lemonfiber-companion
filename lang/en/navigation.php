@@ -54,6 +54,7 @@ return [
         'queue' => 'Queue healing',
         'scheduled' => 'Scheduled runs',
         'automations' => 'Automations',
+        'subtitles' => 'Subtitles',
         'set_up_with' => 'Set up with',
         'decided' => 'What setup decided',
         'while_nobody_was_looking' => 'Unwatched hours',

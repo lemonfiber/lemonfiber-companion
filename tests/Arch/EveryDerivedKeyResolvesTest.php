@@ -16,7 +16,9 @@ use Modules\Kernel\Api\Conclusion;
 use Modules\Kernel\Api\Cost;
 use Modules\Kernel\Api\HandingOver;
 use Modules\Kernel\Api\HowADownloadComes;
+use Modules\Kernel\Api\HowAFetchWent;
 use Modules\Kernel\Api\HowAMonitorStands;
+use Modules\Kernel\Api\HowAProviderStands;
 use Modules\Kernel\Api\HowAServiceRuns;
 use Modules\Kernel\Api\HowDeliveryStands;
 use Modules\Kernel\Api\HowFarAHolderWasReached;
@@ -97,6 +99,7 @@ use Modules\Kernel\Api\WhereAReplacementSettled;
 use Modules\Kernel\Api\WhereASyncStands;
 use Modules\Kernel\Api\WhereItsSourceStands;
 use Modules\Kernel\Api\WhereTheAskingStands;
+use Modules\Kernel\Api\WhereTheFinderStands;
 use Modules\Kernel\Api\WhereTheFrontDoorStands;
 use Modules\Kernel\Api\WhereTheInvitationStands;
 use Modules\Kernel\Api\WhereTheLineStands;
@@ -308,6 +311,18 @@ function everyDerivedKey(): array
         WhatAnAutomationRuns::class => aPairPerCase(
             WhatAnAutomationRuns::cases(),
             static fn(WhatAnAutomationRuns $kind): array => [$kind->saidOnTheScreen()],
+        ),
+        WhereTheFinderStands::class => aPairPerCase(
+            WhereTheFinderStands::cases(),
+            static fn(WhereTheFinderStands $stands): array => [$stands->saidOnTheScreen()],
+        ),
+        HowAProviderStands::class => aPairPerCase(
+            HowAProviderStands::cases(),
+            static fn(HowAProviderStands $stands): array => [$stands->saidOnTheScreen()],
+        ),
+        HowAFetchWent::class => aPairPerCase(
+            HowAFetchWent::cases(),
+            static fn(HowAFetchWent $went): array => [$went->saidOnTheScreen()],
         ),
         WhatTheProofSays::class => aPairPerCase(
             WhatTheProofSays::cases(),

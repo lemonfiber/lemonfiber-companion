@@ -98,9 +98,6 @@ enum PluginsField: string implements NamesAWireField
     /** What asking the egress guard among an install's services to hold its control credential came to, where it was more than held at once. */
     case Secured = 'secured';
 
-    /** Whether everything the version put back placed is on the machine again. */
-    case Placed = 'placed';
-
     /** The plugin filling a capability now, which is the one going. */
     case FilledBy = 'filled_by';
 

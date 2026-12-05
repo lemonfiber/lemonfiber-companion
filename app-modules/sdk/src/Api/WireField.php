@@ -276,15 +276,7 @@ enum WireField: string implements NamesAWireField
     /** Whether a replaced value is withheld because the setting holds a credential. */
     case Withheld = 'withheld';
 
-    /**
-     * Where something was before: what a setting holds before a proposed
-     * change, and where the value a plugin replaced came from.
-     *
-     * The setting's is absent where it holds nothing yet, which is why it is
-     * read through an absence type rather than defaulted to an empty string: a
-     * blank line for *nobody has set this* tells an operator the setting is
-     * empty.
-     */
+    /** Where something was before: a setting's value before a proposed change, absent where it holds nothing and never read as blank, or where a value a plugin replaced came from. */
     case From = 'from';
 
     /**
@@ -302,14 +294,7 @@ enum WireField: string implements NamesAWireField
     /** What throttling the upload costs, where an upload limit is in force. */
     case Ratio = 'ratio';
 
-    /**
-     * What is running: the version of the running copy of lemonfiber on the
-     * `self-update` envelope, the release in use inside an `update`
-     * changelog, which is absent where the stack has not determined one, and
-     * on a `preview` which of the services that would start are already up,
-     * null where the stack could not read it; and on a `copying` the backup
-     * or restore running now, absent where none is.
-     */
+    /** What is running: the running lemonfiber's version on `self-update`, the release in use in an `update` changelog, the services already up on a `preview`, or the backup or restore running on a `copying`; absent or null where the stack has none or could not read it. */
     case Running = 'running';
 
     /**
@@ -439,14 +424,7 @@ enum WireField: string implements NamesAWireField
     /** What one release is called, in the release record either envelope carries. */
     case Version = 'version';
 
-    /**
-     * What a release delivers, in the stack's own prose.
-     *
-     * Optional on the wire, and a release the generator had nothing to say
-     * about is a state rather than a defect — read into the two arms of
-     * {@see \Modules\Kernel\Api\WhatAReleaseDelivers} so that nothing said
-     * and nothing to print cannot be confused on a row.
-     */
+    /** What a release delivers, in the stack's own prose; optional, so it is read into the two arms of {@see \Modules\Kernel\Api\WhatAReleaseDelivers}, keeping nothing said apart from nothing to print. */
     case Delivers = 'delivers';
 
     /** Whether somebody in the house would notice a release. */
@@ -1001,4 +979,13 @@ enum WireField: string implements NamesAWireField
 
     /** The kind of media something is for: an upgrade asked for one kind, or one curator's quality sync. */
     case MediaType = 'media_type';
+
+    /** Whether something was placed: everything a version put back, or a subtitle a fetch found. */
+    case Placed = 'placed';
+
+    /** An episode: its number in its season, or the one episode an item names. */
+    case Episode = 'episode';
+
+    /** Until when something holds: what a disturbance with no clock waits for, or until when a provider is rate-limited. */
+    case Until = 'until';
 }

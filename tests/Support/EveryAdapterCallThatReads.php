@@ -68,6 +68,7 @@ use Modules\Kernel\Api\ARunAgreedTo;
 use Modules\Kernel\Api\ASettingChange;
 use Modules\Kernel\Api\ASettingChangeAgreed;
 use Modules\Kernel\Api\ASettingValue;
+use Modules\Kernel\Api\ASubtitledItem;
 use Modules\Kernel\Api\ASyncPreviewed;
 use Modules\Kernel\Api\ATextToSign;
 use Modules\Kernel\Api\AWakeToRegister;
@@ -283,6 +284,7 @@ use Modules\Sdk\Api\Shelves;
 use Modules\Sdk\Api\Stalls;
 use Modules\Sdk\Api\StartLines;
 use Modules\Sdk\Api\Storekeepers;
+use Modules\Sdk\Api\SubtitleFinders;
 use Modules\Sdk\Api\Supervisors;
 use Modules\Sdk\Api\Surveyors;
 use Modules\Sdk\Api\Switchers;
@@ -436,6 +438,10 @@ final readonly class EveryAdapterCallThatReads
             'Healers::howItHeals' => static fn(): object => new Healers($clients)->howItHeals($stack, $session),
             'Automators::automations' => static fn(): object => new Automators($clients, $entropy)->automations($stack, $session),
             'Automators::previewTheSync' => static fn(): object => new Automators($clients, $entropy)->previewTheSync($stack, $session),
+            'SubtitleFinders::subtitles' => static fn(): object => new SubtitleFinders($clients, $entropy)->subtitles($stack, $session),
+            'SubtitleFinders::fetchEveryMissing' => static fn(): object => new SubtitleFinders($clients, $entropy)->fetchEveryMissing($stack, $session),
+            'SubtitleFinders::fetchFor' => static fn(): object => new SubtitleFinders($clients, $entropy)->fetchFor($stack, $session, ASubtitledItem::whole(KindOfTitle::Series, 42)),
+            'SubtitleFinders::prove' => static fn(): object => new SubtitleFinders($clients, $entropy)->prove($stack, $session),
             'Automators::sync' => static fn(): object => new Automators($clients, $entropy)->sync($stack, $session, self::aSyncPreviewed()),
             'Schedulers::scheduled' => static fn(): object => new Schedulers($clients, $entropy)->scheduled($stack, $session),
             'Schedulers::runNow' => static fn(): object => new Schedulers($clients, $entropy)->runNow($stack, $session, ServiceId::called('configarr')),
