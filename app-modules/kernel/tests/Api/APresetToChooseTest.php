@@ -90,7 +90,8 @@ it('tells a choice answered with what is in force from one for music and from wh
 
 it('asks for each act about quality by lemonfiber\'s name for it', function (): void {
     expect(WhatToDoAboutQuality::Choose->asked())->toBe('quality-set')
-        ->and(WhatToDoAboutQuality::Upgrade->asked())->toBe('quality-upgrade');
+        ->and(WhatToDoAboutQuality::Upgrade->asked())->toBe('quality-upgrade')
+        ->and(WhatToDoAboutQuality::Sync->asked())->toBe('quality-sync');
 });
 
 it('keeps what a choice for music changes, and refuses a choice silent on it', function (): void {

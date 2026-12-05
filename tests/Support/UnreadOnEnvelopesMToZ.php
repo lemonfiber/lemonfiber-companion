@@ -72,10 +72,6 @@ final readonly class UnreadOnEnvelopesMToZ
             'because' => WhatThisAppDoesNotRead::NEVER_ASKED_FOR_A_REHEARSAL,
         ],
         [
-            'path' => 'QualityEnvelope.rehearsed',
-            'because' => WhatThisAppDoesNotRead::NEVER_ASKED_FOR_A_REHEARSAL,
-        ],
-        [
             'path' => 'RanEnvelope.due',
             'because' => 'Whether a time fell due or a run was asked for at once. This app asks only at once, where it always holds; whether anything ran is read off `ran` and `held` (`N2-R41`).',
         ],
@@ -385,10 +381,6 @@ final readonly class UnreadOnEnvelopesMToZ
                 . 'diff. Carried only where the preset was put back over a hand-edit, and this app does not '
                 . 'offer that: `N24-R5` shows a hand-edit as respected and keeps the re-assert off this surface, '
                 . 'so no answer it asks for carries one.',
-        ],
-        [
-            'path' => 'QualityEnvelope.sync',
-            'because' => 'Each curator\'s quality sync with its state, its difference from the preset and its proof (`ARCH-R481`). `N26-R8` and `N26-R9` ask for it on the operator\'s screen of what the automation is doing, which this app does not have, and the quality screen draws the choice the household made, which is read.',
         ],
         [
             'path' => 'QualityEnvelope.explained',

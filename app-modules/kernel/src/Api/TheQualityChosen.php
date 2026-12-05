@@ -21,6 +21,8 @@ final readonly class TheQualityChosen
         private bool $customised,
         private WhatAChoiceMayBeMadeFrom $offered,
         private string $changes,
+        private TheQualitySyncs $syncs,
+        private bool $rehearsed,
     ) {}
 
     /**
@@ -37,7 +39,7 @@ final readonly class TheQualityChosen
         WhatAChoiceMayBeMadeFrom $offered,
         string $changes,
     ): self {
-        return new self($presets, $music, $became, $customised, $offered, trim($changes));
+        return new self($presets, $music, $became, $customised, $offered, trim($changes), TheQualitySyncs::these(), rehearsed: false);
     }
 
     /** What a choice may be made from, in the stack's words. */
@@ -79,5 +81,22 @@ final readonly class TheQualityChosen
     public function customised(): bool
     {
         return $this->customised;
+    }
+
+    /** The same answer, with each curator's quality sync and whether it was a rehearsal. */
+    public function syncing(TheQualitySyncs $syncs, bool $rehearsed): self
+    {
+        return new self($this->presets, $this->music, $this->became, $this->customised, $this->offered, $this->changes, $syncs, $rehearsed);
+    }
+
+    public function syncs(): TheQualitySyncs
+    {
+        return $this->syncs;
+    }
+
+    /** Whether the stack answered a rehearsal, writing nothing. */
+    public function wasRehearsed(): bool
+    {
+        return $this->rehearsed;
     }
 }

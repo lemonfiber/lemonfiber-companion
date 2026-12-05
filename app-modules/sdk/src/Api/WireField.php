@@ -992,4 +992,13 @@ enum WireField: string implements NamesAWireField
 
     /** What going without one service, or one plugin, costs the house. */
     case WithoutIt = 'without_it';
+
+    /** What a check ran against: what a credential store protects against, or what an automation's proof was run against. */
+    case Against = 'against';
+
+    /** The instant an automation's proof last ran. */
+    case Checked = 'checked';
+
+    /** The kind of media something is for: an upgrade asked for one kind, or one curator's quality sync. */
+    case MediaType = 'media_type';
 }

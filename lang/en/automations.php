@@ -1,0 +1,65 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'title' => 'What the automation is doing',
+    'proof_not_running' => 'Each one is working only where its proof held against real data. Running is not working, and a proof that has not held yet is not yet proven.',
+    'nothing' => 'This stack runs no automations',
+    'against' => 'Proved against :against',
+    'checked' => 'Last checked :ago',
+    'never_checked' => 'Its proof has not run yet',
+    'kind' => [
+        'cross-seed' => 'Cross-seeding',
+        'announce' => 'Announce-driven grabbing',
+        'quality-sync' => 'Quality-profile sync',
+        'cleanup' => 'Library cleanup',
+        'playback-stats' => 'Playback statistics',
+        'metrics' => 'Metrics',
+    ],
+    'proof' => [
+        'working' => 'Working',
+        'unproven' => 'Not yet proven',
+        'unknown' => 'Can\'t tell',
+    ],
+    'sync' => [
+        'open' => 'Quality sync',
+        'title' => 'Quality sync',
+        'read_back' => 'A curator is in sync only where the read-back found the formats and scores written. A write the curator accepted is not proof.',
+        'none' => 'No curator is held to the preset by a quality sync',
+        'curator' => ':curator, for :media',
+        'previewed' => 'Previewed. Nothing was written. Applying writes what is shown here.',
+        'nothing_to_write' => 'Previewed. Nothing would be written.',
+        'preview' => 'Preview the sync',
+        'apply' => 'Apply previewed sync',
+        'back' => 'Back to automations',
+        'format_created' => 'Creates the custom format :format',
+        'format_removed' => 'Removes the custom format :format',
+        'profile_created' => 'Creates the quality profile :profile',
+        'score' => ':profile: :format scores :to, was :from',
+        'score_new' => ':profile: :format scores :to, was not scored',
+        'limit_changed' => ':profile: its :limit becomes :to, was :from',
+        'state' => [
+            'unconfigured' => 'Not set up',
+            'in-sync' => 'In sync: the read-back confirmed it',
+            'drift' => 'Drifted from the preset',
+            'previewed' => 'Previewed, nothing written',
+            'waiting' => 'Waiting to be applied',
+            'failed' => 'Failed: the read-back did not find what was written',
+            'unreached' => 'Not reached: the read-back could not read it, so nothing is proven',
+            'conflict' => 'Conflict: another tool writes the same curator, so it is not applied again',
+            'source-unavailable' => 'The catalogue could not be reached, so nothing was applied',
+        ],
+        'applied' => [
+            'written' => 'Written. Only the read-back says whether it holds.',
+            'rehearsed' => 'Rehearsed. Nothing was written.',
+            'unchanged' => 'Nothing needed writing.',
+            'kept' => 'A hand edit was kept at :said',
+            'refused' => 'The curator refused it: :said',
+        ],
+        'limit' => [
+            'minimum' => 'minimum score',
+            'cutoff' => 'cutoff score',
+        ],
+    ],
+];

@@ -48,7 +48,7 @@ const NOT_SENT_BECAUSE = [
  * Moving one out is the work: building the screen that sends it, or writing the
  * requirement that says why the app does not.
  */
-const NOT_SENT_YET = ['quality-sync', 'subtitles-fetch', 'subtitles-prove', 'subtitle-flag'];
+const NOT_SENT_YET = ['subtitles-fetch', 'subtitles-prove', 'subtitle-flag'];
 
 /**
  * Every action the contract lists, by its name, with the request class that sends it.

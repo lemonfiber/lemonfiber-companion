@@ -62,6 +62,9 @@ enum AStacksScreen: string
     /** Every run-and-exit service and how its last run went. */
     case Scheduled = '/stacks/{stack}/scheduled';
 
+    /** Every automation the stack runs, each with its proof, and its quality sync. */
+    case Automations = '/stacks/{stack}/automations';
+
     /** What setup settled, as facts about the stack. */
     case Settled = '/stacks/{stack}/settled';
 

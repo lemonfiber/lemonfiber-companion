@@ -47,6 +47,7 @@ use Modules\Kernel\Api\HowTheImportLinked;
 use Modules\Kernel\Api\HowTheLineWasMeasured;
 use Modules\Kernel\Api\HowTheNotesStand;
 use Modules\Kernel\Api\HowTheStackIsRunning;
+use Modules\Kernel\Api\HowTheSyncWent;
 use Modules\Kernel\Api\HowToUndoIt;
 use Modules\Kernel\Api\HowWellADeviceIsServed;
 use Modules\Kernel\Api\KindOfAlertBackEnd;
@@ -69,6 +70,7 @@ use Modules\Kernel\Api\WhatADownloadClientSaid;
 use Modules\Kernel\Api\WhatAKeyIsFor;
 use Modules\Kernel\Api\WhatALimitCameTo;
 use Modules\Kernel\Api\WhatAnAskBecame;
+use Modules\Kernel\Api\WhatAnAutomationRuns;
 use Modules\Kernel\Api\WhatAStepCameTo;
 use Modules\Kernel\Api\WhatAVolumeHolds;
 use Modules\Kernel\Api\WhatBecameOfAnAct;
@@ -86,6 +88,7 @@ use Modules\Kernel\Api\WhatKeepsItRunning;
 use Modules\Kernel\Api\WhatLemonfiberAsksFor;
 use Modules\Kernel\Api\WhatSortItIs;
 use Modules\Kernel\Api\WhatTheHandoffNeedsNext;
+use Modules\Kernel\Api\WhatTheProofSays;
 use Modules\Kernel\Api\WhatToDoNext;
 use Modules\Kernel\Api\WhatToDoWithTheDownloads;
 use Modules\Kernel\Api\WhenARecipeRuns;
@@ -95,6 +98,7 @@ use Modules\Kernel\Api\WhereAFoundTitleStands;
 use Modules\Kernel\Api\WhereAKeyStands;
 use Modules\Kernel\Api\WhereAMemberStands;
 use Modules\Kernel\Api\WhereAPhoneKeyLives;
+use Modules\Kernel\Api\WhereASyncStands;
 use Modules\Kernel\Api\WhereTheAskingStands;
 use Modules\Kernel\Api\WhereTheFrontDoorStands;
 use Modules\Kernel\Api\WhereTheHandoffStands;
@@ -107,6 +111,7 @@ use Modules\Kernel\Api\WhereTheWalkthroughIs;
 use Modules\Kernel\Api\WhereThisCopyStands;
 use Modules\Kernel\Api\WhetherHealingActs;
 use Modules\Kernel\Api\WhetherTheyCanAsk;
+use Modules\Kernel\Api\WhichLimit;
 use Modules\Kernel\Api\WhichRemoval;
 use Modules\Kernel\Api\WhichWalk;
 use Modules\Kernel\Api\WhichWayItLooks;
@@ -228,6 +233,11 @@ final readonly class TheWireUnions
         HowSeriousAConnectionIs::class => 'severity',
         WhatGoingBackDoes::class => 'does',
         WhatAChangePuts::class => 'puts',
+        WhatAnAutomationRuns::class => 'kind',
+        WhatTheProofSays::class => 'state',
+        WhereASyncStands::class => 'state',
+        WhichLimit::class => 'limit',
+        HowTheSyncWent::class => 'outcome',
         WhatAStepCameTo::class => 'came',
         WhenARecipeRuns::class => 'on',
         APrivilegedShape::class => 'shape',

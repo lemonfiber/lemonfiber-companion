@@ -17,11 +17,6 @@ enum UpgradeField: string implements NamesAWireField
 {
     use SaysWhereItSits;
 
-    /**
-     * A kind of media: the one an upgrade covers, and the one a quality choice
-     * is asked for, where it is for one kind rather than everything.
-     */
-    case MediaType = 'media_type';
 
     /** What upgrading one kind takes in total, as bytes or as why it could not be worked out. */
     case Total = 'total';

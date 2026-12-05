@@ -21,6 +21,9 @@ enum WhatToDoAboutQuality: string implements AnAction
     /** Fetch the library again at the presets in force, described first. */
     case Upgrade = 'upgrade';
 
+    /** Hold each curator's quality profiles to the preset, previewed first. */
+    case Sync = 'sync';
+
     /**
      * lemonfiber's word for it.
      *
@@ -33,6 +36,7 @@ enum WhatToDoAboutQuality: string implements AnAction
         return match ($this) {
             self::Choose => 'quality-set',
             self::Upgrade => 'quality-upgrade',
+            self::Sync => 'quality-sync',
         };
     }
 }
