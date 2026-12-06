@@ -20,7 +20,7 @@ final readonly class TheSubtitleFinder
         private bool $rehearsed,
     ) {}
 
-    /** What the stack answered; `$finder` is empty where the stack names none. */
+    /** What the stack answered, with no fetch asked; `$finder` is empty where the stack names none. */
     public static function reported(
         WhereTheFinderStands $stands,
         string $finder,
@@ -28,10 +28,14 @@ final readonly class TheSubtitleFinder
         TheSubtitleProviders $providers,
         TheItemsMissingSubtitles $missing,
         ItsProof $proof,
-        TheFetches $fetched,
-        bool $rehearsed,
     ): self {
-        return new self($stands, $finder, $languages, $providers, $missing, $proof, $fetched, $rehearsed);
+        return new self($stands, $finder, $languages, $providers, $missing, $proof, fetched: TheFetches::these(), rehearsed: false);
+    }
+
+    /** The same answer, with what each fetch it was asked came to and whether it was a rehearsal. */
+    public function fetching(TheFetches $fetched, bool $rehearsed): self
+    {
+        return new self($this->stands, $this->finder, $this->languages, $this->providers, $this->missing, $this->proof, $fetched, $rehearsed);
     }
 
     public function stands(): WhereTheFinderStands

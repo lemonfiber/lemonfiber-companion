@@ -52,6 +52,7 @@ final readonly class TheSubtitlesRead
             SubtitleProvidersRead::in($data),
             self::missing($data),
             ItsProofRead::on($data, SubtitlesAreUnreadable::missing(WireField::Proof)),
+        )->fetching(
             WhatEachFetchCameTo::in(Optional::rows($data, SubtitlesField::Fetched, SubtitlesAreUnreadable::missing(SubtitlesField::Fetched))),
             Required::flag($data, WireField::Rehearsed, SubtitlesAreUnreadable::missing(WireField::Rehearsed)),
         );

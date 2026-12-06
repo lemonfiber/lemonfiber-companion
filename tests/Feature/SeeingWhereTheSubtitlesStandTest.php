@@ -88,9 +88,7 @@ function aFinderMissingTwo(WhereTheFinderStands $stands = WhereTheFinderStands::
             AnItemMissingSubtitles::of(ASubtitledItem::whole(KindOfTitle::Film, 7), SubtitleLanguages::these('nl', 'en')),
         ),
         ItsProof::of($proof, 'a local item', WhenItSays::unsaid(), $proof === WhatTheProofSays::Working ? '' : 'no test fetch has placed one yet'),
-        $fetched ?? TheFetches::these(),
-        rehearsed: false,
-    );
+    )->fetching($fetched ?? TheFetches::these(), rehearsed: false);
 }
 
 function aFinderMissingNone(): TheSubtitleFinder
@@ -102,8 +100,6 @@ function aFinderMissingNone(): TheSubtitleFinder
         TheSubtitleProviders::these(),
         TheItemsMissingSubtitles::these(),
         ItsProof::of(WhatTheProofSays::Unknown, 'a local item', WhenItSays::unsaid(), ''),
-        TheFetches::these(),
-        rehearsed: false,
     );
 }
 

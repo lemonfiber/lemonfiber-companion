@@ -82,6 +82,7 @@ function theSameFinder(): TheSubtitleFinder
             AnItemMissingSubtitles::of($film, SubtitleLanguages::these('nl', 'en')),
         ),
         ItsProof::of(WhatTheProofSays::Unproven, 'a local item', WhenItSays::unsaid(), 'no test fetch has placed one yet'),
+    )->fetching(
         TheFetches::these(
             AFetch::fetched($episode, WhatAFetchFound::these(ALanguageFetched::placed('/tv/show/s01e03.nl.srt', 'nl', 'opensubtitles'), ALanguageFetched::unfound('en', 'no provider had it'))),
             AFetch::rehearsed($film),
