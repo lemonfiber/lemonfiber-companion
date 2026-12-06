@@ -25,6 +25,7 @@ use Modules\Kernel\Api\Cost;
 use Modules\Kernel\Api\HowAFetchWent;
 use Modules\Kernel\Api\HowAMonitorStands;
 use Modules\Kernel\Api\HowAProviderStands;
+use Modules\Kernel\Api\HowAScoreStands;
 use Modules\Kernel\Api\HowAServiceRuns;
 use Modules\Kernel\Api\HowDeliveryStands;
 use Modules\Kernel\Api\HowDriftWasJudged;
@@ -253,6 +254,7 @@ final readonly class TheWireUnions
         KindOfTitle::class => 'kind',
         UnitOfTitle::class => 'unit',
         WhereAFoundTitleStands::class => 'stands',
+        HowAScoreStands::class => 'standing',
         WhatAnAskBecame::class => 'outcome',
 
         // `state` twice, and that is the wire's name rather than a mistake here:

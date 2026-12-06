@@ -8,6 +8,7 @@ use Modules\Kernel\Api\APrivilegedShape;
 use Modules\Kernel\Api\Availability;
 use Modules\Kernel\Api\Category;
 use Modules\Kernel\Api\Conclusion;
+use Modules\Kernel\Api\HowAScoreStands;
 use Modules\Kernel\Api\HowAServiceRuns;
 use Modules\Kernel\Api\HowAVolumeWasRead;
 use Modules\Kernel\Api\HowDeliveryStands;
@@ -925,6 +926,13 @@ it('everything asking a service about quality can come to has a case', function 
 
     expect($words)->not->toBe([], 'no outcome states were found in the generated upgrade envelope');
     expect(TheWireUnions::valuesOf(WhereTheAskingStands::cases()))->toBe($words);
+});
+
+it('everywhere the score of a release can stand has a case', function (): void {
+    $standings = TheWireUnions::unionIn(TheGeneratedEnvelopes::theGeneratedEnvelope('QualityEnvelope'), 'standing');
+
+    expect($standings)->not->toBe([], 'no standing union was found in the generated quality envelope');
+    expect(TheWireUnions::valuesOf(HowAScoreStands::cases()))->toBe($standings);
 });
 
 it('every service manager the contract describes has a case', function (): void {

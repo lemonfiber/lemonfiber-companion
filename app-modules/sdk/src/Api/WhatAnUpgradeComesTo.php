@@ -111,13 +111,13 @@ final readonly class WhatAnUpgradeComesTo
      */
     private static function total(array $row, int $position): WhatUpgradingItTakes
     {
-        $refused = QualityIsUnreadable::entry(UpgradeEnvelope::KIND->value, WireField::Media, UpgradeField::Total, $position);
+        $refused = QualityIsUnreadable::entry(UpgradeEnvelope::KIND->value, WireField::Media, WireField::Total, $position);
 
-        if (! array_key_exists(UpgradeField::Total->value, $row) || ! is_array($row[UpgradeField::Total->value]) || count($row[UpgradeField::Total->value]) !== 1) {
+        if (! array_key_exists(WireField::Total->value, $row) || ! is_array($row[WireField::Total->value]) || count($row[WireField::Total->value]) !== 1) {
             throw $refused;
         }
 
-        $total = $row[UpgradeField::Total->value];
+        $total = $row[WireField::Total->value];
 
         if (! array_key_exists(WireField::Bytes->value, $total)) {
             return WhatUpgradingItTakes::unknown(Required::text($total, UpgradeField::Unknown, $refused));

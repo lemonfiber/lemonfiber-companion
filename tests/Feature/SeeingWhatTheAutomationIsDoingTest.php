@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 use Modules\Kernel\Api\ACuratorsSync;
 use Modules\Kernel\Api\Address;
+use Modules\Kernel\Api\AFormatScored;
 use Modules\Kernel\Api\ALimitChange;
 use Modules\Kernel\Api\AnAutomation;
 use Modules\Kernel\Api\APresetInForce;
 use Modules\Kernel\Api\AScoreChange;
 use Modules\Kernel\Api\Fingerprint;
+use Modules\Kernel\Api\HowAScoreStands;
 use Modules\Kernel\Api\HowTheSyncWent;
 use Modules\Kernel\Api\Instant;
 use Modules\Kernel\Api\ItsProof;
 use Modules\Kernel\Api\KindOfObstacle;
+use Modules\Kernel\Api\KindOfTitle;
 use Modules\Kernel\Api\Nonce;
 use Modules\Kernel\Api\Obstacle;
 use Modules\Kernel\Api\Session;
@@ -20,26 +23,31 @@ use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\StackId;
 use Modules\Kernel\Api\StackName;
 use Modules\Kernel\Api\TheAutomations;
+use Modules\Kernel\Api\TheFormatsScored;
 use Modules\Kernel\Api\TheLimitChanges;
 use Modules\Kernel\Api\TheNamesASyncWrites;
 use Modules\Kernel\Api\ThePresetsInForce;
 use Modules\Kernel\Api\TheQualityChosen;
 use Modules\Kernel\Api\TheQualitySyncs;
 use Modules\Kernel\Api\TheScoreChanges;
+use Modules\Kernel\Api\TheScoreExplained;
 use Modules\Kernel\Api\WhatAChoiceMayBeMadeFrom;
 use Modules\Kernel\Api\WhatAnAutomationRuns;
 use Modules\Kernel\Api\WhatASyncWouldChange;
 use Modules\Kernel\Api\WhatBecameOfTheChoice;
 use Modules\Kernel\Api\WhatMusicIsSetTo;
 use Modules\Kernel\Api\WhatTheProofSays;
+use Modules\Kernel\Api\WhatTheScoreCameTo;
 use Modules\Kernel\Api\WhatTheSyncWrote;
 use Modules\Kernel\Api\WhatWasFoundOfTheQuality;
 use Modules\Kernel\Api\WhenItSays;
 use Modules\Kernel\Api\WhereASyncStands;
 use Modules\Kernel\Api\WhichLimit;
+use Modules\Kernel\Api\WhoScoresIt;
 use Modules\Kernel\Api\Whose;
 use Modules\Kernel\Api\WordsToChooseFrom;
 use Modules\Operator\Internal\Screens\WhatTheAutomationIsDoing;
+use Modules\Operator\Internal\ViewModels\AKindToExplainAsShown;
 use Modules\Stacks\Api\AStacksScreen;
 use Native\Mobile\Edge\NativeRouter;
 use Tests\Support\AroundThePhone;
@@ -302,4 +310,126 @@ it('asks once a frame, and again when asked again', function (): void {
     WhatTheDeviceWouldDraw::by($screen);
 
     expect($automations->asked())->toBe(['automations', 'automations']);
+});
+
+/** A release's score as `radarr` explains it, standing as given. */
+function aScoreExplained(HowAScoreStands $stands, WhoScoresIt $scorer, string $why = '', AFormatScored ...$formats): WhatTheScoreCameTo
+{
+    $total = 0;
+
+    foreach ($formats as $format) {
+        $total += $format->score();
+    }
+
+    return WhatTheScoreCameTo::explained(TheScoreExplained::of('Sintel.2010.1080p.BluRay.x265', 'movies', $scorer, TheFormatsScored::these(...$formats), $stands->wasScored() ? $total : 0, $stands, $why));
+}
+
+/** The quality sync's detail, open, with `$release` typed and asked about as a film. */
+function theScoreAskedAbout(AStackThatRunsAutomations $automations, string $release = 'Sintel.2010.1080p.BluRay.x265'): WhatTheAutomationIsDoing
+{
+    $screen = theAutomationsScreen($automations);
+    $screen->openTheSync();
+    $screen->release = $release;
+    $screen->explainAs(KindOfTitle::Film->value);
+    $screen->explain();
+
+    return $screen;
+}
+
+it('explains a typed release as the curator filing it scores it: each format, the total, and where it stands', function (): void {
+    $automations = AStackThatRunsAutomations::with(theAutomationsRunning())->explaining(aScoreExplained(
+        HowAScoreStands::Taken,
+        WhoScoresIt::profiled('radarr', 'Balanced', 10, 150),
+        '',
+        AFormatScored::of('x265', 100),
+        AFormatScored::of('BluRay', 25),
+    ));
+    $said = WhatTheDeviceWouldDraw::by(theScoreAskedAbout($automations))->said();
+
+    expect(array_values(array_diff($automations->asked(), ['automations'])))->toBe(['explain Sintel.2010.1080p.BluRay.x265 as movies'])
+        ->and($said)->toContain(anAutomationsLine('automations.explain.title'))
+        ->and($said)->toContain(anAutomationsLine(HowAScoreStands::Taken->saidOnTheScreen()))
+        ->and($said)->toContain(anAutomationsLine('automations.explain.scored_by', ['curator' => 'radarr', 'profile' => 'Balanced', 'minimum' => '10', 'cutoff' => '150']))
+        ->and($said)->toContain(anAutomationsLine('automations.explain.format_scores', ['format' => 'x265', 'score' => '100']))
+        ->and($said)->toContain(anAutomationsLine('automations.explain.format_scores', ['format' => 'BluRay', 'score' => '25']))
+        ->and($said)->toContain(anAutomationsLine('automations.explain.total', ['total' => '125']));
+});
+
+it('says where each scored total stands against the minimum and the cutoff', function (HowAScoreStands $stands, int $score): void {
+    $automations = AStackThatRunsAutomations::with(theAutomationsRunning())->explaining(aScoreExplained($stands, WhoScoresIt::profiled('radarr', 'Balanced', 10, 150), '', AFormatScored::of('x265', $score)));
+    $said = WhatTheDeviceWouldDraw::by(theScoreAskedAbout($automations))->said();
+
+    expect($said)->toContain(anAutomationsLine($stands->saidOnTheScreen()))
+        ->and($said)->toContain(anAutomationsLine('automations.explain.total', ['total' => (string) $score]));
+})->with([
+    'below the minimum' => [HowAScoreStands::BelowMinimum, -50],
+    'at the cutoff' => [HowAScoreStands::AtCutoff, 150],
+]);
+
+it('says a release no profile scores is not scored, and draws no total or score for it', function (): void {
+    $automations = AStackThatRunsAutomations::with(theAutomationsRunning())->explaining(aScoreExplained(
+        HowAScoreStands::Unprofiled,
+        WhoScoresIt::unprofiled('radarr'),
+        'no quality profile matches the movie',
+        AFormatScored::of('x265', 0),
+    ));
+    $said = WhatTheDeviceWouldDraw::by(theScoreAskedAbout($automations))->said();
+
+    expect($said)->toContain(anAutomationsLine(HowAScoreStands::Unprofiled->saidOnTheScreen()))
+        ->and($said)->toContain(anAutomationsLine('automations.explain.asked_of', ['curator' => 'radarr']))
+        ->and($said)->toContain('no quality profile matches the movie')
+        ->and($said)->toContain(anAutomationsLine('automations.explain.format_matched', ['format' => 'x265']))
+        ->and($said)->not->toContain(anAutomationsLine('automations.explain.format_scores', ['format' => 'x265', 'score' => '0']))
+        ->and($said)->not->toContain(anAutomationsLine('automations.explain.total', ['total' => '0']));
+});
+
+it('says a release the curator could not be asked about cannot be told, with why, and claims no format for it', function (): void {
+    $automations = AStackThatRunsAutomations::with(theAutomationsRunning())->explaining(aScoreExplained(HowAScoreStands::Unknown, WhoScoresIt::noCurator(), 'no curator files movies'));
+    $said = WhatTheDeviceWouldDraw::by(theScoreAskedAbout($automations))->said();
+
+    expect($said)->toContain(anAutomationsLine(HowAScoreStands::Unknown->saidOnTheScreen()))
+        ->and($said)->toContain(anAutomationsLine('automations.explain.no_curator'))
+        ->and($said)->toContain('no curator files movies')
+        ->and($said)->not->toContain(anAutomationsLine('automations.explain.no_formats'))
+        ->and($said)->not->toContain(anAutomationsLine('automations.explain.total', ['total' => '0']));
+});
+
+it('says what stood in the way where the score could not be asked', function (): void {
+    $automations = AStackThatRunsAutomations::with(theAutomationsRunning())->explaining(WhatTheScoreCameTo::met(Obstacle::of(KindOfObstacle::StackDidNotAnswer)));
+    $screen = theScoreAskedAbout($automations);
+
+    expect($screen->explained?->went->cameBack())->toBeFalse()
+        ->and(WhatTheDeviceWouldDraw::by($screen)->said())->toContain(anAutomationsLine(KindOfObstacle::StackDidNotAnswer->said()));
+});
+
+it('asks nothing without a title, explains only as a series or a film, and forgets the score when the detail closes', function (): void {
+    $automations = AStackThatRunsAutomations::with(theAutomationsRunning())->explaining(aScoreExplained(HowAScoreStands::Unknown, WhoScoresIt::noCurator(), 'no curator files movies'));
+    $screen = theScoreAskedAbout($automations, '   ');
+
+    expect($screen->mayExplain())->toBeFalse()
+        ->and($screen->explained)->toBeNull()
+        ->and(array_values(array_diff($automations->asked(), ['automations'])))->toBe([]);
+
+    $screen->explainAs(KindOfTitle::Music->value);
+    $screen->explainAs('juggling');
+
+    expect($screen->explainedAs)->toBe(KindOfTitle::Film->value)
+        ->and(array_map(static fn(AKindToExplainAsShown $kind): string => $kind->word, $screen->kindsToExplainAs()))->toBe([KindOfTitle::Film->value, KindOfTitle::Series->value]);
+
+    $screen->release = 'Sintel';
+    $screen->explainedAs = KindOfTitle::Music->value;
+    $screen->explain();
+
+    expect($screen->mayExplain())->toBeFalse()
+        ->and($screen->explained)->toBeNull();
+
+    $screen->explainAs(KindOfTitle::Series->value);
+    $screen->explain();
+
+    expect($screen->explained)->not->toBeNull()
+        ->and(array_values(array_diff($automations->asked(), ['automations'])))->toBe(['explain Sintel as tv']);
+
+    $screen->closeTheSync();
+
+    expect($screen->explained)->toBeNull();
 });

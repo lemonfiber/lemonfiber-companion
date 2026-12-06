@@ -59,6 +59,7 @@ use Modules\Kernel\Api\APresetToChoose;
 use Modules\Kernel\Api\AProofOfThisPhone;
 use Modules\Kernel\Api\APushName;
 use Modules\Kernel\Api\ARecipeRunAgreed;
+use Modules\Kernel\Api\AReleaseToExplain;
 use Modules\Kernel\Api\ARemoval;
 use Modules\Kernel\Api\ARemovalAgreed;
 use Modules\Kernel\Api\AResetAgreed;
@@ -438,6 +439,8 @@ final readonly class EveryAdapterCallThatReads
             'Healers::howItHeals' => static fn(): object => new Healers($clients)->howItHeals($stack, $session),
             'Automators::automations' => static fn(): object => new Automators($clients, $entropy)->automations($stack, $session),
             'Automators::previewTheSync' => static fn(): object => new Automators($clients, $entropy)->previewTheSync($stack, $session),
+            'Automators::explain' => static fn(): object
+                => new Automators($clients, $entropy)->explain($stack, $session, AReleaseToExplain::of('Sintel.2010.1080p', KindOfTitle::Film)),
             'SubtitleFinders::subtitles' => static fn(): object => new SubtitleFinders($clients, $entropy)->subtitles($stack, $session),
             'SubtitleFinders::fetchEveryMissing' => static fn(): object => new SubtitleFinders($clients, $entropy)->fetchEveryMissing($stack, $session),
             'SubtitleFinders::fetchFor' => static fn(): object => new SubtitleFinders($clients, $entropy)->fetchFor($stack, $session, ASubtitledItem::whole(KindOfTitle::Series, 42)),

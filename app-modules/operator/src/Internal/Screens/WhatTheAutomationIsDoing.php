@@ -21,6 +21,7 @@ use Modules\Kernel\Api\TheQualityChosen;
 use Modules\Kernel\Api\WatchingTheAutomations;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\WhatWasFoundOfTheQuality;
+use Modules\Operator\Internal\ExplainsAReleasesScore;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowTheAutomationsRead;
 use Modules\Operator\Internal\Presenters\HowTheSyncReads;
@@ -34,7 +35,7 @@ use Native\Mobile\Attributes\Lazy;
 use Native\Mobile\Edge\NativeComponent;
 
 /**
- * Every automation the stack runs with its proof, and its quality sync previewed and applied, to the operator alone.
+ * Every automation the stack runs with its proof, its quality sync previewed and applied, and a release's score explained, to the operator alone.
  */
 #[Lazy]
 #[Concealed]
@@ -47,6 +48,7 @@ final class WhatTheAutomationIsDoing extends NativeComponent
     use LetsGoOfARefusedSession;
     use FindsItsWayAround;
     use DrawsItsTemplate;
+    use ExplainsAReleasesScore;
 
     public const string TEMPLATE = 'operator::what-the-automation-is-doing';
 
@@ -78,6 +80,7 @@ final class WhatTheAutomationIsDoing extends NativeComponent
         $this->answered = null;
         $this->sync = null;
         $this->previewed = null;
+        $this->explained = null;
     }
 
     /** The automations, asked once. */
@@ -109,6 +112,7 @@ final class WhatTheAutomationIsDoing extends NativeComponent
         $this->syncOpen = false;
         $this->sync = null;
         $this->previewed = null;
+        $this->explained = null;
     }
 
     /** Where each curator's sync stands, asked once. */
