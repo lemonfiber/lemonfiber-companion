@@ -62,6 +62,7 @@ use Tests\Support\Fakes\StacksInMemory;
 use Tests\Support\Fakes\StandingsInMemory;
 use Tests\Support\Fakes\WorkLeftRunningInMemory;
 use Tests\Support\NoticingWhatIsNew;
+use Tests\Support\WhatMarkupDraws;
 use Tests\Support\WhatTheDeviceWouldDraw;
 use Tests\Support\WhatThePhoneKeeps;
 
@@ -245,10 +246,10 @@ function theMarksOnTheBar(NativeComponent $screen): array
 function noTabIsMarked(): array
 {
     return [
-        'health' => ['badge' => '', 'said' => ''],
-        'repairs' => ['badge' => '', 'said' => ''],
-        'services' => ['badge' => '', 'said' => ''],
-        'updates' => ['badge' => '', 'said' => ''],
+        'health' => ['badge' => '', 'said' => WhatMarkupDraws::words('navigation.health')],
+        'repairs' => ['badge' => '', 'said' => WhatMarkupDraws::words('navigation.repairs')],
+        'services' => ['badge' => '', 'said' => WhatMarkupDraws::words('navigation.services')],
+        'updates' => ['badge' => '', 'said' => WhatMarkupDraws::words('navigation.updates')],
     ];
 }
 
@@ -268,8 +269,8 @@ it('marks Health and Updates with how many new items each holds, as text and a s
 
     expect(theMarksOnTheBar($listening->screen))->toBe([
         'health' => ['badge' => '1', 'said' => trans_choice('news.new_on_tab', 1, ['tab' => __('navigation.health')])],
-        'repairs' => ['badge' => '', 'said' => ''],
-        'services' => ['badge' => '', 'said' => ''],
+        'repairs' => ['badge' => '', 'said' => WhatMarkupDraws::words('navigation.repairs')],
+        'services' => ['badge' => '', 'said' => WhatMarkupDraws::words('navigation.services')],
         'updates' => ['badge' => '2', 'said' => trans_choice('news.new_on_tab', 2, ['tab' => __('navigation.updates')])],
     ])
         ->and(trans_choice('news.new_on_tab', 2, ['tab' => __('navigation.updates')]))->toBe('Updates, 2 new')
@@ -289,8 +290,8 @@ it('marks the tabs on each tab\'s screen, which holds the stack\'s stream while 
 
     expect(theMarksOnTheBar($screen))->toBe([
         'health' => ['badge' => '1', 'said' => trans_choice('news.new_on_tab', 1, ['tab' => __('navigation.health')])],
-        'repairs' => ['badge' => '', 'said' => ''],
-        'services' => ['badge' => '', 'said' => ''],
+        'repairs' => ['badge' => '', 'said' => WhatMarkupDraws::words('navigation.repairs')],
+        'services' => ['badge' => '', 'said' => WhatMarkupDraws::words('navigation.services')],
         'updates' => ['badge' => '1', 'said' => trans_choice('news.new_on_tab', 1, ['tab' => __('navigation.updates')])],
     ]);
 })->with(TheTabs::cases());
@@ -308,8 +309,8 @@ it('marks the tabs on a screen no tab owns, which holds the stack\'s stream whil
 
     expect(theMarksOnTheBar($screen))->toBe([
         'health' => ['badge' => '1', 'said' => trans_choice('news.new_on_tab', 1, ['tab' => __('navigation.health')])],
-        'repairs' => ['badge' => '', 'said' => ''],
-        'services' => ['badge' => '', 'said' => ''],
+        'repairs' => ['badge' => '', 'said' => WhatMarkupDraws::words('navigation.repairs')],
+        'services' => ['badge' => '', 'said' => WhatMarkupDraws::words('navigation.services')],
         'updates' => ['badge' => '1', 'said' => trans_choice('news.new_on_tab', 1, ['tab' => __('navigation.updates')])],
     ]);
 })->with(['what to do with a service', 'what a service said', 'the words the menu opens', 'following a walk']);
@@ -352,7 +353,7 @@ it('carries no mark for a kind switched off', function (): void {
     NoticingWhatIsNew::markingOver($seal, $kept)->markNoLonger(theStackWhoseTabsAreMarked()->id(), KindOfNews::Update);
     $listening->wakesAt(2);
 
-    expect(theMarksOnTheBar($listening->screen)['updates'])->toBe(['badge' => '', 'said' => ''])
+    expect(theMarksOnTheBar($listening->screen)['updates'])->toBe(['badge' => '', 'said' => WhatMarkupDraws::words('navigation.updates')])
         ->and(theMarksOnTheBar($listening->screen)['health']['badge'])->toBe('1');
 });
 

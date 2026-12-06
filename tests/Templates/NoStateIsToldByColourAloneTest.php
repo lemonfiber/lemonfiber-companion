@@ -68,7 +68,7 @@ it('finds colours chosen at runtime and branches that differ only in colour to j
         ->and($branches)->toBeGreaterThan(0);
 });
 
-it('paints a colour chosen at runtime only on a tone\'s own glyph or a glyph that says no state', function () use ($templates): void {
+it('paints a colour chosen at runtime only on the glyph of a tone or a glyph that says no state', function () use ($templates): void {
     $offenders = [];
 
     foreach ($templates as $template) {
@@ -95,7 +95,7 @@ it('paints a colour chosen at runtime only on a tone\'s own glyph or a glyph tha
     ));
 });
 
-it('draws a tone\'s glyph wherever branches differ only in colour', function () use ($templates): void {
+it('draws the glyph of a tone wherever branches differ only in colour', function () use ($templates): void {
     $offenders = [];
 
     foreach ($templates as $template) {
@@ -125,4 +125,37 @@ it('tells branches that differ only in colour from branches that differ in what 
     expect(branchesThatDifferOnlyInColour($colourOnly))->toBe([1])
         ->and(branchesThatDifferOnlyInColour($saysMore))->toBe([])
         ->and(branchesThatDifferOnlyInColour($nested))->toBe([2]);
+});
+
+it('names the selected tab in words, and every tab to a screen reader', function () use ($templates): void {
+    $bars = 0;
+    $offenders = [];
+
+    foreach ($templates as $template) {
+        foreach ($template->elements() as $element) {
+            $bars += $element['tag'] === 'bottom-nav' ? 1 : 0;
+
+            if ($element['tag'] === 'bottom-nav' && ! str_contains($element['attributes'], 'label-visibility="selected"')) {
+                $offenders[] = $template->describe($element['tag'], $element['line']);
+            }
+
+            if ($element['tag'] === 'bottom-nav-item' && preg_match('/\bbadge-label="[^"]+"/', $element['attributes']) !== 1) {
+                $offenders[] = $template->describe($element['tag'], $element['line']);
+            }
+        }
+    }
+
+    expect($bars)->toBeGreaterThan(0)
+        ->and($offenders)->toBe([], sprintf(
+            "These leave the selected tab told by its tint alone, or a tab without a spoken name:\n  %s\n\n"
+            . 'Below iOS 26 the tab bar marks the selected tab by its tint (G3-R1). Each bar shows the '
+            . 'selected tab\'s name (`label-visibility="selected"`), and each tab, whose name is then '
+            . 'hidden while it is not selected, says it through `badge-label`.',
+            implode("\n  ", $offenders),
+        ));
+});
+
+it('shows the name of the selected tab alone on iOS', function (): void {
+    expect((string) file_get_contents(base_path('vendor/nativephp/mobile/resources/xcode/NativePHP/NativeRender/NativeRootTabsRenderer.swift')))
+        ->toContain('return tabId == selection ? rawLabel : ""');
 });
