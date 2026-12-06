@@ -433,3 +433,13 @@ it('asks nothing without a title, explains only as a series or a film, and forge
 
     expect($screen->explained)->toBeNull();
 });
+
+it('asks for a session rather than the score where this device holds none', function (): void {
+    $automations = AStackThatRunsAutomations::with(theAutomationsRunning())->explaining(aScoreExplained(HowAScoreStands::Unknown, WhoScoresIt::noCurator(), 'no curator files movies'));
+    $screen = theAutomationsScreen($automations, signedIn: false);
+    $screen->release = 'Sintel';
+    $screen->explain();
+
+    expect($screen->explained?->went->isSignedIn)->toBeFalse()
+        ->and($automations->asked())->toBe([]);
+});
