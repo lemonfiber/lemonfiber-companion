@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Support\Fakes;
 
+use Modules\Kernel\Api\AReleaseToExplain;
 use Modules\Kernel\Api\ASyncPreviewed;
 use Modules\Kernel\Api\KindOfObstacle;
 use Modules\Kernel\Api\Obstacle;
@@ -12,10 +13,13 @@ use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\TheAutomations;
 use Modules\Kernel\Api\WatchingTheAutomations;
 use Modules\Kernel\Api\WhatTheAutomationsAre;
+use Modules\Kernel\Api\WhatTheScoreCameTo;
 use Modules\Kernel\Api\WhatWasFoundOfTheQuality;
 
+use function sprintf;
+
 /**
- * A stack where a test says which automations run and what previewing and applying its quality sync come to, and which remembers being asked.
+ * A stack where a test says which automations run, what previewing and applying its quality sync come to and how it explains a release's score, and which remembers being asked.
  */
 final class AStackThatRunsAutomations implements WatchingTheAutomations
 {
@@ -26,6 +30,7 @@ final class AStackThatRunsAutomations implements WatchingTheAutomations
         private readonly WhatTheAutomationsAre $answer,
         private readonly WhatWasFoundOfTheQuality $preview,
         private readonly WhatWasFoundOfTheQuality $applied,
+        private readonly WhatTheScoreCameTo $explained,
     ) {}
 
     /** A stack running these automations, which does not answer about its sync until told what to say. */
@@ -33,19 +38,25 @@ final class AStackThatRunsAutomations implements WatchingTheAutomations
     {
         $silent = WhatWasFoundOfTheQuality::met(Obstacle::of(KindOfObstacle::StackDidNotAnswer));
 
-        return new self(WhatTheAutomationsAre::said($said), $silent, $silent);
+        return new self(WhatTheAutomationsAre::said($said), $silent, $silent, WhatTheScoreCameTo::met(Obstacle::of(KindOfObstacle::StackDidNotAnswer)));
     }
 
     /** A stack the operator could not reach, for the reason given. */
     public static function met(Obstacle $why): self
     {
-        return new self(WhatTheAutomationsAre::met($why), WhatWasFoundOfTheQuality::met($why), WhatWasFoundOfTheQuality::met($why));
+        return new self(WhatTheAutomationsAre::met($why), WhatWasFoundOfTheQuality::met($why), WhatWasFoundOfTheQuality::met($why), WhatTheScoreCameTo::met($why));
     }
 
     /** The same stack, answering a preview with `$preview` and applying with `$applied`. */
     public function syncing(WhatWasFoundOfTheQuality $preview, WhatWasFoundOfTheQuality $applied): self
     {
-        return new self($this->answer, $preview, $applied);
+        return new self($this->answer, $preview, $applied, $this->explained);
+    }
+
+    /** The same stack, explaining every release it is asked about with `$explained`. */
+    public function explaining(WhatTheScoreCameTo $explained): self
+    {
+        return new self($this->answer, $this->preview, $this->applied, $explained);
     }
 
     /** @return list<string> each thing asked, in order */
@@ -73,5 +84,12 @@ final class AStackThatRunsAutomations implements WatchingTheAutomations
         $this->asked[] = 'sync';
 
         return $this->applied;
+    }
+
+    public function explain(Stack $stack, Session $session, AReleaseToExplain $release): WhatTheScoreCameTo
+    {
+        $this->asked[] = sprintf('explain %s as %s', $release->title(), $release->kind()->value);
+
+        return $this->explained;
     }
 }

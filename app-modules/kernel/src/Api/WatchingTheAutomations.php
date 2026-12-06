@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Modules\Kernel\Api;
 
 /**
- * Asking a stack what its automations are doing, and previewing and applying its quality sync.
+ * Asking a stack what its automations are doing, previewing and applying its quality sync, and explaining a release's score.
  */
 interface WatchingTheAutomations
 {
@@ -17,4 +17,7 @@ interface WatchingTheAutomations
 
     /** Apply the quality sync whose preview the operator was shown. */
     public function sync(Stack $stack, Session $session, ASyncPreviewed $previewed): WhatWasFoundOfTheQuality;
+
+    /** Ask how the curator filing a release's kind scores that release. */
+    public function explain(Stack $stack, Session $session, AReleaseToExplain $release): WhatTheScoreCameTo;
 }

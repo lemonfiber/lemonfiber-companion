@@ -19,6 +19,7 @@ use Modules\Kernel\Api\HowADownloadComes;
 use Modules\Kernel\Api\HowAFetchWent;
 use Modules\Kernel\Api\HowAMonitorStands;
 use Modules\Kernel\Api\HowAProviderStands;
+use Modules\Kernel\Api\HowAScoreStands;
 use Modules\Kernel\Api\HowAServiceRuns;
 use Modules\Kernel\Api\HowDeliveryStands;
 use Modules\Kernel\Api\HowFarAHolderWasReached;
@@ -251,6 +252,10 @@ function everyDerivedKey(): array
         AgainstThePins::class => aPairPerCase(
             AgainstThePins::cases(),
             static fn(AgainstThePins $pins): array => [$pins->saidOnTheScreen()],
+        ),
+        HowAScoreStands::class => aPairPerCase(
+            HowAScoreStands::cases(),
+            static fn(HowAScoreStands $standing): array => [$standing->saidOnTheScreen()],
         ),
         Month::class => aPairPerCase(
             Month::cases(),

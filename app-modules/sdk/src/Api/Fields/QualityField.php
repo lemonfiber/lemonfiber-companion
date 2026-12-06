@@ -65,6 +65,18 @@ enum QualityField: string implements NamesAWireField
     /** The score limits a sync would change. */
     case LimitsChanged = 'limits_changed';
 
-    /** The quality profile a score or limit is in. */
+    /** The quality profile a score or limit is in, or that scores a release. */
     case Profile = 'profile';
+
+    /** A release's score explained, where the read was asked with a release. */
+    case Explained = 'explained';
+
+    /** What a profile gives a custom format a release matches. */
+    case Score = 'score';
+
+    /** A profile's minimum score. */
+    case Minimum = 'minimum';
+
+    /** A profile's cutoff score. */
+    case Cutoff = 'cutoff';
 }

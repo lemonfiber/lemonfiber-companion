@@ -27,8 +27,11 @@ use Modules\Kernel\Api\Stream;
 use Modules\Kernel\Api\Supervising;
 use Modules\Kernel\Api\TheCertificateItPresents;
 use Modules\Kernel\Api\TheDownloadsComingDown;
+use Modules\Kernel\Api\TheScoreExplained;
+use Modules\Kernel\Api\WatchingTheAutomations;
 use Modules\Kernel\Api\WentWrong;
 use Modules\Kernel\Api\WhatIsRunning;
+use Modules\Kernel\Api\WhatTheScoreCameTo;
 use Modules\Kernel\Api\WhatToDoWithIt;
 use Modules\Kernel\Api\WhatWasSaid;
 use Tests\Support\ApiSurface;
@@ -120,6 +123,9 @@ const NEVER_SHOWN_TO_A_MEMBER = [
     AskingHowItIsServed::class => 'how the stack is served',
     HowItIsServed::class => 'how the stack is served',
     TheCertificateItPresents::class => 'how the stack is served',
+    WatchingTheAutomations::class => 'what the automations do and how a release scores',
+    WhatTheScoreCameTo::class => 'how a release scores',
+    TheScoreExplained::class => 'how a release scores',
 ];
 
 it('every type this refuses is one this application has', function (): void {

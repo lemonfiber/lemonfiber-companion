@@ -933,6 +933,9 @@ enum WireField: string implements NamesAWireField
     /** Why a value is released away from the service it was read from; and a release, by its name in the download client. */
     case Release = 'release';
 
+    /** What upgrading one kind takes in total, as bytes or as why it could not be worked out; and what a release's formats score together. */
+    case Total = 'total';
+
     /** Where a figure for the line came from; whether a machine runs the bundled stack or the operator's own. */
     case Source = 'source';
 

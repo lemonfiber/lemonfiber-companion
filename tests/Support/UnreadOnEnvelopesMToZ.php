@@ -375,10 +375,6 @@ final readonly class UnreadOnEnvelopesMToZ
                 . 'so no answer it asks for carries one.',
         ],
         [
-            'path' => 'QualityEnvelope.explained',
-            'because' => 'One release\'s score explained. Carried only where the read is asked with `release` and `media_type`, which this app never sends, and no `N` requirement asks the app to explain a release\'s score (`N1-R17`).',
-        ],
-        [
             'path' => 'PreviewEnvelope.installing',
             'because' => 'Each part this build would install, offered before a start writes anything. A start '
                 . 'answers with the same parts at the top of `lifecycle`, under `installing` and `offer`, '

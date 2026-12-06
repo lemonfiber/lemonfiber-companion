@@ -43,6 +43,55 @@
         <x-operator::offered-action :label="__('automations.sync.apply')" tap="apply()" :offer="$this->offered(WhatToDoAboutQuality::Sync)" />
     @endif
     <x-operator::offered-action :label="__('automations.sync.preview')" tap="preview()" tone="tonal" :offer="$this->offered(WhatToDoAboutQuality::Sync)" />
+
+    <x-design::section :label="__('automations.explain.title')">
+        <x-design::body>{{ __('automations.explain.intro') }}</x-design::body>
+        <native:outlined-text-input
+            native:model="release"
+            label="{{ __('automations.explain.release_label') }}"
+            placeholder="{{ __('automations.explain.release_placeholder') }}"
+        />
+        <x-design::chips>
+            @forelse ($this->kindsToExplainAs() as $kind)
+                <x-design::chip :label="__($kind->said)" :tap="$this->tapping('explainAs', $kind->word)" :chosen="$kind->chosen" />
+            @empty
+                <x-design::note>{{ __('automations.explain.no_kinds') }}</x-design::note>
+            @endforelse
+        </x-design::chips>
+        <x-design::action :label="__('automations.explain.ask')" tap="explain()" tone="tonal" :disabled="! $this->mayExplain()" />
+        @isset ($this->explained)
+            @if ($this->explained->went->cameBack())
+                <x-design::strong>{{ $this->explained->release }}</x-design::strong>
+                <x-design::notice :tone="$this->explained->tone">
+                    <x-design::strong>{{ __($this->explained->standingSaid) }}</x-design::strong>
+                    <x-design::body>{{ __($this->explained->scorer->key, $this->explained->scorer->filling) }}</x-design::body>
+                    @if ($this->explained->why !== '')
+                        <x-operator::emphasis>{{ $this->explained->why }}</x-operator::emphasis>
+                    @endif
+                </x-design::notice>
+                @if ($this->explained->matched)
+                    @forelse ($this->explained->formats as $format)
+                        @if ($this->explained->scored)
+                            <x-design::body>{{ __('automations.explain.format_scores', ['format' => $format->format, 'score' => $format->score]) }}</x-design::body>
+                        @else
+                            <x-design::body>{{ __('automations.explain.format_matched', ['format' => $format->format]) }}</x-design::body>
+                        @endif
+                    @empty
+                        <x-design::body>{{ __('automations.explain.no_formats') }}</x-design::body>
+                    @endforelse
+                @endif
+                @if ($this->explained->scored)
+                    <x-design::strong>{{ __('automations.explain.total', ['total' => $this->explained->total]) }}</x-design::strong>
+                @endif
+            @else
+                <x-operator::what-stood-in-the-way
+                    :settings-would-not-open="$this->theSettingsWouldNotOpen"
+                    :went="$this->explained->went"
+                    :goes="$this->goes()"
+                />
+            @endif
+        @endisset
+    </x-design::section>
     @else
         <x-operator::what-stood-in-the-way
             :settings-would-not-open="$this->theSettingsWouldNotOpen"
