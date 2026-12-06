@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use Modules\Kernel\Api\AMoveInPlace;
 use Modules\Kernel\Api\AnOffer;
+use Modules\Kernel\Api\APluginId;
 use Modules\Kernel\Api\ARefusalInItsWords;
 use Modules\Kernel\Api\HowAgreedWorkIsGoing;
 use Modules\Kernel\Api\HowAServiceTookIt;
@@ -11,9 +13,14 @@ use Modules\Kernel\Api\HowServicesTookIt;
 use Modules\Kernel\Api\HowToUndoIt;
 use Modules\Kernel\Api\KindOfObstacle;
 use Modules\Kernel\Api\Obstacle;
+use Modules\Kernel\Api\PluginLines;
 use Modules\Kernel\Api\ServiceId;
+use Modules\Kernel\Api\TheMovesInPlace;
 use Modules\Kernel\Api\Upkeep;
+use Modules\Kernel\Api\WhatBecameOfTheMovesInPlace;
+use Modules\Kernel\Api\WhatIsApprovedApart;
 use Modules\Kernel\Api\WhatTheRefusalNamed;
+use Tests\Support\APluginAsItArrives;
 use Tests\Support\Fakes\AKeychainInMemory;
 use Tests\Support\Fakes\AStackThatKeepsCurrent;
 use Tests\Support\TheUpkeepScreenOfTheLoft;
@@ -317,4 +324,57 @@ it('says the session went where it went while the update ran', function (): void
 
     expect($screen->lastUpdate()->stands->went->isSignedIn)->toBeFalse()
         ->and($screen->awaitsAnOutcome())->toBeFalse();
+});
+
+/** The evening's update, offering to move gluetun in place, whose install asks `$approvals` apart from the offer. */
+function anEveningMovingTheGuard(string ...$approvals): Upkeep
+{
+    return anEveningOfferedByName()->moving(
+        TheMovesInPlace::these(AMoveInPlace::of(ServiceId::called('gluetun'), APluginId::called('gluetun'))->asking(WhatIsApprovedApart::of(APluginAsItArrives::theGuard(), PluginLines::under('approvals', ...$approvals)))),
+        WhatBecameOfTheMovesInPlace::none(),
+    );
+}
+
+it('names each service a move takes a shape for in the question, and the update carries exactly the shapes approved', function (): void {
+    $keeping = AStackThatKeepsCurrent::with(anEveningMovingTheGuard(APluginAsItArrives::SHAPE_APPROVAL));
+    $screen = TheUpkeepScreenOfTheLoft::theUpkeepScreen($keeping);
+    $screen->wouldYouLike();
+    $drawn = WhatTheDeviceWouldDraw::by($screen);
+
+    expect($drawn->said())->toContain('gluetun', __('plugins.shape.egress-guard'))
+        ->and($drawn->said())->not->toContain(__('updates.moves.beyond_the_shapes'))
+        ->and($drawn->offers())->toContain(__('plugins.approve_shape', ['service' => 'gluetun']));
+
+    $screen->approveTheShape(0);
+    $screen->agree();
+
+    expect($keeping->taken())->toHaveCount(1)
+        ->and([...$keeping->taken()[0]->approved()])->toBe([APluginAsItArrives::SHAPE_APPROVAL]);
+});
+
+it('approves no shape with the yes to the update alone, and forgets an approval the operator walked away from', function (): void {
+    $keeping = AStackThatKeepsCurrent::with(anEveningMovingTheGuard(APluginAsItArrives::SHAPE_APPROVAL));
+    $screen = TheUpkeepScreenOfTheLoft::theUpkeepScreen($keeping);
+    $screen->wouldYouLike();
+    $screen->approveTheShape(0);
+    $screen->neverMind();
+    $screen->wouldYouLike();
+    $screen->agree();
+
+    expect([...$keeping->taken()[0]->approved()])->toBe([]);
+});
+
+it('names each service the update taken left unapproved, whose move stays on offer, and why it needs the shape', function (): void {
+    $keeping = AStackThatKeepsCurrent::whichTook(anEveningMovingTheGuard(APluginAsItArrives::SHAPE_APPROVAL), TheUpkeepScreenOfTheLoft::aReportSaying(TheUpkeepScreenOfTheLoft::whatLastNightCameTo()));
+    $drawn = WhatTheDeviceWouldDraw::by(TheUpkeepScreenOfTheLoft::aScreenThatTookTheUpdate($keeping))->said();
+
+    expect($drawn)->toContain(__('plugins.shape_unapproved', ['service' => 'gluetun']), __('plugins.shape.egress-guard'));
+});
+
+it('says a move asking an approval beyond its shapes stays on offer, to be taken at the terminal', function (): void {
+    $keeping = AStackThatKeepsCurrent::with(anEveningMovingTheGuard(APluginAsItArrives::SHAPE_APPROVAL, 'api_key@prowlarr'));
+    $screen = TheUpkeepScreenOfTheLoft::theUpkeepScreen($keeping);
+    $screen->wouldYouLike();
+
+    expect(WhatTheDeviceWouldDraw::by($screen)->said())->toContain(__('updates.moves.beyond_the_shapes'));
 });

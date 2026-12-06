@@ -121,7 +121,7 @@ final readonly class MovesInPlaceSent
     }
 
     /**
-     * One move: the stack's own service, and the plugin that would take its place.
+     * One move: the stack's own service, the plugin that would take its place, and what its install asks apart from the offer.
      *
      * @param array<array-key, mixed> $row
      */
@@ -130,6 +130,6 @@ final readonly class MovesInPlaceSent
         return AMoveInPlace::of(
             ServiceId::called(Required::text($row, WireField::Service, $refused)),
             APluginId::called(Required::text($row, WireField::Plugin, $refused)),
-        );
+        )->asking(ShapesTakenSent::apart($row, $refused));
     }
 }

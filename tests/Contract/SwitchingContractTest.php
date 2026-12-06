@@ -3,13 +3,17 @@
 declare(strict_types=1);
 
 use Modules\Kernel\Api\Address;
+use Modules\Kernel\Api\AnInstallAStartOffers;
+use Modules\Kernel\Api\AnOffer;
 use Modules\Kernel\Api\ARefusalInItsWords;
+use Modules\Kernel\Api\AShapeTaken;
 use Modules\Kernel\Api\Fingerprint;
 use Modules\Kernel\Api\Form;
 use Modules\Kernel\Api\Job;
 use Modules\Kernel\Api\KindOfObstacle;
 use Modules\Kernel\Api\Nonce;
 use Modules\Kernel\Api\Obstacle;
+use Modules\Kernel\Api\PluginLines;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\StackId;
@@ -27,6 +31,7 @@ use Modules\Sdk\Api\Switchers;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\Response;
+use Tests\Support\APluginAsItArrives;
 use Tests\Support\Fakes\AStackThatSwitches;
 use Tests\Support\Fakes\SequencedEntropy;
 use Tests\Support\TheWordCarriedOut;
@@ -250,4 +255,53 @@ it('stands in for a stack with payloads the contract would accept', function ():
         ->toBe([])
         ->and(WhatTheContractAccepts::complaintsAbout('ErrorEnvelope', aFormTheStackDoesNotDeclare()))
         ->toBe([]);
+});
+
+/** What a switch's rehearsal offers to install: gluetun's plugin, taking the egress guard's shape, under one offer. */
+function aSwitchOfferingAnInstall(): MockResponse
+{
+    return MockResponse::make((string) json_encode(whatAStackSaysOfASwitch(instead: [
+        'offer' => 'the-installs-offer',
+        'installing' => [[
+            'plugin' => 'plugin-gluetun',
+            'offer' => 'its-own-offer',
+            'taking' => [['service' => 'gluetun', 'shape' => 'egress-guard', 'grants' => ['NET_ADMIN'], 'devices' => ['/dev/net/tun'], 'grouped' => false, 'approval' => APluginAsItArrives::SHAPE_APPROVAL]],
+            'approvals' => [APluginAsItArrives::SHAPE_APPROVAL],
+        ]],
+    ])));
+}
+
+it('reads each install a switch offers, each service it has take a shape and every approval it asks, under the offer named', function (): void {
+    $became = aSwitcherAnswered(aSwitchOfferingAnInstall())->whatBecameOf(aStackWhoseFormsSwitch(), Session::of('a-session-not-a-secret'), Job::named(AStackThatSwitches::THE_REHEARSAL));
+    $switch = $became->either(
+        underway: static fn(): TheSwitch => theSameRehearsedSwitch(),
+        answered: static fn(TheSwitch $switch): TheSwitch => $switch,
+        ended: static fn(): TheSwitch => theSameRehearsedSwitch(),
+        refused: static fn(): TheSwitch => theSameRehearsedSwitch(),
+        met: static fn(): TheSwitch => theSameRehearsedSwitch(),
+    );
+    $installs = [...$switch->installs()];
+    $shapes = [...$switch->installs()->asks()->taking()];
+
+    expect($installs)->toHaveCount(1)
+        ->and($installs[0])->toBeInstanceOf(AnInstallAStartOffers::class)
+        ->and($installs[0]->plugin())->toBe('plugin-gluetun')
+        ->and($switch->offer())->toEqual(AnOffer::named('the-installs-offer'))
+        ->and($switch->mayBeAgreed())->toBeTrue()
+        ->and($shapes)->toHaveCount(1)
+        ->and($shapes[0])->toBeInstanceOf(AShapeTaken::class)
+        ->and($shapes[0]->service())->toBe('gluetun')
+        ->and([...$shapes[0]->grants()])->toBe(['NET_ADMIN'])
+        ->and([...$shapes[0]->devices()])->toBe(['/dev/net/tun'])
+        ->and($shapes[0]->joinsTheDevicesGroup())->toBeFalse()
+        ->and($switch->installs()->asks()->asksBeyondTheShapes())->toBeFalse();
+});
+
+it('sends the offer a switch quotes and every shape approved apart from it', function (): void {
+    $switchers = aSwitcherAnswered(aSwitchTakenOn('a'));
+    $switchers->carryOut(aStackWhoseFormsSwitch(), Session::of('a-session-not-a-secret'), theLibraryAlone()->quoting(AnOffer::named('the-installs-offer'))->approving(PluginLines::under('approved', APluginAsItArrives::SHAPE_APPROVAL)));
+
+    [$yes] = array_map(whatWasSentToSwitch(...), MockClient::global()->getRecordedResponses());
+
+    expect($yes)->toMatchArray(['to' => '/api/actions/switch', 'forms' => ['library'], 'offer' => 'the-installs-offer', 'approved' => [APluginAsItArrives::SHAPE_APPROVAL]]);
 });

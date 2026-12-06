@@ -12,6 +12,7 @@ use Modules\Kernel\Api\Job;
 use Modules\Kernel\Api\Obstacle;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
+use Modules\Kernel\Api\WhatIsApprovedApart;
 use Modules\Kernel\Api\WhatTheVerbCameTo;
 use Modules\Kernel\Api\WhyTheWorkEnded;
 use Modules\Operator\Internal\Presenters\HowARefusalReads;
@@ -54,6 +55,9 @@ trait FollowsWhatTheVerbCameTo
 
     /** The verb that was sent, so its report is judged against what it was for. */
     public ?AgreedTo $sent = null;
+
+    /** What the installs the last report named ask apart from their offer. */
+    public ?WhatIsApprovedApart $installsAskApart = null;
 
     /** What the stack said where it refused the last yes because what it was given for has moved, or nothing. */
     public ?ARefusalAsShown $movedOn = null;
@@ -162,7 +166,11 @@ trait FollowsWhatTheVerbCameTo
 
         return $this->supervising->whatBecameOf($stack, $session, $job)->either(
             stillRunning: static fn(): HowTheVerbWent => new HowAVerbEndedReads()->running(),
-            done: static fn(WhatTheVerbCameTo $report): HowTheVerbWent => new HowAVerbEndedReads()->done($report, $sent->doing()),
+            done: function (WhatTheVerbCameTo $report) use ($sent): HowTheVerbWent {
+                $this->installsAskApart = $report->besides()->installs()->asks();
+
+                return new HowAVerbEndedReads()->done($report, $sent->doing());
+            },
             ended: static fn(?WhyTheWorkEnded $why): HowTheVerbWent => new HowAVerbEndedReads()->ended($why),
             met: $this->lettingGoIfRefused($stack, new HowAVerbEndedReads()->met(...)),
             moved: function (ARefusalInItsWords $why) use ($sent): HowTheVerbWent {

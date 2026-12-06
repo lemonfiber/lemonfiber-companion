@@ -13,6 +13,8 @@ return [
         'held' => 'Tegengehouden, niet vastgelegd: deze machine zou het in software moeten transcoderen',
         'reapplied' => 'De voorinstelling is teruggezet over de configuratie die je bewerkte',
         'would-reapply' => 'Een repetitie: de voorinstelling terugzetten zou de configuratie die je bewerkte overschrijven, en er is niets geschreven',
+        'synced' => 'Het verschil van elke beheerder met de voorinstelling is vastgelegd en toegepast',
+        'would-sync' => 'Een repetitie: het verschil van elke beheerder met de voorinstelling staat hier, en er is niets geschreven',
     ],
     'held_unexplained' => 'De stack hield het tegen zonder een voorinstelling te noemen die hier getranscodeerd zou worden.',
     'confirm' => 'Toch kiezen',

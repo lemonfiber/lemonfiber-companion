@@ -90,11 +90,11 @@ final readonly class WhatAnUpgradeComesTo
 
         foreach (InTheOrderSent::rows($data[WireField::Media->value]) as $position => $row) {
             if (! is_array($row)) {
-                throw QualityIsUnreadable::entry(UpgradeEnvelope::KIND->value, WireField::Media, UpgradeField::MediaType, $position);
+                throw QualityIsUnreadable::entry(UpgradeEnvelope::KIND->value, WireField::Media, WireField::MediaType, $position);
             }
 
             $found[] = OneKindUpgraded::reported(
-                self::inMedia($row, UpgradeField::MediaType, $position),
+                self::inMedia($row, WireField::MediaType, $position),
                 self::inMedia($row, WireField::Preset, $position),
                 self::total($row, $position),
                 WhatAQualityAnswerCarries::asking($row, UpgradeEnvelope::KIND->value),

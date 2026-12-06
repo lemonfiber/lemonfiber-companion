@@ -19,6 +19,7 @@ use Modules\Kernel\Api\Job;
 use Modules\Kernel\Api\KindOfObstacle;
 use Modules\Kernel\Api\Nonce;
 use Modules\Kernel\Api\Obstacle;
+use Modules\Kernel\Api\PluginLines;
 use Modules\Kernel\Api\Releases;
 use Modules\Kernel\Api\ServiceId;
 use Modules\Kernel\Api\Services;
@@ -227,7 +228,20 @@ it('confirms the update and names no services the action would refuse', function
         theUpdateTheAdapterIsHanded(),
     );
 
-    expect(whatWasSentAgreeing($mock))->toBe(['wait' => false, 'service' => null, 'offer' => null, 'confirm' => true]);
+    expect(whatWasSentAgreeing($mock))->toBe(['wait' => false, 'service' => null, 'offer' => null, 'confirm' => true, 'approved' => []]);
+});
+
+it('carries every shape approved apart from the offer with the update taken, as the stack spells each', function (): void {
+    MockClient::destroyGlobal();
+    $mock = MockClient::global([aTakingWasStarted()]);
+
+    new Upkeepers(new PinnedClients(), SequencedEntropy::counting())->take(
+        theStackWhoseUpkeepTheAdapterAsksAfter(),
+        Session::of('a-session-not-a-secret'),
+        theUpdateTheAdapterIsHanded()->approving(PluginLines::under('approved', 'egress-guard@gluetun')),
+    );
+
+    expect(whatWasSentAgreeing($mock))->toBe(['wait' => false, 'service' => null, 'offer' => null, 'confirm' => true, 'approved' => ['egress-guard@gluetun']]);
 });
 
 it('carries the agreement through to the job the stack started', function (): void {

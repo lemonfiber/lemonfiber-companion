@@ -30,6 +30,18 @@ final readonly class TheInstallsAStartOffers implements Countable, IteratorAggre
         return new self(array_values($installs));
     }
 
+    /** What they all ask apart from the offer, in order. */
+    public function asks(): WhatIsApprovedApart
+    {
+        $asks = WhatIsApprovedApart::nothing();
+
+        foreach ($this->installs as $install) {
+            $asks = $asks->and($install->asks());
+        }
+
+        return $asks;
+    }
+
     /** @return Traversable<int, AnInstallAStartOffers> */
     public function getIterator(): Traversable
     {

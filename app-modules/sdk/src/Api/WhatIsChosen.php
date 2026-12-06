@@ -22,6 +22,7 @@ use Modules\Sdk\Api\Fields\QualityField;
 use Modules\Sdk\Internal\InTheOrderSent;
 use Modules\Sdk\Internal\Required;
 use Modules\Sdk\Internal\WhatAQualityAnswerCarries;
+use Modules\Sdk\Internal\WhatEachSyncSays;
 use Modules\Sdk\Internal\Wire;
 
 /**
@@ -63,7 +64,17 @@ final readonly class WhatIsChosen
             self::customised($data),
             self::offered($data),
             self::changes($data),
-        );
+        )->syncing(WhatEachSyncSays::in($data), self::rehearsed($data));
+    }
+
+    /**
+     * Whether the stack answered a rehearsal, writing nothing.
+     *
+     * @param array<mixed> $data
+     */
+    private static function rehearsed(array $data): bool
+    {
+        return Required::flag($data, WireField::Rehearsed, QualityIsUnreadable::missing(QualityEnvelope::KIND->value, WireField::Rehearsed));
     }
 
     /**

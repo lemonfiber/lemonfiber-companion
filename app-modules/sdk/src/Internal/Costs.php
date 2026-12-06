@@ -109,11 +109,11 @@ final readonly class Costs
      */
     private static function waitingFor(array $one, NamesAWireField $verb): Awaiting
     {
-        if (! array_key_exists(StatusField::Until->value, $one)) {
+        if (! array_key_exists(WireField::Until->value, $one)) {
             throw RosterIsUnreadable::missing($verb);
         }
 
-        $until = $one[StatusField::Until->value];
+        $until = $one[WireField::Until->value];
 
         if (! is_string($until)) {
             throw RosterIsUnreadable::missing($verb);

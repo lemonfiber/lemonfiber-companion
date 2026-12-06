@@ -156,6 +156,8 @@ return [
         'nothing_starts' => 'Nothing starts',
         'nothing_kept' => 'Nothing is kept running',
         'stopped_with' => 'The command that stops what falls outside',
+        'installs_offline' => 'Switching installs each from this build, offline, and then the forms switch. Allowing a service extra access is a separate yes for each, and switching allows none.',
+        'installs_beyond_the_shapes' => 'One of these asks an approval beyond the extra access below, which is given at the terminal. Switch there.',
     ],
     'why_it_ended' => [
         'released' => 'Ended: released',

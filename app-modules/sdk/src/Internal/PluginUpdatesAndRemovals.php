@@ -88,14 +88,14 @@ final readonly class PluginUpdatesAndRemovals
         $restored = $update[PluginsField::Restored->value];
 
         if (! is_array($restored)
-            || ! array_key_exists(PluginsField::Placed->value, $restored) || ! is_bool($restored[PluginsField::Placed->value])
+            || ! array_key_exists(WireField::Placed->value, $restored) || ! is_bool($restored[WireField::Placed->value])
             || ! array_key_exists(WireField::Running->value, $restored) || ! is_bool($restored[WireField::Running->value])) {
             throw PluginsAreUnreadable::missing(PluginsField::Restored);
         }
 
         return WhatPuttingTheOldVersionBackCameTo::of(
             self::text($restored, WireField::Version),
-            placed: $restored[PluginsField::Placed->value],
+            placed: $restored[WireField::Placed->value],
             running: $restored[WireField::Running->value],
         );
     }

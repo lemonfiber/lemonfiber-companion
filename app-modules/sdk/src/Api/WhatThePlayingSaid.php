@@ -93,7 +93,7 @@ final readonly class WhatThePlayingSaid
 
         $series = self::text($row, $where, PlayingField::Series);
         $season = self::number($row, $where, WireField::Season);
-        $episode = self::number($row, $where, PlayingField::Episode);
+        $episode = self::number($row, $where, WireField::Episode);
 
         return $season === null || $episode === null
             ? ASessionPlaying::ofAnEpisode($member, $title, $device, $paused, $series)

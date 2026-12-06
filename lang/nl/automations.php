@@ -1,0 +1,68 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'title' => 'Wat de automatisering doet',
+    'proof_not_running' => 'Elk onderdeel werkt alleen waar het bewijs standhield tegen echte gegevens. Draaien is geen werken, en een bewijs dat nog niet standhield is nog niet bewezen.',
+    'nothing' => 'Deze stack draait geen automatisering',
+    'against' => 'Bewezen tegen :against',
+    'checked' => 'Laatst gecontroleerd :ago',
+    'never_checked' => 'Het bewijs is nog niet uitgevoerd',
+    'kind' => [
+        'cross-seed' => 'Cross-seeden',
+        'announce' => 'Grijpen op aankondigingen',
+        'quality-sync' => 'Kwaliteitsprofielen synchroniseren',
+        'cleanup' => 'Bibliotheek opruimen',
+        'playback-stats' => 'Afspeelstatistieken',
+        'metrics' => 'Metingen',
+    ],
+    'proof' => [
+        'working' => 'Werkt',
+        'unproven' => 'Nog niet bewezen',
+        'unknown' => 'Niet te zeggen',
+    ],
+    'sync' => [
+        'open' => 'Kwaliteitssynchronisatie',
+        'open_for' => 'Kwaliteitssync van :name openen',
+        'writes_nothing' => 'Schrijft niets naar deze curator',
+        'no_differences' => 'De stack zag geen verschil voor deze curator',
+        'title' => 'Kwaliteitssynchronisatie',
+        'read_back' => 'Een curator is alleen gelijk waar het teruglezen de geschreven formaten en scores vond. Een schrijfactie die de curator aannam is geen bewijs.',
+        'none' => 'Geen curator wordt door een kwaliteitssynchronisatie aan de voorinstelling gehouden',
+        'curator' => ':curator, voor :media',
+        'previewed' => 'Voorbeeld getoond. Er is niets geschreven. Toepassen schrijft wat hier staat.',
+        'nothing_to_write' => 'Voorbeeld getoond. Er zou niets geschreven worden.',
+        'preview' => 'Synchronisatie vooraf bekijken',
+        'apply' => 'Bekeken synchronisatie toepassen',
+        'back' => 'Terug naar automatisering',
+        'format_created' => 'Maakt het eigen formaat :format',
+        'format_removed' => 'Verwijdert het eigen formaat :format',
+        'profile_created' => 'Maakt het kwaliteitsprofiel :profile',
+        'score' => ':profile: :format scoort :to, was :from',
+        'score_new' => ':profile: :format scoort :to, had geen score',
+        'limit_changed' => ':profile: de :limit wordt :to, was :from',
+        'state' => [
+            'unconfigured' => 'Niet ingesteld',
+            'in-sync' => 'Gelijk: het teruglezen bevestigde het',
+            'drift' => 'Afgeweken van de voorinstelling',
+            'previewed' => 'Vooraf bekeken, niets geschreven',
+            'waiting' => 'Wacht op toepassen',
+            'failed' => 'Mislukt: het teruglezen vond niet wat geschreven werd',
+            'unreached' => 'Niet bereikt: het teruglezen kon het niet lezen, dus niets is bewezen',
+            'conflict' => 'Conflict: een ander hulpmiddel schrijft dezelfde curator, dus het wordt niet opnieuw toegepast',
+            'source-unavailable' => 'De catalogus was niet bereikbaar, dus er is niets toegepast',
+        ],
+        'applied' => [
+            'written' => 'Geschreven. Alleen het teruglezen zegt of het standhoudt.',
+            'rehearsed' => 'Geoefend. Er is niets geschreven.',
+            'unchanged' => 'Er hoefde niets geschreven te worden.',
+            'kept' => 'Een handmatige wijziging is bewaard in :said',
+            'refused' => 'De curator weigerde het: :said',
+        ],
+        'limit' => [
+            'minimum' => 'minimumscore',
+            'cutoff' => 'grensscore',
+        ],
+    ],
+];

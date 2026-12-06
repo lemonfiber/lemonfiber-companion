@@ -7,6 +7,7 @@ use Modules\Sdk\Api\Fields\AlertField;
 use Modules\Sdk\Api\Fields\ArchivesField;
 use Modules\Sdk\Api\Fields\AskableField;
 use Modules\Sdk\Api\Fields\AskableKindsField;
+use Modules\Sdk\Api\Fields\AutomationsField;
 use Modules\Sdk\Api\Fields\BackupField;
 use Modules\Sdk\Api\Fields\BandwidthField;
 use Modules\Sdk\Api\Fields\BootField;
@@ -68,6 +69,7 @@ use Modules\Sdk\Api\Fields\StatusField;
 use Modules\Sdk\Api\Fields\StopSeedingField;
 use Modules\Sdk\Api\Fields\StoredField;
 use Modules\Sdk\Api\Fields\SubstitutionField;
+use Modules\Sdk\Api\Fields\SubtitlesField;
 use Modules\Sdk\Api\Fields\TitleField;
 use Modules\Sdk\Api\Fields\TraceField;
 use Modules\Sdk\Api\Fields\TunedField;
@@ -135,6 +137,8 @@ function everyFieldNamedOnTheWire(): array
         ...OutboundField::cases(),
         ...PairingField::cases(),
         ...PluginCatalogueField::cases(),
+        ...AutomationsField::cases(),
+        ...SubtitlesField::cases(),
         ...PluginsField::cases(),
         ...PreviewField::cases(),
         ...ProvenanceField::cases(),

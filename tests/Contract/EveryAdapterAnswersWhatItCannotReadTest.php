@@ -67,11 +67,12 @@ const AN_ENVELOPE_BY_NAME = 'envelope:';
  * answers it with the `hosting` envelope, so that act is given the reading.
  * An invitation's job finishes as an invitation, which no path of the stand-in
  * answers with, so it is given {@see THE_WORK_AN_INVITATION_BECOMES}.
- * A quality choice is given the quality reading, and a choice for music and an
+ * A quality choice and a quality sync, previewed or applied, are given the
+ * quality reading, and a choice for music and an
  * upgrade the envelopes each is answered with. So are a finished copy, the
  * listing a restore answers without a yes, and a finished restore, what a
  * start, a stop or a restart came to, both what stopping seeding would cost
- * and what it came to, what a change to a setting the services read came to, what ending a grant came to, what taking somebody out came to, what taking
+ * and what it came to, what a subtitle fetch or proof came to, what a change to a setting the services read came to, what ending a grant came to, what taking somebody out came to, what taking
  * lemonfiber off came to, and a choice of filler, read or made. Registering a
  * phone's key, a challenge for a mint and a mint as a claim are each given the
  * envelope the stack answers that request with.
@@ -85,6 +86,7 @@ function theAnswerACallIsGiven(string $which, string $asked): string
         $which === 'Keepers::handOver' => Api::HOSTING_ENDPOINT,
         $which === 'Ushers::whatBecameOf' => THE_WORK_AN_INVITATION_BECOMES,
         $which === 'Graders::confirm' => Api::QUALITY_ENDPOINT,
+        $which === 'Automators::previewTheSync', $which === 'Automators::sync' => Api::QUALITY_ENDPOINT,
         $which === 'Graders::choose' => sprintf('%sMusicEnvelope', AN_ENVELOPE_BY_NAME),
         str_starts_with($which, 'Upgraders::') => sprintf('%sUpgradeEnvelope', AN_ENVELOPE_BY_NAME),
         $which === 'Scouts::whatBecameOf' => sprintf('%sAdoptionEnvelope', AN_ENVELOPE_BY_NAME),
@@ -110,6 +112,7 @@ function theAnswerACallIsGiven(string $which, string $asked): string
         $which === 'Searchers::whatBecameOf' => sprintf('%sTraceEnvelope', AN_ENVELOPE_BY_NAME),
         $which === 'Forgetters::whatBecameOf' => sprintf('%sStoredEnvelope', AN_ENVELOPE_BY_NAME),
         $which === 'Schedulers::whatBecameOf' => sprintf('%sRanEnvelope', AN_ENVELOPE_BY_NAME),
+        $which === 'SubtitleFinders::whatBecameOf' => sprintf('%sSubtitlesEnvelope', AN_ENVELOPE_BY_NAME),
         $which === 'Switchers::whatBecameOf' => sprintf('%sLifecycleEnvelope', AN_ENVELOPE_BY_NAME),
         $which === 'Connectors::whatBecameOf' => sprintf('%sHandoffEnvelope', AN_ENVELOPE_BY_NAME),
         str_starts_with($which, 'Fillers::') => sprintf('%sSubstitutionEnvelope', AN_ENVELOPE_BY_NAME),

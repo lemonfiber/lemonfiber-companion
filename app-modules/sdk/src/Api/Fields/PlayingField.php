@@ -23,7 +23,4 @@ enum PlayingField: string implements NamesAWireField
 
     /** The series an episode belongs to. */
     case Series = 'series';
-
-    /** An episode's number in its season. */
-    case Episode = 'episode';
 }

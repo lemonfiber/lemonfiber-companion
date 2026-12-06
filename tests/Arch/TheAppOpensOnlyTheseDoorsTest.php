@@ -17,6 +17,7 @@ use Modules\Kernel\Api\ChoosingHowToBeTold;
 use Modules\Kernel\Api\ChoosingWhatIsAllowed;
 use Modules\Kernel\Api\ConnectingADevice;
 use Modules\Kernel\Api\ExtendingIt;
+use Modules\Kernel\Api\FetchingSubtitles;
 use Modules\Kernel\Api\ForgettingWhatIsKept;
 use Modules\Kernel\Api\Forms;
 use Modules\Kernel\Api\GivingBackTheRoom;
@@ -259,6 +260,9 @@ const VERBS_THE_APP_ASKS_FOR = [
     // service to search again. The yes is only ever sent after a description,
     // which is the one thing `AnUpgradeDescribed` can be built from.
     'quality-upgrade' => 'upgrades what is already in the library, having first said what that comes to kind by kind',
+    'subtitles-fetch' => 'fetches subtitles now, for every item the finder lists as missing a wanted language or for one of them',
+    'subtitles-prove' => 'runs the subtitle finder\'s wiring proof, a test fetch the stack picks, so the operator sees whether it holds',
+    'quality-sync' => 'holds each curator\'s quality profiles to the preset, having first shown every create, removal and score change it would write',
 
     // A copy of the stack's configuration, of the whole stack or one service.
     // It overwrites nothing; what it can remove is older copies, which the
@@ -659,6 +663,7 @@ it('every action this app asks for has a reason, and every reason an action', fu
         ...array_map(static fn(SwitchingTheForms $switching): string => $switching->asked(), SwitchingTheForms::cases()),
         ...array_map(static fn(WhatToDoWithARun $run): string => $run->asked(), WhatToDoWithARun::cases()),
         ...array_map(static fn(RunningItNow $now): string => $now->asked(), RunningItNow::cases()),
+        ...array_map(static fn(FetchingSubtitles $fetching): string => $fetching->asked(), FetchingSubtitles::cases()),
         ...array_map(static fn(TakingItOff $off): string => $off->asked(), TakingItOff::cases()),
         ...array_map(static fn(AskingForIt $ask): string => $ask->asked(), AskingForIt::cases()),
         ...array_map(static fn(ChoosingHowToBeTold $told): string => $told->asked(), ChoosingHowToBeTold::cases()),

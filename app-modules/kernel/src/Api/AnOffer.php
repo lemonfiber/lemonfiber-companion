@@ -28,6 +28,12 @@ final readonly class AnOffer
         return new self(trim($named));
     }
 
+    /** Whether the stack named it. */
+    public function wasNamed(): bool
+    {
+        return $this->named !== '';
+    }
+
     /** No name: the stack offered nothing it named. */
     public static function none(): self
     {

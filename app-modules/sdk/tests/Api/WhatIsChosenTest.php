@@ -26,6 +26,7 @@ function qualityChoosing(array $choices, array $changed = []): Envelope
     return new Envelope(1, 'quality', [
         'choices' => $choices,
         'disposition' => 'shown',
+        'rehearsed' => false,
         'customised' => false,
         'offered' => whatAChoiceIsMadeFrom(),
         ...$changed,

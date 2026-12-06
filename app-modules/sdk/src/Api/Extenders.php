@@ -32,7 +32,6 @@ use Modules\Kernel\Api\HowExtendingItIsGoing;
 use Modules\Kernel\Api\IdempotencyKey;
 use Modules\Kernel\Api\Job;
 use Modules\Kernel\Api\JobHasNoName;
-use Modules\Kernel\Api\PluginLines;
 use Modules\Kernel\Api\PluginSaysNothing;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
@@ -42,6 +41,7 @@ use Modules\Kernel\Api\WhatWasFoundOfThePluginCatalogue;
 use Modules\Kernel\Api\WhatWasFoundOfThePlugins;
 use Modules\Kernel\Api\WhyTheWorkEnded;
 use Modules\Sdk\Internal\GatedClient;
+use Modules\Sdk\Internal\Quoted;
 use Modules\Sdk\Internal\WhatARefusalMeant;
 
 /**
@@ -114,7 +114,7 @@ final readonly class Extenders implements ExtendingTheStack
         return $this->asked($stack, $session, new PluginInstallAction(
             offer: $agreed->agreement(),
             source: $agreed->source()->said(),
-            approved: $this->listed($agreed->approved()),
+            approved: Quoted::approvals($agreed->approved()),
         ));
     }
 
@@ -129,7 +129,7 @@ final readonly class Extenders implements ExtendingTheStack
             offer: $agreed->agreement(),
             plugin: $agreed->plugin(),
             source: $agreed->source()->said(),
-            approved: $this->listed($agreed->approved()),
+            approved: Quoted::approvals($agreed->approved()),
         ));
     }
 
@@ -164,7 +164,7 @@ final readonly class Extenders implements ExtendingTheStack
             offer: $agreed->agreement(),
             plugin: $agreed->plugin(),
             recipe: $agreed->recipe(),
-            approved: $this->listed($agreed->approved()),
+            approved: Quoted::approvals($agreed->approved()),
         ));
     }
 
@@ -207,22 +207,6 @@ final readonly class Extenders implements ExtendingTheStack
         } catch (ApiVersionMismatch|Unreachable|TheStackDoesNotOfferIt|UnreadableResponse|UnexpectedKind|HandleIsUnreadable|JobHasNoName $why) {
             return HowExtendingItIsGoing::met($this->clients->whatStoodInTheWay($stack, $why));
         }
-    }
-
-    /**
-     * Every value approved, collected by hand into the list an action takes, as the reading spells each.
-     *
-     * @return list<string>
-     */
-    private function listed(PluginLines $approved): array
-    {
-        $listed = [];
-
-        foreach ($approved as $approval) {
-            $listed[] = $approval;
-        }
-
-        return $listed;
     }
 
     /**

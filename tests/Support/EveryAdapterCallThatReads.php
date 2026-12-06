@@ -68,6 +68,8 @@ use Modules\Kernel\Api\ARunAgreedTo;
 use Modules\Kernel\Api\ASettingChange;
 use Modules\Kernel\Api\ASettingChangeAgreed;
 use Modules\Kernel\Api\ASettingValue;
+use Modules\Kernel\Api\ASubtitledItem;
+use Modules\Kernel\Api\ASyncPreviewed;
 use Modules\Kernel\Api\ATextToSign;
 use Modules\Kernel\Api\AWakeToRegister;
 use Modules\Kernel\Api\AWakingKey;
@@ -131,6 +133,7 @@ use Modules\Kernel\Api\TheLibraries;
 use Modules\Kernel\Api\ThePlace;
 use Modules\Kernel\Api\ThePresetsInForce;
 use Modules\Kernel\Api\TheQualityChosen;
+use Modules\Kernel\Api\TheQualitySyncs;
 use Modules\Kernel\Api\TheRecord;
 use Modules\Kernel\Api\TheReset;
 use Modules\Kernel\Api\TheRoomOnOffer;
@@ -210,6 +213,7 @@ use Modules\Sdk\Api\Allowers;
 use Modules\Sdk\Api\Archivists;
 use Modules\Sdk\Api\Arrangements;
 use Modules\Sdk\Api\Askers;
+use Modules\Sdk\Api\Automators;
 use Modules\Sdk\Api\Broadcasters;
 use Modules\Sdk\Api\Bundlers;
 use Modules\Sdk\Api\Cataloguers;
@@ -280,6 +284,7 @@ use Modules\Sdk\Api\Shelves;
 use Modules\Sdk\Api\Stalls;
 use Modules\Sdk\Api\StartLines;
 use Modules\Sdk\Api\Storekeepers;
+use Modules\Sdk\Api\SubtitleFinders;
 use Modules\Sdk\Api\Supervisors;
 use Modules\Sdk\Api\Surveyors;
 use Modules\Sdk\Api\Switchers;
@@ -431,6 +436,14 @@ final readonly class EveryAdapterCallThatReads
             'Restarts::afterTheLastStart' => static fn(): object => new Restarts($clients)->afterTheLastStart($stack, $session),
             'Watchers::whatItSees' => static fn(): object => new Watchers($clients)->whatItSees($stack, $session),
             'Healers::howItHeals' => static fn(): object => new Healers($clients)->howItHeals($stack, $session),
+            'Automators::automations' => static fn(): object => new Automators($clients, $entropy)->automations($stack, $session),
+            'Automators::previewTheSync' => static fn(): object => new Automators($clients, $entropy)->previewTheSync($stack, $session),
+            'SubtitleFinders::subtitles' => static fn(): object => new SubtitleFinders($clients, $entropy)->subtitles($stack, $session),
+            'SubtitleFinders::fetchEveryMissing' => static fn(): object => new SubtitleFinders($clients, $entropy)->fetchEveryMissing($stack, $session),
+            'SubtitleFinders::fetchFor' => static fn(): object => new SubtitleFinders($clients, $entropy)->fetchFor($stack, $session, ASubtitledItem::whole(KindOfTitle::Series, 42)),
+            'SubtitleFinders::whatBecameOf' => static fn(): object => new SubtitleFinders($clients, $entropy)->whatBecameOf($stack, $session, Job::named('a-job')),
+            'SubtitleFinders::prove' => static fn(): object => new SubtitleFinders($clients, $entropy)->prove($stack, $session),
+            'Automators::sync' => static fn(): object => new Automators($clients, $entropy)->sync($stack, $session, self::aSyncPreviewed()),
             'Schedulers::scheduled' => static fn(): object => new Schedulers($clients, $entropy)->scheduled($stack, $session),
             'Schedulers::runNow' => static fn(): object => new Schedulers($clients, $entropy)->runNow($stack, $session, ServiceId::called('configarr')),
             'Schedulers::whatBecameOf' => static fn(): object => new Schedulers($clients, $entropy)->whatBecameOf($stack, $session, Job::named('a-job')),
@@ -731,6 +744,18 @@ final readonly class EveryAdapterCallThatReads
     }
 
     /** A choice the stack held, for confirming against a spoiled answer. */
+    private static function aSyncPreviewed(): ASyncPreviewed
+    {
+        return ASyncPreviewed::by(TheQualityChosen::reported(
+            ThePresetsInForce::of(),
+            WhatMusicIsSetTo::unset(),
+            WhatBecameOfTheChoice::WouldSync,
+            customised: false,
+            offered: WhatAChoiceMayBeMadeFrom::of(WordsToChooseFrom::under('presets'), WordsToChooseFrom::under('formats'), WordsToChooseFrom::under('media_types')),
+            changes: '',
+        )->syncing(TheQualitySyncs::these(), rehearsed: true));
+    }
+
     private static function aHeldChoiceToSpoilTheAnswerTo(): AHeldChoice
     {
         $asked = APresetToChoose::named('maximum', 'movies');

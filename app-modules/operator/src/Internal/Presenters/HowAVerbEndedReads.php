@@ -117,21 +117,12 @@ final readonly class HowAVerbEndedReads
         );
     }
 
-    /** Whether it wrote and started nothing for want of a yes: it names installs, and ran no command. */
-    private function isUnstarted(WhatTheVerbCameTo $report): bool
-    {
-        return count($report->besides()->installs()) > 0 && $report->whetherItRan(
-            ran: static fn(): AsText => AsText::of('ran'),
-            declined: static fn(string $why): AsText => AsText::of($why),
-        )->said === '';
-    }
-
     /**
      * Each part it offers to install.
      *
      * @return list<AnInstallOfferedAsShown>
      */
-    private function installs(TheInstallsAStartOffers $installs): array
+    public function installs(TheInstallsAStartOffers $installs): array
     {
         $shown = [];
 
@@ -140,6 +131,15 @@ final readonly class HowAVerbEndedReads
         }
 
         return $shown;
+    }
+
+    /** Whether it wrote and started nothing for want of a yes: it names installs, and ran no command. */
+    private function isUnstarted(WhatTheVerbCameTo $report): bool
+    {
+        return count($report->besides()->installs()) > 0 && $report->whetherItRan(
+            ran: static fn(): AsText => AsText::of('ran'),
+            declined: static fn(string $why): AsText => AsText::of($why),
+        )->said === '';
     }
 
     /** The heading over the command, in the tense the report allows, or none where nothing ran. */

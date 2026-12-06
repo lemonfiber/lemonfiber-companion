@@ -184,6 +184,7 @@ final class HowCurrentThisStackIs extends NativeComponent implements AwaitsAnOut
         }
 
         $this->asking = $answer->offer;
+        $this->approvedShapes = [];
 
         if (! $answer->offer->changing()->isEmpty()) {
             $this->askWhatComesDownInside($answer->offer->reach(), $this->storage, $this->interrupting);
@@ -208,11 +209,12 @@ final class HowCurrentThisStackIs extends NativeComponent implements AwaitsAnOut
             return;
         }
 
+        $approved = $this->theShapesApproved();
         $this->asking = null;
         $this->comingDown = null;
 
         $this->answered = null;
-        $this->takeIt($taking->letting(WhetherToWait::tryFrom($letting) ?? WhetherToWait::GoAheadNow));
+        $this->takeIt($taking->letting(WhetherToWait::tryFrom($letting) ?? WhetherToWait::GoAheadNow)->approving($approved));
     }
 
     /** Leave it, and what the stack said of an update it refused with it. */
@@ -221,6 +223,7 @@ final class HowCurrentThisStackIs extends NativeComponent implements AwaitsAnOut
         $this->asking = null;
         $this->movedOn = null;
         $this->comingDown = null;
+        $this->approvedShapes = [];
     }
 
     /**

@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'title' => 'Ondertitelzoeker',
+    'finder' => 'Gedraaid door :finder',
+    'no_finder' => 'Deze stack noemt geen ondertitelzoeker',
+    'languages' => 'Gewenste talen',
+    'no_languages' => 'Geen taal gewenst: het taalprofiel is niet ingesteld',
+    'providers' => 'Aanbieders',
+    'no_providers' => 'De zoeker biedt geen aanbieder',
+    'missing' => 'Mist een taal',
+    'misses' => 'Mist :languages',
+    'none_missing' => 'Geen item mist een gewenste taal',
+    'state' => [
+        'unconfigured' => 'Niet ingesteld: geen aanbieder in gebruik, of een curator wordt niet gevolgd',
+        'no-profile' => 'Er is geen taalprofiel ingesteld',
+        'unproven' => 'Nog niet bewezen: geen testophaling heeft een ondertitel geplaatst',
+        'ready' => 'Klaar: een testophaling plaatste een ondertitel',
+        'fetching' => 'Bezig met ophalen',
+        'complete' => 'Compleet: geen item mist een gewenste taal',
+        'degraded' => 'Verminderd: een aanbieder in gebruik is geweigerd, begrensd of onbereikbaar',
+    ],
+    'provider' => [
+        'working' => 'Antwoordt',
+        'off' => 'Uit',
+        'rate-limited' => 'Begrensd',
+        'unavailable' => 'Onbereikbaar',
+        'refused' => 'Geweigerd',
+        'until' => 'Antwoordt weer :when',
+        'in_use' => 'In gebruik',
+        'not_in_use' => 'Niet in gebruik',
+        'paid' => 'Betaald',
+        'free' => 'Gratis',
+        'account' => 'Vraagt een account',
+        'no_account' => 'Vraagt geen account',
+    ],
+    'item' => [
+        'tv' => 'Serie :id',
+        'tv_episode' => 'Serie :id, seizoen :season aflevering :episode',
+        'movies' => 'Film :id',
+        'movies_episode' => 'Film :id, seizoen :season aflevering :episode',
+    ],
+    'fetch' => [
+        'fetched' => 'Opgehaald',
+        'none_placed' => 'Opgehaald, maar er is niets geplaatst',
+        'rehearsed' => 'Geoefend. Er is niets opgehaald.',
+        'unanswered' => 'De zoeker antwoordde niet',
+        'placed' => ':language geplaatst van :provider op :file',
+        'unfound' => ':language niet gevonden: :why',
+        'no_languages' => 'Er is niets geplaatst of gemist',
+        'nothing' => 'De zoeker had niets op te halen',
+    ],
+    'now' => [
+        'fetch_all' => 'Alles ophalen',
+        'fetch_one' => 'Nu ophalen',
+        'fetch_for' => 'Ondertitels voor :item nu ophalen',
+        'prove' => 'Bewijs draaien',
+        'running' => [
+            'subtitles-fetch' => 'Ondertitels ophalen',
+            'subtitles-prove' => 'Bewijs draait',
+        ],
+        'no_outcome' => 'De stack zegt niet meer wat ervan kwam',
+        'refused' => 'De stack weigerde het',
+    ],
+];

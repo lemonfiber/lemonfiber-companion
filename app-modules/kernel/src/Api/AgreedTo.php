@@ -46,7 +46,8 @@ final readonly class AgreedTo
         private WhatToDoWithIt $doing,
         private ServiceId|Form $about,
         private AnOffer $offer,
-        private WhetherToWait $waiting = WhetherToWait::GoAheadNow,
+        private WhetherToWait $waiting,
+        private PluginLines $approved,
     ) {}
 
     /**
@@ -62,13 +63,13 @@ final readonly class AgreedTo
             throw OnlyAFormIsFetched::named($doing, $service);
         }
 
-        return new self($doing, $service, AnOffer::none());
+        return new self($doing, $service, AnOffer::none(), WhetherToWait::GoAheadNow, PluginLines::none());
     }
 
     /** The operator agreed to this, for a whole form. */
     public static function theForm(WhatToDoWithIt $doing, Form $form): self
     {
-        return new self($doing, $form, AnOffer::none());
+        return new self($doing, $form, AnOffer::none(), WhetherToWait::GoAheadNow, PluginLines::none());
     }
 
     /**
@@ -79,13 +80,25 @@ final readonly class AgreedTo
      */
     public function quoting(AnOffer $offer): self
     {
-        return new self($this->doing, $this->about, $offer, $this->waiting);
+        return new self($this->doing, $this->about, $offer, $this->waiting, $this->approved);
+    }
+
+    /** The same agreement, approving these shapes apart from the offer, each written `<shape>@<service>`. */
+    public function approving(PluginLines $shapes): self
+    {
+        return new self($this->doing, $this->about, $this->offer, $this->waiting, $shapes);
+    }
+
+    /** Every shape approved apart from the offer, or none. */
+    public function approved(): PluginLines
+    {
+        return $this->approved;
     }
 
     /** The same agreement, letting what is still coming down land first or not. */
     public function letting(WhetherToWait $waiting): self
     {
-        return new self($this->doing, $this->about, $this->offer, $waiting);
+        return new self($this->doing, $this->about, $this->offer, $waiting, $this->approved);
     }
 
     /** Whether what is still coming down lands first. */

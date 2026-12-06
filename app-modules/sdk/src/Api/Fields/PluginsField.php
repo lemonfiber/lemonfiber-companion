@@ -98,20 +98,11 @@ enum PluginsField: string implements NamesAWireField
     /** What asking the egress guard among an install's services to hold its control credential came to, where it was more than held at once. */
     case Secured = 'secured';
 
-    /** Whether everything the version put back placed is on the machine again. */
-    case Placed = 'placed';
-
     /** The plugin filling a capability now, which is the one going. */
     case FilledBy = 'filled_by';
 
     /** Every answer an installed plugin's adapter gave outside its contract. */
     case Nonconforming = 'nonconforming';
-
-    /** Every service an install would have take a privileged shape. */
-    case Taking = 'taking';
-
-    /** Whether a service taking a privileged shape is added to the group owning its devices on the engine's host. */
-    case Grouped = 'grouped';
 
     /** Each placeholder a starting file names a secret by. */
     case Placeholders = 'placeholders';

@@ -63,6 +63,7 @@ return [
         'took' => ':plugin draait nu in plaats van :service',
         'did_not_take' => ':plugin heeft de plaats van :service niet ingenomen, die draait zoals eerst',
         'why_unsaid' => 'De stack zei niet waarom.',
+        'beyond_the_shapes' => 'Een verplaatsing die een goedkeuring vraagt naast de extra toegang hierboven, blijft aangeboden. Neem hem in de terminal.',
     ],
 
     'would_be_noticed' => 'Het huishouden ziet het verschil',

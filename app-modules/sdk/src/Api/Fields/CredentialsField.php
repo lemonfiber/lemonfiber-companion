@@ -26,8 +26,6 @@ enum CredentialsField: string implements NamesAWireField
     /** What keeping credentials in files does and does not protect against. */
     case Protection = 'protection';
 
-    /** What the store protects against. */
-    case Against = 'against';
 
     /** What the store does not protect against. */
     case NotAgainst = 'not_against';

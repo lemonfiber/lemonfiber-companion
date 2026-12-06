@@ -53,6 +53,8 @@ return [
         'watcher' => 'Wachter buiten',
         'queue' => 'Wachtrijherstel',
         'scheduled' => 'Geplande taken',
+        'automations' => 'Automatisering',
+        'subtitles' => 'Ondertitels',
         'set_up_with' => 'Ingesteld met',
         'decided' => 'Wat setup besliste',
         'while_nobody_was_looking' => 'Onbewaakte uren',

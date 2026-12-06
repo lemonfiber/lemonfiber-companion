@@ -2,22 +2,28 @@
 
 declare(strict_types=1);
 
+use Modules\Kernel\Api\AnInstallAStartOffers;
+use Modules\Kernel\Api\AnOffer;
 use Modules\Kernel\Api\ARefusalInItsWords;
 use Modules\Kernel\Api\Form;
 use Modules\Kernel\Api\Job;
 use Modules\Kernel\Api\KindOfObstacle;
 use Modules\Kernel\Api\Obstacle;
+use Modules\Kernel\Api\PluginLines;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\TheCommandLine;
 use Modules\Kernel\Api\TheFormsToSwitchTo;
+use Modules\Kernel\Api\TheInstallsAStartOffers;
 use Modules\Kernel\Api\TheServicesNamed;
 use Modules\Kernel\Api\TheSwitch;
 use Modules\Kernel\Api\WhatBecameOfTheWork;
+use Modules\Kernel\Api\WhatIsApprovedApart;
 use Modules\Kernel\Api\WhatTheRefusalNamed;
 use Modules\Kernel\Api\WhetherItWasRehearsed;
 use Modules\Kernel\Api\Whose;
 use Modules\Kernel\Api\WhyTheWorkEnded;
 use Modules\Operator\Internal\Screens\WhatThisStackRuns;
+use Tests\Support\APluginAsItArrives;
 use Tests\Support\AroundThePhone;
 use Tests\Support\Fakes\AJobThatSays;
 use Tests\Support\Fakes\AKeychainInMemory;
@@ -273,3 +279,68 @@ it('does not offer a switch again where anything but other work stood in its way
         ->and($switching->rehearsed())->toHaveCount(1)
         ->and($switching->carriedOut())->toBe([]);
 });
+
+/**
+ * A rehearsed switch offering to install the guard's plugin under `$offer`, whose install asks `$approvals` apart from it.
+ *
+ * @return WhatBecameOfTheWork<TheSwitch>
+ */
+function aSwitchOfferingTheGuard(AnOffer $offer, string ...$approvals): WhatBecameOfTheWork
+{
+    return WhatBecameOfTheWork::answered(
+        TheSwitch::said(WhetherItWasRehearsed::Rehearsed, TheServicesNamed::of(), TheServicesNamed::of('gluetun'), TheServicesNamed::of())->offeringToInstall(
+            TheInstallsAStartOffers::these(AnInstallAStartOffers::of('plugin-gluetun', '')->asking(WhatIsApprovedApart::of(APluginAsItArrives::theGuard(), PluginLines::under('approvals', ...$approvals)))),
+            $offer,
+        ),
+    );
+}
+
+it('names each install a switch offers and each service taking a shape, and the yes carries the offer and exactly the shapes approved', function (): void {
+    $switching = aStackThatSwitchesItsForms(rehearsal: aSwitchOfferingTheGuard(AnOffer::named('the-installs-offer'), APluginAsItArrives::SHAPE_APPROVAL));
+    $screen = aRehearsedSwitchToTheLibrary($switching);
+    $drawn = WhatTheDeviceWouldDraw::by($screen);
+
+    expect($drawn->said())->toContain(__('health.installs.would_install', ['plugin' => 'plugin-gluetun']), __('stacks.switch.installs_offline'), 'gluetun', __('plugins.shape.egress-guard'))
+        ->and($drawn->offers())->toContain(__('plugins.approve_shape', ['service' => 'gluetun']), __('stacks.switch.apply'));
+
+    $screen->approveTheShape(0);
+    $screen->makeTheSwitch();
+    $sent = $switching->carriedOut();
+
+    expect($sent)->toHaveCount(1)
+        ->and([...$sent[0]->approved()])->toBe([APluginAsItArrives::SHAPE_APPROVAL])
+        ->and($sent[0]->offer()->wasNamed())->toBeTrue()
+        ->and(theFormsSentToSwitch($sent[0]))->toBe(['library']);
+});
+
+it('approves no shape with the yes to the switch alone', function (): void {
+    $switching = aStackThatSwitchesItsForms(rehearsal: aSwitchOfferingTheGuard(AnOffer::named('the-installs-offer'), APluginAsItArrives::SHAPE_APPROVAL));
+    $screen = aRehearsedSwitchToTheLibrary($switching);
+    $screen->makeTheSwitch();
+
+    expect([...$switching->carriedOut()[0]->approved()])->toBe([]);
+});
+
+it('names each service a refused switch left unapproved, and why it needs the shape', function (): void {
+    $why = ARefusalInItsWords::said('an approval is missing', '', WhatTheRefusalNamed::nothing(), '');
+    $switching = aStackThatSwitchesItsForms(rehearsal: aSwitchOfferingTheGuard(AnOffer::named('the-installs-offer'), APluginAsItArrives::SHAPE_APPROVAL), switch: WhatBecameOfTheWork::refused($why));
+    $screen = aRehearsedSwitchToTheLibrary($switching);
+    $screen->makeTheSwitch();
+    $screen->whileItRuns();
+
+    expect(WhatTheDeviceWouldDraw::by($screen)->said())->toContain(__('stacks.switch.refused'), __('plugins.shape_unapproved', ['service' => 'gluetun']), __('plugins.shape.egress-guard'));
+});
+
+it('offers no yes to a switch whose install could not be read, or asks an approval beyond its shapes, and says why', function (AnOffer $offer, string $said): void {
+    $switching = aStackThatSwitchesItsForms(rehearsal: aSwitchOfferingTheGuard($offer, APluginAsItArrives::SHAPE_APPROVAL, 'api_key@prowlarr'));
+    $screen = aRehearsedSwitchToTheLibrary($switching);
+    $drawn = WhatTheDeviceWouldDraw::by($screen);
+    $screen->makeTheSwitch();
+
+    expect($drawn->said())->toContain(__($said))
+        ->and($drawn->offers())->not->toContain(__('stacks.switch.apply'), __('plugins.approve_shape', ['service' => 'gluetun']))
+        ->and($switching->carriedOut())->toBe([]);
+})->with([
+    'unread' => [AnOffer::none(), 'health.installs.unreadable'],
+    'beyond its shapes' => [AnOffer::named('the-installs-offer'), 'stacks.switch.installs_beyond_the_shapes'],
+]);

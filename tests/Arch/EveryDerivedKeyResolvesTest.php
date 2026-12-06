@@ -16,7 +16,9 @@ use Modules\Kernel\Api\Conclusion;
 use Modules\Kernel\Api\Cost;
 use Modules\Kernel\Api\HandingOver;
 use Modules\Kernel\Api\HowADownloadComes;
+use Modules\Kernel\Api\HowAFetchWent;
 use Modules\Kernel\Api\HowAMonitorStands;
+use Modules\Kernel\Api\HowAProviderStands;
 use Modules\Kernel\Api\HowAServiceRuns;
 use Modules\Kernel\Api\HowDeliveryStands;
 use Modules\Kernel\Api\HowFarAHolderWasReached;
@@ -40,6 +42,7 @@ use Modules\Kernel\Api\HowTheHouseholdAsks;
 use Modules\Kernel\Api\HowTheImportLinked;
 use Modules\Kernel\Api\HowTheLineWasMeasured;
 use Modules\Kernel\Api\HowTheStackIsRunning;
+use Modules\Kernel\Api\HowTheSyncWent;
 use Modules\Kernel\Api\HowTheTunnelCameBack;
 use Modules\Kernel\Api\HowToUndoIt;
 use Modules\Kernel\Api\HowWellADeviceIsServed;
@@ -63,6 +66,7 @@ use Modules\Kernel\Api\WhatAChangePuts;
 use Modules\Kernel\Api\WhatAKeyIsFor;
 use Modules\Kernel\Api\WhatALimitCameTo;
 use Modules\Kernel\Api\WhatALineIsAbout;
+use Modules\Kernel\Api\WhatAnAutomationRuns;
 use Modules\Kernel\Api\WhatAProofSays;
 use Modules\Kernel\Api\WhatAStepCameTo;
 use Modules\Kernel\Api\WhatAVolumeHolds;
@@ -83,6 +87,7 @@ use Modules\Kernel\Api\WhatKindOfThingIsCovered;
 use Modules\Kernel\Api\WhatLemonfiberAsksFor;
 use Modules\Kernel\Api\WhatSortItIs;
 use Modules\Kernel\Api\WhatTheLineRunDid;
+use Modules\Kernel\Api\WhatTheProofSays;
 use Modules\Kernel\Api\WhatToDoNext;
 use Modules\Kernel\Api\WhatToDoWithIt;
 use Modules\Kernel\Api\WhereACredentialStands;
@@ -91,8 +96,10 @@ use Modules\Kernel\Api\WhereAKeyStands;
 use Modules\Kernel\Api\WhereAMemberStands;
 use Modules\Kernel\Api\WhereAPhoneKeyLives;
 use Modules\Kernel\Api\WhereAReplacementSettled;
+use Modules\Kernel\Api\WhereASyncStands;
 use Modules\Kernel\Api\WhereItsSourceStands;
 use Modules\Kernel\Api\WhereTheAskingStands;
+use Modules\Kernel\Api\WhereTheFinderStands;
 use Modules\Kernel\Api\WhereTheFrontDoorStands;
 use Modules\Kernel\Api\WhereTheInvitationStands;
 use Modules\Kernel\Api\WhereTheLineStands;
@@ -107,6 +114,7 @@ use Modules\Kernel\Api\WhetherItHoldsASecret;
 use Modules\Kernel\Api\WhetherItIsAllowed;
 use Modules\Kernel\Api\WhetherItIsHeard;
 use Modules\Kernel\Api\WhetherTheyCanAsk;
+use Modules\Kernel\Api\WhichLimit;
 use Modules\Kernel\Api\WhichRate;
 use Modules\Kernel\Api\WhichRemoval;
 use Modules\Kernel\Api\WhichWalk;
@@ -299,6 +307,38 @@ function everyDerivedKey(): array
         HowItsLastRunWent::class => aPairPerCase(
             HowItsLastRunWent::cases(),
             static fn(HowItsLastRunWent $health): array => [$health->saidOnTheScreen()],
+        ),
+        WhatAnAutomationRuns::class => aPairPerCase(
+            WhatAnAutomationRuns::cases(),
+            static fn(WhatAnAutomationRuns $kind): array => [$kind->saidOnTheScreen()],
+        ),
+        WhereTheFinderStands::class => aPairPerCase(
+            WhereTheFinderStands::cases(),
+            static fn(WhereTheFinderStands $stands): array => [$stands->saidOnTheScreen()],
+        ),
+        HowAProviderStands::class => aPairPerCase(
+            HowAProviderStands::cases(),
+            static fn(HowAProviderStands $stands): array => [$stands->saidOnTheScreen()],
+        ),
+        HowAFetchWent::class => aPairPerCase(
+            HowAFetchWent::cases(),
+            static fn(HowAFetchWent $went): array => [$went->saidOnTheScreen()],
+        ),
+        WhatTheProofSays::class => aPairPerCase(
+            WhatTheProofSays::cases(),
+            static fn(WhatTheProofSays $proof): array => [$proof->saidOnTheScreen()],
+        ),
+        WhereASyncStands::class => aPairPerCase(
+            WhereASyncStands::cases(),
+            static fn(WhereASyncStands $stands): array => [$stands->saidOnTheScreen()],
+        ),
+        WhichLimit::class => aPairPerCase(
+            WhichLimit::cases(),
+            static fn(WhichLimit $limit): array => [$limit->saidOnTheScreen()],
+        ),
+        HowTheSyncWent::class => aPairPerCase(
+            HowTheSyncWent::cases(),
+            static fn(HowTheSyncWent $went): array => [$went->saidOnTheScreen()],
         ),
         WhetherHealingActs::class => aPairPerCase(
             WhetherHealingActs::cases(),

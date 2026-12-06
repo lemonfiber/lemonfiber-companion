@@ -14,6 +14,7 @@ use Lemonfiber\Sdk\Envelope\Envelope;
 use Modules\Kernel\Api\AnOffer;
 use Modules\Kernel\Api\HowTheStackIsRunning;
 use Modules\Kernel\Api\TheCommandLine;
+use Modules\Kernel\Api\WhatIsApprovedApart;
 use Modules\Kernel\Api\WhatTheVerbCameTo;
 use Modules\Sdk\Api\LifecycleIsUnreadable;
 use Modules\Sdk\Api\Lifecycles;
@@ -374,4 +375,64 @@ it('refuses what it cannot read of what a report says beside the verb', function
     'a blank unrendered service' => ['unrendered', [' '], '`unrendered`'],
     'a reason that is not text' => ['rendering', 3, '`rendering`'],
     'guards that are not a list' => ['guards', 'decline', '`guards`'],
+]);
+
+/**
+ * One service taking the egress guard's shape, as a stack lists it, changed where a case says.
+ *
+ * @param  array<string, mixed> $differently
+ * @return array<string, mixed>
+ */
+function aShapeTakenAsSent(array $differently = []): array
+{
+    return ['service' => 'gluetun', 'shape' => 'egress-guard', 'grants' => ['NET_ADMIN'], 'devices' => ['/dev/net/tun'], 'grouped' => true, 'approval' => 'egress-guard@gluetun', ...$differently];
+}
+
+/** Each shape a list of installs or moves asks, and every approval, as one line. */
+function whatIsAskedApartOf(WhatIsApprovedApart $asks): string
+{
+    $shapes = [];
+
+    foreach ($asks->taking() as $taken) {
+        $shapes[] = sprintf('%s %s %s %s %s %s', $taken->service(), $taken->shape()->value, implode(',', [...$taken->grants()]), implode(',', [...$taken->devices()]), $taken->approval(), $taken->joinsTheDevicesGroup() ? 'grouped' : 'alone');
+    }
+
+    return sprintf('%s|%s', implode(';', $shapes), $asks->asksBeyondTheShapes() ? 'beyond' : 'shapes only');
+}
+
+it('reads each service an install a start offers would have take a shape, and every approval it asks apart from the offer', function (): void {
+    $report = Lifecycles::in(lifecycleSaying([...aRestartInFull(), 'installing' => [
+        ['plugin' => 'plugin-gluetun', 'taking' => [aShapeTakenAsSent()], 'approvals' => ['egress-guard@gluetun']],
+        ['plugin' => 'plugin-sonarr', 'approvals' => ['api_key@prowlarr']],
+        ['plugin' => 'plugin-radarr'],
+    ]]));
+
+    expect(whatIsAskedApartOf($report->besides()->installs()->asks()))->toBe('gluetun egress-guard NET_ADMIN /dev/net/tun egress-guard@gluetun grouped|beyond');
+});
+
+it('reads each service a move in place would have take a shape, and every approval its install asks', function (): void {
+    $report = Lifecycles::in(lifecycleSaying([...aRestartInFull(), 'moves' => [
+        ['service' => 'gluetun', 'plugin' => 'plugin-gluetun', 'taking' => [aShapeTakenAsSent(['grouped' => false])], 'approvals' => ['egress-guard@gluetun']],
+        ['service' => 'sonarr', 'plugin' => 'plugin-sonarr'],
+    ]]));
+
+    expect(whatIsAskedApartOf($report->movesInPlace()->asks()))->toBe('gluetun egress-guard NET_ADMIN /dev/net/tun egress-guard@gluetun alone|shapes only');
+});
+
+it('refuses a shape taken or an approval it cannot read, naming the list it came in', function (string $list, array $row, string $named): void {
+    expect(static fn(): WhatTheVerbCameTo => Lifecycles::in(lifecycleSaying([...aRestartInFull(), $list => [$row]])))
+        ->toThrow(LifecycleIsUnreadable::class, $named);
+})->with([
+    'shapes that are not a list' => ['installing', ['plugin' => 'plugin-gluetun', 'taking' => 'gluetun'], '`installing`'],
+    'a shape that is not a table' => ['installing', ['plugin' => 'plugin-gluetun', 'taking' => ['gluetun']], '`installing`'],
+    'a shape this app does not know' => ['installing', ['plugin' => 'plugin-gluetun', 'taking' => [aShapeTakenAsSent(['shape' => 'root'])]], '`installing`'],
+    'a shape with no service' => ['installing', ['plugin' => 'plugin-gluetun', 'taking' => [aShapeTakenAsSent(['service' => ' '])]], '`installing`'],
+    'grants that are not a list' => ['installing', ['plugin' => 'plugin-gluetun', 'taking' => [aShapeTakenAsSent(['grants' => 'NET_ADMIN'])]], '`installing`'],
+    'a device that is not text' => ['installing', ['plugin' => 'plugin-gluetun', 'taking' => [aShapeTakenAsSent(['devices' => [3]])]], '`installing`'],
+    'grouped that is not a flag' => ['installing', ['plugin' => 'plugin-gluetun', 'taking' => [aShapeTakenAsSent(['grouped' => 'yes'])]], '`installing`'],
+    'no approval line' => ['installing', ['plugin' => 'plugin-gluetun', 'taking' => [aShapeTakenAsSent(['approval' => ''])]], '`installing`'],
+    'approvals that are not a list' => ['installing', ['plugin' => 'plugin-gluetun', 'approvals' => 'egress-guard@gluetun'], '`installing`'],
+    'a blank approval' => ['installing', ['plugin' => 'plugin-gluetun', 'approvals' => [' ']], '`installing`'],
+    'a move\'s shape it cannot read' => ['moves', ['service' => 'gluetun', 'plugin' => 'plugin-gluetun', 'taking' => [aShapeTakenAsSent(['shape' => 'root'])]], '`moves`'],
+    'a move\'s approval that is not text' => ['moves', ['service' => 'gluetun', 'plugin' => 'plugin-gluetun', 'approvals' => [3]], '`moves`'],
 ]);

@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'title' => 'Subtitle finder',
+    'finder' => 'Run by :finder',
+    'no_finder' => 'This stack names no subtitle finder',
+    'languages' => 'Languages wanted',
+    'no_languages' => 'No language is wanted: the language profile is not set',
+    'providers' => 'Providers',
+    'no_providers' => 'The finder offers no provider',
+    'missing' => 'Missing a language',
+    'misses' => 'Misses :languages',
+    'none_missing' => 'No item misses a wanted language',
+    'state' => [
+        'unconfigured' => 'Not set up: no provider is in use, or a curator is not watched',
+        'no-profile' => 'No language profile is set',
+        'unproven' => 'Not yet proven: no test fetch has placed a subtitle',
+        'ready' => 'Ready: a test fetch placed a subtitle',
+        'fetching' => 'Fetching',
+        'complete' => 'Complete: no item misses a wanted language',
+        'degraded' => 'Degraded: a provider in use is refused, rate-limited or unavailable',
+    ],
+    'provider' => [
+        'working' => 'Answering',
+        'off' => 'Off',
+        'rate-limited' => 'Rate-limited',
+        'unavailable' => 'Unavailable',
+        'refused' => 'Refused',
+        'until' => 'Answers again :when',
+        'in_use' => 'In use',
+        'not_in_use' => 'Not in use',
+        'paid' => 'Paid',
+        'free' => 'Free',
+        'account' => 'Needs an account',
+        'no_account' => 'Needs no account',
+    ],
+    'item' => [
+        'tv' => 'Series :id',
+        'tv_episode' => 'Series :id, season :season episode :episode',
+        'movies' => 'Film :id',
+        'movies_episode' => 'Film :id, season :season episode :episode',
+    ],
+    'fetch' => [
+        'fetched' => 'Fetched',
+        'none_placed' => 'Fetched, but nothing was placed',
+        'rehearsed' => 'Rehearsed. Nothing was fetched.',
+        'unanswered' => 'The finder did not answer',
+        'placed' => ':language placed from :provider at :file',
+        'unfound' => ':language not found: :why',
+        'no_languages' => 'Nothing was placed or missed',
+        'nothing' => 'The finder had nothing to fetch',
+    ],
+    'now' => [
+        'fetch_all' => 'Fetch every missing',
+        'fetch_one' => 'Fetch now',
+        'fetch_for' => 'Fetch subtitles for :item now',
+        'prove' => 'Run the proof',
+        'running' => [
+            'subtitles-fetch' => 'Fetching subtitles',
+            'subtitles-prove' => 'Running the proof',
+        ],
+        'no_outcome' => 'The stack no longer says what came of it',
+        'refused' => 'The stack refused it',
+    ],
+];

@@ -156,6 +156,7 @@
                     :goes="$this->goes()"
                 />
                 <x-operator::try-again :went="$this->whatItCameTo()->stands->went" tap="tryAgain()" />
+                <x-operator::shapes-unapproved :shapes="$this->shapesUnapproved()" />
             @elseif ($this->whatItCameTo()->stands->isWorking())
                 @if ($this->waitsOn !== '')
                     {{-- The stack's own line for what the start is waiting for,
@@ -246,6 +247,10 @@
         @empty
             {{-- It offered to install nothing, which is the ordinary case. --}}
         @endforelse
+
+        @if (count($this->whatItCameTo()->installs) > 0)
+            <x-operator::shapes-taken :shapes="$this->shapesOnOffer($this->mayInstallAndStart())" :approvable="$this->mayInstallAndStart()" approving="approveTheShape" />
+        @endif
 
         @if ($this->mayInstallAndStart())
             <x-design::action :label="__('health.installs.install_and_start')" tap="installAndStart()" :disabled="$this->answer()->waitsForTheStack" />

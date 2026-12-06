@@ -14,6 +14,7 @@ use Modules\Kernel\Api\Switching;
 use Modules\Kernel\Api\TheFormsToSwitchTo;
 use Modules\Kernel\Api\TheSwitch;
 use Modules\Kernel\Api\WhatBecameOfTheWork;
+use Modules\Sdk\Internal\Quoted;
 use Modules\Sdk\Internal\TheWorkAsked;
 
 /**
@@ -59,7 +60,7 @@ final readonly class Switchers implements Switching
             $forms[] = $form->named();
         }
 
-        return new SwitchAction(forms: $forms);
+        return new SwitchAction(forms: $forms, offer: Quoted::offer($chosen->offer()), approved: Quoted::approvals($chosen->approved()));
     }
 
     private function work(): TheWorkAsked

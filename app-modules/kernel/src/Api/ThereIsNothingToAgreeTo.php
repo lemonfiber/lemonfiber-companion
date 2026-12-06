@@ -37,6 +37,12 @@ final class ThereIsNothingToAgreeTo extends InvalidArgumentException
         return new self('An upgrade was agreed to against one already carried out, and only a described upgrade waits on a yes.');
     }
 
+    /** The quality sync was not a rehearsal, so there is no preview to apply. */
+    public static function previewed(): self
+    {
+        return new self('A quality sync was applied against an answer that was not a rehearsal, and only a previewed sync waits on a yes.');
+    }
+
     /** A way of moving in was not staged, so nothing waits on a yes. */
     public static function staged(Stance $stance): self
     {

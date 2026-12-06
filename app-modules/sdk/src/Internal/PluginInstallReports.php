@@ -12,16 +12,13 @@ use Modules\Kernel\Api\ACapabilityLeftContested;
 use Modules\Kernel\Api\APluginChange;
 use Modules\Kernel\Api\APluginId;
 use Modules\Kernel\Api\APluginInstall;
-use Modules\Kernel\Api\APrivilegedShape;
 use Modules\Kernel\Api\ARunPutBack;
 use Modules\Kernel\Api\ASettingItOverrides;
-use Modules\Kernel\Api\AShapeTaken;
 use Modules\Kernel\Api\PluginLines;
 use Modules\Kernel\Api\TheContestsLeft;
 use Modules\Kernel\Api\TheGrantsAsked;
 use Modules\Kernel\Api\ThePluginChanges;
 use Modules\Kernel\Api\TheSettingsItOverrides;
-use Modules\Kernel\Api\TheShapesTaken;
 use Modules\Kernel\Api\TheUpstreamsWritten;
 use Modules\Kernel\Api\WhatAChangePuts;
 use Modules\Kernel\Api\WhatAnInstallChanges;
@@ -65,7 +62,7 @@ final readonly class PluginInstallReports
             ThePluginChanges::these(...self::changes($install)),
             TheContestsLeft::these(...self::contests($install)),
             TheSettingsItOverrides::these(...self::overrides($install)),
-            TheShapesTaken::these(...self::taking($install)),
+            ShapesTakenSent::in($install, PluginsAreUnreadable::missing(WireField::Taking), static fn(NamesAWireField $field, int $position): PluginsAreUnreadable => PluginsAreUnreadable::entry(WireField::Taking, $field, $position)),
             TheGrantsAsked::these(...GrantRows::askedBy($install, APluginId::called($would->id()))),
             TheUpstreamsWritten::these(...SharingRows::in($install)),
             TheWaitingRead::in($install, PluginsAreUnreadable::missing(WireField::Waiting)),
@@ -160,43 +157,6 @@ final readonly class PluginInstallReports
                 self::text($row, PluginsField::Overrides, WireField::Setting, $position),
                 self::text($row, PluginsField::Overrides, WireField::Why, $position),
             );
-        }
-
-        return $found;
-    }
-
-    /**
-     * Every service the install would have take a privileged shape, or none where a stack says nothing of it.
-     *
-     * @param  array<mixed>      $install
-     * @return list<AShapeTaken>
-     */
-    private static function taking(array $install): array
-    {
-        if (! array_key_exists(PluginsField::Taking->value, $install)) {
-            return [];
-        }
-
-        $found = [];
-
-        foreach (InTheOrderSent::rows(self::rows($install, PluginsField::Taking)) as $position => $row) {
-            if (! is_array($row)) {
-                throw PluginsAreUnreadable::entry(PluginsField::Taking, WireField::Service, $position);
-            }
-
-            $shape = self::text($row, PluginsField::Taking, WireField::Shape, $position);
-
-            $taken = AShapeTaken::by(
-                self::text($row, PluginsField::Taking, WireField::Service, $position),
-                APrivilegedShape::tryFrom($shape) ?? throw PluginsAreUnreadable::said(WireField::Shape, $shape),
-                PluginLines::under(WireField::Grants->value, ...self::words($row, PluginsField::Taking, WireField::Grants, $position)),
-                PluginLines::under(WireField::Devices->value, ...self::words($row, PluginsField::Taking, WireField::Devices, $position)),
-                self::text($row, PluginsField::Taking, WireField::Approval, $position),
-            );
-
-            $found[] = Required::flag($row, PluginsField::Grouped, PluginsAreUnreadable::entry(PluginsField::Taking, PluginsField::Grouped, $position))
-                ? $taken->joiningTheDevicesGroup()
-                : $taken;
         }
 
         return $found;

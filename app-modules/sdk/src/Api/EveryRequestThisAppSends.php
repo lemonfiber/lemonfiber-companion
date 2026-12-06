@@ -23,6 +23,7 @@ use Modules\Kernel\Api\ChoosingHowToBeTold;
 use Modules\Kernel\Api\ChoosingWhatIsAllowed;
 use Modules\Kernel\Api\ConnectingADevice;
 use Modules\Kernel\Api\ExtendingIt;
+use Modules\Kernel\Api\FetchingSubtitles;
 use Modules\Kernel\Api\ForgettingWhatIsKept;
 use Modules\Kernel\Api\GivingBackTheRoom;
 use Modules\Kernel\Api\HandingOver;
@@ -93,13 +94,13 @@ final readonly class EveryRequestThisAppSends implements IteratorAggregate
     private static function readings(): array
     {
         return [
-            Api::ALERTS_ENDPOINT, Api::ASKABLE_ENDPOINT, Api::ASKABLE_KINDS_ENDPOINT, Api::ASKABLE_POSTER_ENDPOINT, Api::BACKDROP_ENDPOINT, Api::BACKUPS_ENDPOINT, Api::BANDWIDTH_ENDPOINT, Api::BOOT_ENDPOINT, Api::CATALOGUE_ENDPOINT, Api::CHANNELS_ENDPOINT,
+            Api::ALERTS_ENDPOINT, Api::ASKABLE_ENDPOINT, Api::AUTOMATIONS_ENDPOINT, Api::ASKABLE_KINDS_ENDPOINT, Api::ASKABLE_POSTER_ENDPOINT, Api::BACKDROP_ENDPOINT, Api::BACKUPS_ENDPOINT, Api::BANDWIDTH_ENDPOINT, Api::BOOT_ENDPOINT, Api::CATALOGUE_ENDPOINT, Api::CHANNELS_ENDPOINT,
             Api::CHECKS_ENDPOINT, Api::CLIENTS_ENDPOINT, Api::CONFIG_ENDPOINT, Api::COPYING_ENDPOINT, Api::CREDENTIALS_ENDPOINT,
             Api::EXPLAIN_ENDPOINT, Api::FORMS_ENDPOINT, Api::FRONT_DOOR_ENDPOINT, Api::GUIDE_ENDPOINT, Api::HELD_ENDPOINT,
             Api::HISTORY_ENDPOINT, Api::HOSTING_ENDPOINT, Api::IN_FLIGHT_ENDPOINT, Api::LOGS_ENDPOINT, Api::MIGRATION_ENDPOINT,
             Api::NEWS_ENDPOINT, Api::NOTIFY_ENDPOINT, Api::NOTIFY_MINE_ENDPOINT, Api::OUTBOUND_ENDPOINT, Api::PLAYING_ENDPOINT, Api::PLUGINS_ENDPOINT, Api::PLUGIN_CATALOGUE_ENDPOINT, Api::POSTER_ENDPOINT, Api::PROVENANCE_ENDPOINT, Api::QUALITY_ENDPOINT, Api::QUEUE_ENDPOINT,
             Api::REQUESTS_ENDPOINT, Api::REQUEST_POSTER_ENDPOINT, Api::SERVED_ENDPOINT, Api::SETTINGS_ENDPOINT, Api::SETTLED_ENDPOINT, Api::SPACE_ENDPOINT, Api::STACK_ENDPOINT, Api::STATUS_ENDPOINT, Api::STORED_ENDPOINT,
-            Api::STUCK_ENDPOINT, Api::TRACE_ENDPOINT, Api::UNINSTALL_ENDPOINT, Api::UPDATE_ENDPOINT,
+            Api::STUCK_ENDPOINT, Api::SUBTITLES_ENDPOINT, Api::TRACE_ENDPOINT, Api::UNINSTALL_ENDPOINT, Api::UPDATE_ENDPOINT,
             Api::VERSION_ENDPOINT, Api::WATCHER_ENDPOINT, Api::WATCHING_ENDPOINT, Api::WIRING_ENDPOINT, OneTitle::asDeclared(),
         ];
     }
@@ -113,7 +114,7 @@ final readonly class EveryRequestThisAppSends implements IteratorAggregate
     private static function actions(): array
     {
         $cases = [
-            ...AcceptingAChoice::cases(), ...ChoosingHowToBeTold::cases(), ...CheckingWhatDisturbs::cases(), ...RevokingAGrant::cases(), ...ReplacingACertificate::cases(), ...GivingBackTheRoom::cases(), ...SearchingTheIndexers::cases(), ...AskingForIt::cases(), ...AskingThemIn::cases(), ...ChangingASetting::cases(), ...ChangingTheLine::cases(), ...ChoosingWhatIsAllowed::cases(), ...ConnectingADevice::cases(), ...ExtendingIt::cases(), ...ForgettingWhatIsKept::cases(), ...HandingOver::cases(), ...RunningItNow::cases(),
+            ...AcceptingAChoice::cases(), ...ChoosingHowToBeTold::cases(), ...CheckingWhatDisturbs::cases(), ...RevokingAGrant::cases(), ...ReplacingACertificate::cases(), ...GivingBackTheRoom::cases(), ...SearchingTheIndexers::cases(), ...AskingForIt::cases(), ...AskingThemIn::cases(), ...ChangingASetting::cases(), ...ChangingTheLine::cases(), ...ChoosingWhatIsAllowed::cases(), ...ConnectingADevice::cases(), ...ExtendingIt::cases(), ...ForgettingWhatIsKept::cases(), ...HandingOver::cases(), ...RunningItNow::cases(), ...FetchingSubtitles::cases(),
             ...MovingInBy::cases(), ...SwitchingTheForms::cases(), ...TakingItOff::cases(), ...TakingThemOut::cases(), ...WhatToChange::cases(), ...WhatToDoAboutPairing::cases(),
             ...WhatToDoAboutQuality::cases(), ...WhatToDoAboutWiring::cases(), ...WhatToDoWithACopy::cases(),
             ...WhatToDoWithADownload::cases(), ...WhatToDoWithTheDownloads::cases(), ...WhatToDoWithARun::cases(), ...WhatToDoWithIt::cases(),

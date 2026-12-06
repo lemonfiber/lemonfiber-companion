@@ -40,4 +40,31 @@ enum QualityField: string implements NamesAWireField
 
     /** Every kind of media a choice may be made for apart from everything at once. */
     case MediaTypes = 'media_types';
+
+    /** Each curator's quality sync. */
+    case Sync = 'sync';
+
+    /** The service a quality sync holds to the preset. */
+    case Curator = 'curator';
+
+    /** How a curator differs from the preset, line by line. */
+    case Differences = 'differences';
+
+    /** The custom formats a sync would create. */
+    case FormatsCreated = 'formats_created';
+
+    /** The custom formats a sync would remove. */
+    case FormatsRemoved = 'formats_removed';
+
+    /** The quality profiles a sync would create. */
+    case ProfilesCreated = 'profiles_created';
+
+    /** The scores a sync would change. */
+    case ScoresChanged = 'scores_changed';
+
+    /** The score limits a sync would change. */
+    case LimitsChanged = 'limits_changed';
+
+    /** The quality profile a score or limit is in. */
+    case Profile = 'profile';
 }

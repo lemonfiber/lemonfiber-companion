@@ -91,6 +91,9 @@ enum WhatGoingBackDoes: string
     /** A curator is asked to remove what a member asked it for, and the ask comes off the household list; nothing it held before is removed. */
     case Unask = 'unask';
 
+    /** A curator is left as a quality sync left it; only syncing it again puts it back. */
+    case Unsynced = 'unsynced';
+
     /** The catalogue key for this, as an operator reads it. */
     public function saidOnTheScreen(): string
     {

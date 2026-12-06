@@ -33,6 +33,13 @@
 
     <x-operator::moves-in-place :moves="$this->wouldMove()->moves" />
 
+    @if ($this->wouldMove()->moves !== [])
+        <x-operator::shapes-taken :shapes="$this->shapesOnOffer(true)" :approvable="true" approving="approveTheShape" />
+        @if ($this->asksBeyondTheShapes())
+            <x-operator::note>{{ __('updates.moves.beyond_the_shapes') }}</x-operator::note>
+        @endif
+    @endif
+
     <x-operator::guards-moved :guards="$this->wouldMove()->guards" />
 
     @if ($this->asking()->cannotBeWhollyUndone())
@@ -263,6 +270,7 @@
         @endif
 
         <x-operator::moves-in-place :moves="$this->lastUpdate()->took->moved" />
+        <x-operator::shapes-unapproved :shapes="$this->shapesUnapproved()" />
 
         <x-operator::guards-moved :guards="$this->lastUpdate()->took->guards" />
 

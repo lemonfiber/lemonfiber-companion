@@ -120,6 +120,15 @@ enum WireField: string implements NamesAWireField
     /** Which walk a walkthrough was; and the privileged shape a plugin's service takes. */
     case Shape = 'shape';
 
+    /** Every service an install would have take a privileged shape: a plugin's own, a part a start offers, and a move an update offers. */
+    case Taking = 'taking';
+
+    /** Whether a service taking a privileged shape is added to the group owning its devices on the engine's host. */
+    case Grouped = 'grouped';
+
+    /** Every approval an install asks apart from its offer, on a part a start offers and a move an update offers. */
+    case Approvals = 'approvals';
+
     /** What something is called in the core's words: a check, or a stalled item. */
     case Title = 'title';
 
@@ -264,27 +273,13 @@ enum WireField: string implements NamesAWireField
      */
     case Why = 'why';
 
-    /**
-     * What a plugin's change replaced, on the `overridden` arm of an origin.
-     *
-     * Read into {@see \Modules\Kernel\Api\WhatItReplaced} with its own
-     * origin, so no screen calls a replaced value the stack's own when the
-     * operator or another plugin set it.
-     */
+    /** What a plugin's change replaced, on the `overridden` arm of an origin. */
     case Replaced = 'replaced';
 
     /** Whether a replaced value is withheld because the setting holds a credential. */
     case Withheld = 'withheld';
 
-    /**
-     * Where something was before: what a setting holds before a proposed
-     * change, and where the value a plugin replaced came from.
-     *
-     * The setting's is absent where it holds nothing yet, which is why it is
-     * read through an absence type rather than defaulted to an empty string: a
-     * blank line for *nobody has set this* tells an operator the setting is
-     * empty.
-     */
+    /** Where something was before: a setting's value before a proposed change, absent where it holds nothing and never read as blank, or where a value a plugin replaced came from. */
     case From = 'from';
 
     /**
@@ -302,14 +297,7 @@ enum WireField: string implements NamesAWireField
     /** What throttling the upload costs, where an upload limit is in force. */
     case Ratio = 'ratio';
 
-    /**
-     * What is running: the version of the running copy of lemonfiber on the
-     * `self-update` envelope, the release in use inside an `update`
-     * changelog, which is absent where the stack has not determined one, and
-     * on a `preview` which of the services that would start are already up,
-     * null where the stack could not read it; and on a `copying` the backup
-     * or restore running now, absent where none is.
-     */
+    /** What is running: the running lemonfiber's version on `self-update`, the release in use in an `update` changelog, the services already up on a `preview`, or the backup or restore running on a `copying`; absent or null where the stack has none or could not read it. */
     case Running = 'running';
 
     /**
@@ -439,14 +427,7 @@ enum WireField: string implements NamesAWireField
     /** What one release is called, in the release record either envelope carries. */
     case Version = 'version';
 
-    /**
-     * What a release delivers, in the stack's own prose.
-     *
-     * Optional on the wire, and a release the generator had nothing to say
-     * about is a state rather than a defect — read into the two arms of
-     * {@see \Modules\Kernel\Api\WhatAReleaseDelivers} so that nothing said
-     * and nothing to print cannot be confused on a row.
-     */
+    /** What a release delivers, in the stack's own prose; optional, so it is read into the two arms of {@see \Modules\Kernel\Api\WhatAReleaseDelivers}, keeping nothing said apart from nothing to print. */
     case Delivers = 'delivers';
 
     /** Whether somebody in the house would notice a release. */
@@ -594,24 +575,10 @@ enum WireField: string implements NamesAWireField
      */
     case Stance = 'stance';
 
-    /**
-     * Why nothing was written, where the reason is not that nobody said yes:
-     * on a setting's review, and on each of the four ways of moving in.
-     *
-     * A different word on the wire from `refused`, which this enum already
-     * carries for a request a household member was turned down for. Two cases
-     * because they are two fields, and one case serving both would be this app
-     * deciding they are the same thing.
-     */
+    /** Why nothing was written, where the reason is not that nobody said yes: on a setting's review, and on each of the four ways of moving in; a field apart from `refused`. */
     case Refusal = 'refusal';
 
-    /**
-     * A kind, by the name the stack gives it: the kind of event set apart
-     * from an alert preset, and the kind of record an import carries across.
-     *
-     * A row's field, not the envelope's `kind`, which the transport reads
-     * before this app ever sees a payload.
-     */
+    /** A row's kind, by the name the stack gives it: an event set apart from an alert preset, and a record an import carries across. */
     case Kind = 'kind';
 
     /** The kinds of notification a stack raises as it is configured, and the kinds a member can ask for. */
@@ -992,4 +959,22 @@ enum WireField: string implements NamesAWireField
 
     /** What going without one service, or one plugin, costs the house. */
     case WithoutIt = 'without_it';
+
+    /** What a check ran against: what a credential store protects against, or what an automation's proof was run against. */
+    case Against = 'against';
+
+    /** The instant an automation's proof last ran. */
+    case Checked = 'checked';
+
+    /** The kind of media something is for: an upgrade asked for one kind, or one curator's quality sync. */
+    case MediaType = 'media_type';
+
+    /** Whether something was placed: everything a version put back, or a subtitle a fetch found. */
+    case Placed = 'placed';
+
+    /** An episode: its number in its season, or the one episode an item names. */
+    case Episode = 'episode';
+
+    /** Until when something holds: what a disturbance with no clock waits for, or until when a provider is rate-limited. */
+    case Until = 'until';
 }
