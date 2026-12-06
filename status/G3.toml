@@ -7,7 +7,7 @@
 # request that changes whether a requirement is met changes its row.
 
 requirement = [
-  { id = "G3-R1", state = "partial", evidence = ["app-modules/design/src/View/Tone.php", "app-modules/design/tests/View/ToneTest.php", "tests/Arch/NoClassDecidedAtRuntimeTest.php", "tests/Templates/NoStateIsToldByColourAloneTest.php"] },
+  { id = "G3-R1", state = "done", evidence = ["app-modules/design/src/View/Tone.php", "app-modules/design/tests/View/ToneTest.php::gives every tone a glyph of its own on both platforms", "tests/Arch/NoClassDecidedAtRuntimeTest.php::no class list in a template is decided at runtime", "tests/Templates/NoStateIsToldByColourAloneTest.php::paints a colour chosen at runtime only on the glyph of a tone or a glyph that says no state", "tests/Templates/NoStateIsToldByColourAloneTest.php::draws the glyph of a tone wherever branches differ only in colour", "tests/Templates/NoStateIsToldByColourAloneTest.php::names the selected tab in words, and every tab to a screen reader", "tests/Templates/NoStateIsToldByColourAloneTest.php::shows the name of the selected tab alone on iOS"] },
   { id = "G3-R6", state = "partial", evidence = ["tests/Templates/NothingAScreenDoesToItsReaderTest.php"] },
   { id = "G3-R8", state = "partial", evidence = ["tests/Templates/NothingAScreenDoesToItsReaderTest.php"] },
   { id = "G3-R10", state = "partial", evidence = ["tests/Contract/SayingContractTest.php"] },
