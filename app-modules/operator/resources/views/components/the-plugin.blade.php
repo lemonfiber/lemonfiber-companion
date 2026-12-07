@@ -29,6 +29,13 @@
     @else
         <x-operator::note>{{ __('plugins.unsigned') }}</x-operator::note>
     @endif
+    @if ($plugin->images !== [])
+        <x-design::strong>{{ __('plugins.images') }}</x-design::strong>
+    @endif
+    @foreach ($plugin->images as $image)
+        <x-design::body>{{ __('plugins.image', ['service' => $image->service, 'image' => $image->image, 'digest' => $image->digest]) }}</x-design::body>
+        <x-operator::note>{{ __($image->said, ['because' => $image->because]) }}</x-operator::note>
+    @endforeach
     @if ($plugin->upstream !== '')
         <x-operator::note>{{ __('plugins.upstream', ['upstream' => $plugin->upstream]) }}</x-operator::note>
     @endif

@@ -373,3 +373,18 @@ it('turns reach on once the downloads land, asking after the waiting on each wak
         ->and($screen->catalogueWaits)->toBeTrue()
         ->and($extending->asked())->toBe([]);
 });
+
+it('offers no key to name for an entry chosen from the catalogue, and names none it is handed', function (): void {
+    $extending = aStackCataloguing(theCatalogueListed(), HowExtendingItIsGoing::done(APluginAsItArrives::theReading()), HowExtendingItIsGoing::underway(Job::named('j-2')));
+    $screen = theCatalogueOpen($extending);
+    WhatTheDeviceWouldDraw::by($screen);
+    $screen->choose(0);
+    $screen->pastedKey = 'PEM';
+    $screen->nameAKey();
+    $rehearsed = WhatTheDeviceWouldDraw::by($screen);
+    $screen->agree();
+
+    expect($screen->takesKeys())->toBeFalse()
+        ->and($rehearsed->said())->not->toContain(aCatalogueLine('plugins.keys.heading'))
+        ->and($extending->asked())->toBe(['rehearse:bazarr', sprintf('install:bazarr:%s:', APluginAsItArrives::AGREEMENT)]);
+});

@@ -8,6 +8,7 @@ use Modules\Kernel\Api\APrivilegedShape;
 use Modules\Kernel\Api\Availability;
 use Modules\Kernel\Api\Category;
 use Modules\Kernel\Api\Conclusion;
+use Modules\Kernel\Api\HowAnImageIsVouchedFor;
 use Modules\Kernel\Api\HowAServiceRuns;
 use Modules\Kernel\Api\HowAVolumeWasRead;
 use Modules\Kernel\Api\HowDeliveryStands;
@@ -577,6 +578,13 @@ it('everything getting room back can cost has a case', function (): void {
 
     expect($words)->not->toBe([], 'no reclaim union was found in the generated envelope');
     expect(TheWireUnions::valuesOf(WhatGettingItBackCosts::cases()))->toBe($words);
+});
+
+it('everything an image a plugin pins can be vouched for as has a case', function (): void {
+    $words = TheWireUnions::theArmsIn(TheGeneratedEnvelopes::theGeneratedEnvelope('PluginsEnvelope'), 'provenance');
+
+    expect($words)->not->toBe([], 'no provenance arm was found in the generated envelope');
+    expect(TheWireUnions::valuesOf(HowAnImageIsVouchedFor::cases()))->toBe($words);
 });
 
 it('every category a line of the account can be has a case', function (): void {

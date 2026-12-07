@@ -36,12 +36,14 @@ use Modules\Kernel\Api\PluginSaysNothing;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\ThePluginCatalogueIsUnreadable;
+use Modules\Kernel\Api\TheSigners;
 use Modules\Kernel\Api\UndoSaysNothing;
 use Modules\Kernel\Api\WhatWasFoundOfThePluginCatalogue;
 use Modules\Kernel\Api\WhatWasFoundOfThePlugins;
 use Modules\Kernel\Api\WhyTheWorkEnded;
 use Modules\Sdk\Internal\GatedClient;
 use Modules\Sdk\Internal\Quoted;
+use Modules\Sdk\Internal\Signers;
 use Modules\Sdk\Internal\WhatARefusalMeant;
 
 /**
@@ -106,7 +108,7 @@ final readonly class Extenders implements ExtendingTheStack
 
     public function rehearseInstalling(Stack $stack, Session $session, APluginSource $source): HowExtendingItIsGoing
     {
-        return $this->asked($stack, $session, new PluginInstallAction(source: $source->said()));
+        return $this->asked($stack, $session, new PluginInstallAction(source: $source->said(), signers: Signers::named($source->signers())));
     }
 
     public function install(Stack $stack, Session $session, APluginInstallAgreed $agreed): HowExtendingItIsGoing
@@ -114,13 +116,16 @@ final readonly class Extenders implements ExtendingTheStack
         return $this->asked($stack, $session, new PluginInstallAction(
             offer: $agreed->agreement(),
             source: $agreed->source()->said(),
+            signers: Signers::named($agreed->source()->signers()),
             approved: Quoted::approvals($agreed->approved()),
         ));
     }
 
-    public function rehearseUpdating(Stack $stack, Session $session, APlugin $plugin): HowExtendingItIsGoing
+    public function rehearseUpdating(Stack $stack, Session $session, APlugin $plugin, TheSigners $signers): HowExtendingItIsGoing
     {
-        return $this->asked($stack, $session, new PluginUpdateAction(plugin: $plugin->id(), source: $plugin->vouched()->source()));
+        $source = APluginSource::toUpdate($plugin)->signedBy($signers);
+
+        return $this->asked($stack, $session, new PluginUpdateAction(plugin: $plugin->id(), source: $source->said(), signers: Signers::named($source->signers())));
     }
 
     public function update(Stack $stack, Session $session, APluginUpdateAgreed $agreed): HowExtendingItIsGoing
@@ -129,6 +134,7 @@ final readonly class Extenders implements ExtendingTheStack
             offer: $agreed->agreement(),
             plugin: $agreed->plugin(),
             source: $agreed->source()->said(),
+            signers: Signers::named($agreed->source()->signers()),
             approved: Quoted::approvals($agreed->approved()),
         ));
     }

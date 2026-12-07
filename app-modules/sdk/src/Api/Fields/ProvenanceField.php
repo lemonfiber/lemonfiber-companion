@@ -17,9 +17,6 @@ enum ProvenanceField: string implements NamesAWireField
 {
     use SaysWhereItSits;
 
-    /** The image a service runs, without a version. */
-    case Image = 'image';
-
     /**
      * The exact version a stack pins a service at.
      *
@@ -27,7 +24,4 @@ enum ProvenanceField: string implements NamesAWireField
      * comparing versions is not parsing them out of a string.
      */
     case Pinned = 'pinned';
-
-    /** The digest the image is pinned to, where the stack's manifest names one. */
-    case Digest = 'digest';
 }

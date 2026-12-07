@@ -43,16 +43,16 @@ final readonly class UnreadOnThePluginsEnvelope
             'because' => 'As `PluginsEnvelope.install.would.tree`: an update carries the new version\'s install account whole, and the one reader reads both.',
         ],
         [
-            'path' => 'PluginsEnvelope.install.would.images',
-            'because' => 'What each image the plugin pins was vouched for: signed by a named key, or unproven or refused and why. The stack refuses an install whose image a named key did not sign (`PLUGIN-54`), and no requirement asks the app to list each image\'s standing (`N1-R17`).',
+            'path' => 'PluginsEnvelope.installed[].images[].built_on',
+            'because' => 'The upstream image and release a vouched image is built on. What vouched for each image is read and drawn for the operator (`N25-R37`), and no companion requirement asks for what an image was built from (`N1-R17`).',
         ],
         [
-            'path' => 'PluginsEnvelope.installed[].images',
-            'because' => 'As `PluginsEnvelope.install.would.images`: the record keeps what each image was vouched for when it was installed, and no requirement asks the app to list it (`N1-R17`).',
+            'path' => 'PluginsEnvelope.install.would.images[].built_on',
+            'because' => 'As `PluginsEnvelope.installed[].images[].built_on`: the record an install would settle is the record of an installed plugin, and the one reader reads both.',
         ],
         [
-            'path' => 'PluginsEnvelope.update.install.would.images',
-            'because' => 'As `PluginsEnvelope.install.would.images`: an update carries the new version\'s install account whole.',
+            'path' => 'PluginsEnvelope.update.install.would.images[].built_on',
+            'because' => 'As `PluginsEnvelope.installed[].images[].built_on`: the record an install would settle is the record of an installed plugin, and the one reader reads both.',
         ],
         [
             'path' => 'PluginsEnvelope.unproxied',

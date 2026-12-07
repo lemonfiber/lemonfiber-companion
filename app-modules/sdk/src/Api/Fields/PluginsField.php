@@ -26,6 +26,12 @@ enum PluginsField: string implements NamesAWireField
     /** The key that signed a plugin, where a catalogue vouched for it. */
     case Signed = 'signed';
 
+    /** What each image a plugin pins was vouched for. */
+    case Images = 'images';
+
+    /** How an image was vouched for: signed, unproven or refused. */
+    case Provenance = 'provenance';
+
     /** What a plugin declared about itself when it was installed. */
     case Declared = 'declared';
 

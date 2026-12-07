@@ -34,8 +34,8 @@ interface ExtendingTheStack
     /** Install it, as the rehearsal the operator was shown said it would. */
     public function install(Stack $stack, Session $session, APluginInstallAgreed $agreed): HowExtendingItIsGoing;
 
-    /** Ask what updating this plugin from the source it was installed from would do, writing nothing. */
-    public function rehearseUpdating(Stack $stack, Session $session, APlugin $plugin): HowExtendingItIsGoing;
+    /** Ask what updating this plugin from the source it was installed from would do, with these keys named for its images, writing nothing. */
+    public function rehearseUpdating(Stack $stack, Session $session, APlugin $plugin, TheSigners $signers): HowExtendingItIsGoing;
 
     /** Update it, as the rehearsal the operator was shown said it would. */
     public function update(Stack $stack, Session $session, APluginUpdateAgreed $agreed): HowExtendingItIsGoing;

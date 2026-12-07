@@ -106,6 +106,10 @@
 
     <x-operator::the-plugins-account :install="$this->answer()->install" />
 
+    @if ($this->answer()->install->isAReading && $this->takesKeys())
+        <x-operator::the-keys-named :keys="$this->keysAsNamed()" />
+    @endif
+
     @if ($this->answer()->install->agreeable)
         {{-- The yes to the install, apart from every approval above. --}}
         <x-operator::note>{{ __('plugins.approvals_apart') }}</x-operator::note>
@@ -146,6 +150,10 @@
 
     <x-operator::heading>{{ __('plugins.new_version') }}</x-operator::heading>
     <x-operator::the-plugins-account :install="$this->answer()->update->install" />
+
+    @if ($this->answer()->update->isAReading && $this->takesKeys())
+        <x-operator::the-keys-named :keys="$this->keysAsNamed()" />
+    @endif
 
     <x-operator::the-files-reshipped :files="$this->answer()->update->reshipped" />
 

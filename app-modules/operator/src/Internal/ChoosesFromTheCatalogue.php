@@ -23,9 +23,10 @@ use Modules\Operator\Internal\ViewModels\ThePluginCatalogueAsShown;
  * no signature; it lists what the stack verified, read on a frame after the
  * screen's own reading.
  *
- * **Choosing is the typed name's path.** The entry's id goes into the source
- * and the install is rehearsed as a typed one is; only the rehearsal's yes
- * installs.
+ * **Choosing rehearses the entry.** The entry's id goes into the source and
+ * the install is rehearsed from it, taking no key the operator names: the
+ * catalogue vouches for it ({@see NamesWhoSignsItsImages}). Only the
+ * rehearsal's yes installs.
  *
  * **Reach is turned on through the stack's review.** The key and value are
  * the ones the catalogue named, written by `config-set` as every config key
@@ -108,8 +109,9 @@ trait ChoosesFromTheCatalogue
             return;
         }
 
-        $this->source = APluginSource::listed($this->listedToChoose[$which])->said();
-        $this->rehearse();
+        $chosen = APluginSource::listed($this->listedToChoose[$which]);
+        $this->source = $chosen->said();
+        $this->rehearseInstallingFrom($chosen);
     }
 
     protected function seedFor(string $key): ?string
