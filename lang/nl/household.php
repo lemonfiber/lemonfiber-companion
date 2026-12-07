@@ -213,6 +213,8 @@ return [
         'no_subtitles' => 'Uit',
         'dutch' => 'Nederlands',
         'english' => 'Engels',
+        'named_by_the_house' => ':language',
+        'unread' => 'Het huis liet niet weten in welke talen het ondertiteling heeft. Je keuze speelt nog steeds.',
         'kept_on_this_phone' => 'Bewaard op deze telefoon. Een titel zonder jouw taal speelt zijn eigen geluid, zonder ondertiteling.',
     ],
 

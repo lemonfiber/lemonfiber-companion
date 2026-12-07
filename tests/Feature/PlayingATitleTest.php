@@ -24,7 +24,6 @@ use Modules\Kernel\Api\Medium;
 use Modules\Kernel\Api\NumberedAs;
 use Modules\Kernel\Api\Obstacle;
 use Modules\Kernel\Api\PartWays;
-use Modules\Kernel\Api\ReadIn;
 use Modules\Kernel\Api\Seasons;
 use Modules\Kernel\Api\TheirLanguages;
 use Modules\Kernel\Api\WhatTheTitleIs;
@@ -43,6 +42,7 @@ use Tests\Support\Fakes\AppsSettingsThatOpen;
 use Tests\Support\Fakes\AShelfThatWasRead;
 use Tests\Support\Fakes\AStackThatGrants;
 use Tests\Support\Fakes\StacksInMemory;
+use Tests\Support\ReadingIn;
 use Tests\Support\TheChannelsOnScreen;
 use Tests\Support\ThePicturesOnScreen;
 use Tests\Support\TheTitlesOnScreen;
@@ -122,12 +122,12 @@ it('hands the player the languages the member chose on this phone, read afresh o
     $page = aPageToPressPlayOn(ATitleThatPlays::onTheShelf(), $player, languages: $languages);
 
     $page->play();
-    $languages->choose(ATitleThatPlays::theStack()->id(), Whose::member('ada'), TheirLanguages::of(HearIn::Dutch, ReadIn::English));
+    $languages->choose(ATitleThatPlays::theStack()->id(), Whose::member('ada'), TheirLanguages::of(HearIn::Dutch, ReadingIn::english()));
     $page->play();
 
     expect(array_map(static fn(ATitleToPlay $title): TheirLanguages => $title->languages(), $player->opened()))->toEqual([
         TheirLanguages::asTheTitleComes(),
-        TheirLanguages::of(HearIn::Dutch, ReadIn::English),
+        TheirLanguages::of(HearIn::Dutch, ReadingIn::english()),
     ]);
 });
 

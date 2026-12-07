@@ -39,7 +39,6 @@ use Modules\Kernel\Api\KindOfWork;
 use Modules\Kernel\Api\Nonce;
 use Modules\Kernel\Api\Noted;
 use Modules\Kernel\Api\ReachingADistributor;
-use Modules\Kernel\Api\ReadIn;
 use Modules\Kernel\Api\RegisteringAWake;
 use Modules\Kernel\Api\RequestId;
 use Modules\Kernel\Api\Session;
@@ -167,7 +166,7 @@ final readonly class WhatEveryKeeperKeeps
         }
 
         if ($keeper instanceof KeepingTheirLanguages) {
-            $keeper->choose($stack->id(), Whose::member('robin'), TheirLanguages::of(HearIn::Dutch, ReadIn::English));
+            $keeper->choose($stack->id(), Whose::member('robin'), TheirLanguages::of(HearIn::Dutch, ReadingIn::english()));
 
             return;
         }

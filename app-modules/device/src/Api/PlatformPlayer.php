@@ -123,9 +123,6 @@ final readonly class PlatformPlayer implements Playing
     /** The language to read, in the player's words: a tag, or none. */
     private function read(ReadIn $read): string
     {
-        return match ($read) {
-            ReadIn::Nothing => TitleAtTheDoor::NO_LANGUAGE,
-            ReadIn::Dutch, ReadIn::English => $read->value,
-        };
+        return $read->isNothing() ? TitleAtTheDoor::NO_LANGUAGE : $read->word();
     }
 }

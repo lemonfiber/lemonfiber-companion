@@ -5,7 +5,7 @@ One decision so far, about the languages they hear and read titles in:
 
 | | |
 |---|---|
-| `KeepingTheirLanguages` | What the member signed in to a stack chose to hear titles in (the title's original, Dutch or English) and to read subtitles in (none, Dutch or English). It is kept sealed with whose choice it is, and handed back for that member alone. Where nothing is chosen, or the choice does not read, the title plays as it comes |
+| `KeepingTheirLanguages` | What the member signed in to a stack chose to hear titles in (the title's original, Dutch or English) and to read subtitles in (none, or one of the house's subtitle languages, kept by its ISO 639-1 code). It is kept sealed with whose choice it is, and handed back for that member alone. Where nothing is chosen, or the choice does not read, the title plays as it comes |
 
 The choice belongs to the phone in the member's hand, not to the household, so
 the house is never told it. Profile offers it, and the player is handed it each

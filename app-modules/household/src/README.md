@@ -8,7 +8,7 @@ Profile, in a bottom bar, and no side menu.
 | Home | `WhatYouCanWatch` | what is theirs, then the newest title and the shelf as rows of posters, which is where a member lands |
 | Search | `LookingForATitle` | titles the house does not hold yet, found by the core under the member's limits, a page at a time as they scroll, among films and series or a unit of music or books, each offered as a chip only where the core lists it; a title opens `AskingForATitle`, which rehearses the ask, shows the core's sentence on approval and allowance, and asks once under one key |
 | Requests | `WhatYouAreOwed` | what the house says they are owed, in the core's words, and what they asked for |
-| Profile | `YourCornerOfTheHouse` | Switch house, App settings in household words, the languages titles play in (kept by `watching`), and taking the house off the phone |
+| Profile | `YourCornerOfTheHouse` | Switch house, App settings in household words, the languages titles play in (kept by `watching`, subtitles offered in the house's own languages), and taking the house off the phone |
 
 **Posters are drawn from memory.** `ThePicturesItDraws` answers the source an
 image element draws a title's picture or a kept ask's cover from: the device's

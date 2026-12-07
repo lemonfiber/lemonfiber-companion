@@ -43,6 +43,18 @@ final readonly class UnreadOnThePluginsEnvelope
             'because' => 'As `PluginsEnvelope.install.would.tree`: an update carries the new version\'s install account whole, and the one reader reads both.',
         ],
         [
+            'path' => 'PluginsEnvelope.install.would.images',
+            'because' => 'What each image the plugin pins was vouched for: signed by a named key, or unproven or refused and why. The stack refuses an install whose image a named key did not sign (`PLUGIN-54`), and no requirement asks the app to list each image\'s standing (`N1-R17`).',
+        ],
+        [
+            'path' => 'PluginsEnvelope.installed[].images',
+            'because' => 'As `PluginsEnvelope.install.would.images`: the record keeps what each image was vouched for when it was installed, and no requirement asks the app to list it (`N1-R17`).',
+        ],
+        [
+            'path' => 'PluginsEnvelope.update.install.would.images',
+            'because' => 'As `PluginsEnvelope.install.would.images`: an update carries the new version\'s install account whole.',
+        ],
+        [
             'path' => 'PluginsEnvelope.unproxied',
             'because' => 'Whether the stack runs no proxy, so a proxied service an install brings is reached on that machine alone. What a service is reached at is drawn from the services listing, and no requirement asks an install\'s account to say it again (`N1-R17`).',
         ],

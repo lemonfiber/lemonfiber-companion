@@ -7,7 +7,7 @@ namespace Modules\Household\Internal\Screens;
 use Modules\Connection\Api\RemovingAStack;
 use Modules\Connection\Api\WhatBecameOfRemoving;
 use Modules\Design\Api\WritesItsTaps;
-use Modules\Household\Internal\Presenters\HowTheirLanguagesRead;
+use Modules\Household\Internal\TheLanguagesOnOffer;
 use Modules\Household\Internal\ViewModels\AHouseToChooseAsShown;
 use Modules\Household\Internal\ViewModels\TheirLanguagesAsShown;
 use Modules\Kernel\Api\HearIn;
@@ -32,7 +32,8 @@ use Native\Mobile\Edge\NativeComponent;
  * Changing house opens the houses this phone holds, by name and nothing else,
  * as a sheet over the tab. App settings is the same screen everybody reaches,
  * spoken in household words. The languages are the member's own, kept on this
- * phone by `watching` and never sent to the house. Taking the house off the
+ * phone by `watching` and never sent to the house; subtitles are offered in
+ * the languages the house names. Taking the house off the
  * phone is asked here, where the question can say that nothing changes at the
  * house, and then lands where the app goes once a stack is gone.
  */
@@ -69,6 +70,7 @@ final class YourCornerOfTheHouse extends NativeComponent
         private readonly Stacks $stacks,
         private readonly RemovingAStack $removing,
         private readonly KeepingTheirLanguages $languages,
+        private readonly TheLanguagesOnOffer $offered,
     ) {}
 
     /** The house this screen is about, read once from the route and held. */
@@ -145,7 +147,7 @@ final class YourCornerOfTheHouse extends NativeComponent
     /** What the member chose to hear and read titles in on this house, as the chips that offer each language. */
     public function languages(): TheirLanguagesAsShown
     {
-        return $this->languagesRead ??= new HowTheirLanguagesRead()->chosen($this->languages->chosenOn($this->stack()->id()));
+        return $this->languagesRead ??= $this->offered->on($this->stack());
     }
 
     /** Hear titles in this language from now on; a word that is no language changes nothing. */
@@ -159,7 +161,7 @@ final class YourCornerOfTheHouse extends NativeComponent
         }
     }
 
-    /** Read subtitles in this language from now on, or none; a word that is neither changes nothing. */
+    /** Read subtitles in this language, by its code, from now on, or none; a word that is neither changes nothing. */
     public function readIn(string $word): void
     {
         $read = ReadIn::tryFrom($word);

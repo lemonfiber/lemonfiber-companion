@@ -242,6 +242,7 @@ use Modules\Sdk\Api\Guards;
 use Modules\Sdk\Api\Guides;
 use Modules\Sdk\Api\Healers;
 use Modules\Sdk\Api\Heralds;
+use Modules\Sdk\Api\HouseholdSubtitleLanguages;
 use Modules\Sdk\Api\Inspectors;
 use Modules\Sdk\Api\JobLines;
 use Modules\Sdk\Api\Keepers;
@@ -446,6 +447,7 @@ final readonly class EveryAdapterCallThatReads
             'SubtitleFinders::fetchFor' => static fn(): object => new SubtitleFinders($clients, $entropy)->fetchFor($stack, $session, ASubtitledItem::whole(KindOfTitle::Series, 42)),
             'SubtitleFinders::whatBecameOf' => static fn(): object => new SubtitleFinders($clients, $entropy)->whatBecameOf($stack, $session, Job::named('a-job')),
             'SubtitleFinders::prove' => static fn(): object => new SubtitleFinders($clients, $entropy)->prove($stack, $session),
+            'HouseholdSubtitleLanguages::subtitleLanguagesOf' => static fn(): object => new HouseholdSubtitleLanguages($clients)->subtitleLanguagesOf($stack, $session),
             'Automators::sync' => static fn(): object => new Automators($clients, $entropy)->sync($stack, $session, self::aSyncPreviewed()),
             'Schedulers::scheduled' => static fn(): object => new Schedulers($clients, $entropy)->scheduled($stack, $session),
             'Schedulers::runNow' => static fn(): object => new Schedulers($clients, $entropy)->runNow($stack, $session, ServiceId::called('configarr')),

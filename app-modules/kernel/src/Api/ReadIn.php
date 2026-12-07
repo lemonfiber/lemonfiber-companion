@@ -7,15 +7,54 @@ namespace Modules\Kernel\Api;
 /**
  * The language a member chose to read a title's subtitles in, or none.
  *
- * Each case's value is the word the phone keeps it under. For a language it
- * is also the language's tag, which is what a player matches a track by.
+ * Kept under its word: `none`, or the language's ISO 639-1 code, which is
+ * also the tag a player matches a track by.
  */
-enum ReadIn: string
+final readonly class ReadIn
 {
+    private const string NOTHING = 'none';
+
+    private function __construct(private string $word) {}
+
     /** No subtitles. */
-    case Nothing = 'none';
+    public static function nothing(): self
+    {
+        return new self(self::NOTHING);
+    }
 
-    case Dutch = 'nl';
+    /** The choice this word keeps, or null where it is neither the word for none nor an ISO 639-1 code. */
+    public static function tryFrom(string $word): ?self
+    {
+        return $word === self::NOTHING || LanguageNames::of($word) !== null ? new self($word) : null;
+    }
 
-    case English = 'en';
+    /** The language named this in English, or null where no language is. */
+    public static function named(string $name): ?self
+    {
+        $code = LanguageNames::codeOf($name);
+
+        return $code === null ? null : new self($code);
+    }
+
+    /** The word it is kept under, and for a language the tag a player matches a track by. */
+    public function word(): string
+    {
+        return $this->word;
+    }
+
+    /** The language's English name, or null for no subtitles. */
+    public function name(): ?string
+    {
+        return LanguageNames::of($this->word);
+    }
+
+    public function isNothing(): bool
+    {
+        return $this->word === self::NOTHING;
+    }
+
+    public function is(self $other): bool
+    {
+        return $this->word === $other->word;
+    }
 }

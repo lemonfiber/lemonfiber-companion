@@ -3,15 +3,15 @@
 declare(strict_types=1);
 
 use Modules\Kernel\Api\HearIn;
-use Modules\Kernel\Api\ReadIn;
 use Modules\Kernel\Api\Shape;
 use Modules\Kernel\Api\TheirLanguages;
 use Modules\Kernel\Api\Unsealed;
 use Modules\Kernel\Api\Whose;
 use Modules\Watching\Internal\TheirLanguagesAsKept;
+use Tests\Support\ReadingIn;
 
 it('reads back what it wrote, for the member it was written for', function (): void {
-    $chosen = TheirLanguages::of(HearIn::English, ReadIn::Dutch);
+    $chosen = TheirLanguages::of(HearIn::English, ReadingIn::dutch());
     $written = TheirLanguagesAsKept::written(Whose::member('ada'), $chosen);
 
     expect($written)->toBeInstanceOf(Unsealed::class)
@@ -19,7 +19,7 @@ it('reads back what it wrote, for the member it was written for', function (): v
 });
 
 it('hands nobody else the choice', function (): void {
-    $written = TheirLanguagesAsKept::written(Whose::member('ada'), TheirLanguages::of(HearIn::English, ReadIn::Dutch)) ?? Unsealed::of('');
+    $written = TheirLanguagesAsKept::written(Whose::member('ada'), TheirLanguages::of(HearIn::English, ReadingIn::dutch())) ?? Unsealed::of('');
 
     expect(TheirLanguagesAsKept::read(Shape::One, $written, Whose::member('sam')))->toBeNull()
         ->and(TheirLanguagesAsKept::read(Shape::One, $written, Whose::theOperator()))->toBeNull();
@@ -38,9 +38,9 @@ it('reads nothing out of what does not read as a choice', function (string $writ
 ]);
 
 it('reads the operator\'s own choice, and never one that names nobody as the operator\'s', function (): void {
-    $theirs = TheirLanguagesAsKept::written(Whose::theOperator(), TheirLanguages::of(HearIn::Dutch, ReadIn::English)) ?? Unsealed::of('');
+    $theirs = TheirLanguagesAsKept::written(Whose::theOperator(), TheirLanguages::of(HearIn::Dutch, ReadingIn::english())) ?? Unsealed::of('');
 
-    expect(TheirLanguagesAsKept::read(Shape::One, $theirs, Whose::theOperator()))->toEqual(TheirLanguages::of(HearIn::Dutch, ReadIn::English))
+    expect(TheirLanguagesAsKept::read(Shape::One, $theirs, Whose::theOperator()))->toEqual(TheirLanguages::of(HearIn::Dutch, ReadingIn::english()))
         ->and(TheirLanguagesAsKept::read(Shape::One, Unsealed::of('{"hears_in":"nl","reads_in":"en"}'), Whose::theOperator()))->toBeNull();
 });
 

@@ -48,7 +48,7 @@ final readonly class TheSubtitlesRead
             WhereTheFinderStands::tryFrom(Required::text($data, WireField::State, SubtitlesAreUnreadable::missing(WireField::State)))
                 ?? throw SubtitlesAreUnreadable::missing(WireField::State),
             $finder,
-            self::languages($data, SubtitlesAreUnreadable::missing(SubtitlesField::Languages)),
+            self::languages($data, SubtitlesAreUnreadable::missing(WireField::Languages)),
             SubtitleProvidersRead::in($data),
             self::missing($data),
             ItsProofRead::on($data, SubtitlesAreUnreadable::missing(WireField::Proof)),
@@ -71,7 +71,7 @@ final readonly class TheSubtitlesRead
             $refused = SubtitlesAreUnreadable::entry(WireField::Missing, WireField::Item, $position);
             $found[] = AnItemMissingSubtitles::of(
                 ASubtitledItemRead::on($row, $refused),
-                self::languages($row, SubtitlesAreUnreadable::entry(WireField::Missing, SubtitlesField::Languages, $position)),
+                self::languages($row, SubtitlesAreUnreadable::entry(WireField::Missing, WireField::Languages, $position)),
             );
         }
 
@@ -83,7 +83,7 @@ final readonly class TheSubtitlesRead
     {
         $languages = [];
 
-        foreach (InTheOrderSent::rows(Required::rows($table, SubtitlesField::Languages, $refused)) as $language) {
+        foreach (InTheOrderSent::rows(Required::rows($table, WireField::Languages, $refused)) as $language) {
             $languages[] = is_string($language) ? $language : throw $refused;
         }
 

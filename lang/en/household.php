@@ -221,6 +221,8 @@ return [
         'no_subtitles' => 'Off',
         'dutch' => 'Dutch',
         'english' => 'English',
+        'named_by_the_house' => ':language',
+        'unread' => 'The house did not say which subtitle languages it has. Your choice still plays.',
         'kept_on_this_phone' => 'Kept on this phone. A title without your language plays its own sound, and no subtitles.',
     ],
 

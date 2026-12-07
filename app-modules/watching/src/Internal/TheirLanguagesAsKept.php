@@ -42,7 +42,7 @@ final readonly class TheirLanguagesAsKept
         $written = json_encode([
             self::WHOSE => $whose->forTheStore(),
             self::HEAR => $chosen->hear()->value,
-            self::READ => $chosen->read()->value,
+            self::READ => $chosen->read()->word(),
         ]);
 
         return $written === false ? null : Unsealed::of($written);
