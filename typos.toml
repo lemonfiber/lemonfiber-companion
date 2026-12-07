@@ -55,3 +55,10 @@ Encrypter = "Encrypter"
 encrypter = "encrypter"
 EncrypterSeal = "EncrypterSeal"
 EncrypterSealTest = "EncrypterSealTest"
+
+[type.php]
+# An ISO 639-1 code is two letters, and some codes are letters the checker's
+# dictionary corrects to a word: `ba` (Bashkir), `fo` (Faroese), `nd` (North
+# Ndebele). A string-backed enum case whose value is two lowercase letters is
+# passed over; the same letters anywhere else are still checked.
+extend-ignore-re = ["case [A-Z][A-Za-z]* = '[a-z]{2}';"]
