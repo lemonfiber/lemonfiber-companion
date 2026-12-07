@@ -13,6 +13,7 @@ use Modules\Household\Internal\ViewModels\TheirLanguagesAsShown;
 use Modules\Kernel\Api\HearIn;
 use Modules\Kernel\Api\ItsContent;
 use Modules\Kernel\Api\ReadIn;
+use Modules\Kernel\Api\ReadInSaysNothing;
 use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\StackId;
 use Modules\Kernel\Api\Stacks;
@@ -164,12 +165,14 @@ final class YourCornerOfTheHouse extends NativeComponent
     /** Read subtitles in this language, by its code, from now on, or none; a word that is neither changes nothing. */
     public function readIn(string $word): void
     {
-        $read = ReadIn::tryFrom($word);
-
-        if ($read instanceof ReadIn) {
-            $this->languagesRead = null;
-            $this->languages->readIn($this->stack()->id(), $read);
+        try {
+            $read = ReadIn::kept($word);
+        } catch (ReadInSaysNothing) {
+            return;
         }
+
+        $this->languagesRead = null;
+        $this->languages->readIn($this->stack()->id(), $read);
     }
 
     /** The member asked to take this house off the phone; they are asked whether they mean it, on this screen. */

@@ -11,8 +11,8 @@ use function it;
 use function iterator_to_array;
 
 use Modules\Kernel\Api\KindOfObstacle;
+use Modules\Kernel\Api\Language;
 use Modules\Kernel\Api\Obstacle;
-use Modules\Kernel\Api\ReadIn;
 use Modules\Kernel\Api\TheHousesSubtitleLanguages;
 use Modules\Kernel\Api\WhatTheHouseReadsIn;
 use Tests\Support\TheWordCarriedOut;
@@ -21,7 +21,7 @@ use Tests\Support\TheWordCarriedOut;
 function whichArmTheHouseTook(WhatTheHouseReadsIn $answer): string
 {
     return $answer->either(
-        told: static fn(TheHousesSubtitleLanguages $languages): TheWordCarriedOut => new TheWordCarriedOut(implode(' ', array_map(static fn(ReadIn $language): string => $language->word(), iterator_to_array($languages, preserve_keys: false)))),
+        told: static fn(TheHousesSubtitleLanguages $languages): TheWordCarriedOut => new TheWordCarriedOut(implode(' ', array_map(static fn(Language $language): string => $language->value, iterator_to_array($languages, preserve_keys: false)))),
         refused: static fn(Obstacle $why): TheWordCarriedOut => new TheWordCarriedOut($why->kind()->value),
     )->said;
 }

@@ -35,6 +35,7 @@ it('reads nothing out of what does not read as a choice', function (string $writ
     'nothing to read in' => ['{"chosen_by":"ada","hears_in":"nl"}'],
     'a language this build does not offer' => ['{"chosen_by":"ada","hears_in":"fr","reads_in":"none"}'],
     'a language that is not text' => ['{"chosen_by":"ada","hears_in":"nl","reads_in":3}'],
+    'a word that is no choice of subtitles' => ['{"chosen_by":"ada","hears_in":"nl","reads_in":"xx"}'],
 ]);
 
 it('reads the operator\'s own choice, and never one that names nobody as the operator\'s', function (): void {

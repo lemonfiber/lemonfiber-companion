@@ -224,7 +224,7 @@ it('refuses a word it has no case for, naming the path and every word it reads',
 })->with([
     'the level' => [[...aMachineWithRoom(), 'level' => 'roomy'], 'level', '`unknown`, `ample`, `advisory`, `warning`, `critical`, `exhausted`.'],
     'a volume\'s level' => [withTheFirst('volumes', [...aVolumeSaying(), 'level' => 'roomy']), 'volumes[0].level', '`unknown`, `ample`'],
-    'a role' => [withTheFirst('volumes', [...aVolumeSaying(), 'role' => 'cache']), 'volumes[0].role', '`data`, `services`.'],
+    'a role' => [withTheFirst('volumes', [...aVolumeSaying(), 'role' => 'cache']), 'volumes[0].role', '`data`, `services`, `images`.'],
     'a reading' => [withTheFirst('volumes', [...aVolumeSaying(), 'reading' => ['as' => 'guessed']]), 'volumes[0].reading.as', '`live`, `as_of`.'],
     'a category' => [withTheFirst('consumption', ['category' => ['of' => 'cache'], 'reclaim' => 'marginally', 'tally' => ['logical' => 1, 'physical' => 1]]), 'consumption[0].category.of', '`tree`, `landing`'],
     'a cost' => [withTheFirst('consumption', ['category' => ['of' => 'landing'], 'reclaim' => 'free', 'tally' => ['logical' => 1, 'physical' => 1]]), 'consumption[0].reclaim', '`by_losing_content`'],

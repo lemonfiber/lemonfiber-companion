@@ -7,6 +7,7 @@ namespace Modules\Household\Internal\Presenters;
 use Modules\Household\Internal\ViewModels\AChoiceAsShown;
 use Modules\Household\Internal\ViewModels\TheirLanguagesAsShown;
 use Modules\Kernel\Api\HearIn;
+use Modules\Kernel\Api\Language;
 use Modules\Kernel\Api\ReadIn;
 use Modules\Kernel\Api\TheHousesSubtitleLanguages;
 use Modules\Kernel\Api\TheirLanguages;
@@ -34,13 +35,14 @@ final readonly class HowTheirLanguagesRead
     /** Where the house did not say which languages it offers: no subtitles, and the language chosen where one is. */
     public function unread(TheirLanguages $chosen): TheirLanguagesAsShown
     {
-        $read = [$this->noSubtitles($chosen)];
-
-        if (! $chosen->read()->isNothing()) {
-            $read[] = $this->readIn($chosen->read(), $chosen);
-        }
-
-        return new TheirLanguagesAsShown(hear: $this->hear($chosen), read: $read, unread: true);
+        return $chosen->read()->either(
+            nothing: fn(): TheirLanguagesAsShown => new TheirLanguagesAsShown(hear: $this->hear($chosen), read: [$this->noSubtitles($chosen)], unread: true),
+            in: fn(Language $language): TheirLanguagesAsShown => new TheirLanguagesAsShown(
+                hear: $this->hear($chosen),
+                read: [$this->noSubtitles($chosen), $this->readIn($language, $chosen)],
+                unread: true,
+            ),
+        );
     }
 
     /** @return list<AChoiceAsShown> */
@@ -62,13 +64,13 @@ final readonly class HowTheirLanguagesRead
         return new AChoiceAsShown(said: 'household.languages.no_subtitles', word: $none->word(), chosen: $none->is($chosen->read()));
     }
 
-    private function readIn(ReadIn $language, TheirLanguages $chosen): AChoiceAsShown
+    private function readIn(Language $language, TheirLanguages $chosen): AChoiceAsShown
     {
         return new AChoiceAsShown(
             said: 'household.languages.named_by_the_house',
-            word: $language->word(),
-            chosen: $language->is($chosen->read()),
-            named: $language->name() ?? '',
+            word: $language->value,
+            chosen: ReadIn::in($language)->is($chosen->read()),
+            named: $language->englishName(),
         );
     }
 

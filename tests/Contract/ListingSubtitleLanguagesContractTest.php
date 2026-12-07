@@ -5,10 +5,10 @@ declare(strict_types=1);
 use Modules\Kernel\Api\Address;
 use Modules\Kernel\Api\Fingerprint;
 use Modules\Kernel\Api\KindOfObstacle;
+use Modules\Kernel\Api\Language;
 use Modules\Kernel\Api\ListingSubtitleLanguages;
 use Modules\Kernel\Api\Nonce;
 use Modules\Kernel\Api\Obstacle;
-use Modules\Kernel\Api\ReadIn;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\StackId;
@@ -60,7 +60,7 @@ function whatTheHouseSaidOfItsLanguages(WhatTheHouseReadsIn $answer): string
 {
     return $answer->either(
         told: static fn(TheHousesSubtitleLanguages $languages): TheWordCarriedOut => new TheWordCarriedOut(implode(',', array_map(
-            static fn(ReadIn $language): string => sprintf('%s=%s', $language->word(), $language->name() ?? ''),
+            static fn(Language $language): string => sprintf('%s=%s', $language->value, $language->englishName()),
             iterator_to_array($languages, preserve_keys: false),
         ))),
         refused: static fn(Obstacle $why): TheWordCarriedOut => new TheWordCarriedOut($why->kind()->value),

@@ -7,8 +7,10 @@ use Modules\Kernel\Api\Address;
 use Modules\Kernel\Api\Fingerprint;
 use Modules\Kernel\Api\HearIn;
 use Modules\Kernel\Api\KindOfObstacle;
+use Modules\Kernel\Api\Language;
 use Modules\Kernel\Api\Nonce;
 use Modules\Kernel\Api\Obstacle;
+use Modules\Kernel\Api\ReadIn;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\StackId;
@@ -139,7 +141,7 @@ it('keeps a language the house names by its code, which is what the player is ha
 it('still draws the language chosen, and says the house did not say, where its languages could not be asked', function (): void {
     $house = aHouseToChooseLanguagesIn();
     $phone = new AMemberOnTheirProfile($house);
-    $phone->languages->readIn($house->id(), ReadingIn::code('tw'));
+    $phone->languages->readIn($house->id(), ReadIn::in(Language::Twi));
     $profile = $phone->profileOf($house, house: AHouseThatNamesItsLanguages::met(Obstacle::of(KindOfObstacle::StackDidNotAnswer)));
     $drawn = WhatTheDeviceWouldDraw::by($profile)->said();
 

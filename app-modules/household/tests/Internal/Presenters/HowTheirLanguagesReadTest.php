@@ -5,10 +5,10 @@ declare(strict_types=1);
 use Modules\Household\Internal\Presenters\HowTheirLanguagesRead;
 use Modules\Household\Internal\ViewModels\AChoiceAsShown;
 use Modules\Kernel\Api\HearIn;
+use Modules\Kernel\Api\Language;
 use Modules\Kernel\Api\ReadIn;
 use Modules\Kernel\Api\TheHousesSubtitleLanguages;
 use Modules\Kernel\Api\TheirLanguages;
-use Tests\Support\ReadingIn;
 use Tests\TestCase;
 
 // The catalogue is read, so the application is booted.
@@ -54,13 +54,13 @@ it('offers every language to hear, and no subtitles beside each the house names,
 });
 
 it('marks no language the house names where the one chosen is none of them', function (): void {
-    $shown = new HowTheirLanguagesRead()->chosen(TheirLanguages::of(HearIn::TheOriginal, ReadingIn::code('tw')), TheHousesSubtitleLanguages::named('English'));
+    $shown = new HowTheirLanguagesRead()->chosen(TheirLanguages::of(HearIn::TheOriginal, ReadIn::in(Language::Twi)), TheHousesSubtitleLanguages::named('English'));
 
     expect(theLanguagesItOffers($shown->read))->toBe(['none', 'en']);
 });
 
 it('offers no subtitles and the language chosen, and says the house did not say, where it could not be asked', function (): void {
-    $chosen = new HowTheirLanguagesRead()->unread(TheirLanguages::of(HearIn::TheOriginal, ReadingIn::code('tw')));
+    $chosen = new HowTheirLanguagesRead()->unread(TheirLanguages::of(HearIn::TheOriginal, ReadIn::in(Language::Twi)));
     $none = new HowTheirLanguagesRead()->unread(TheirLanguages::asTheTitleComes());
 
     expect(theLanguagesItOffers($chosen->read))->toBe(['none', 'tw*'])

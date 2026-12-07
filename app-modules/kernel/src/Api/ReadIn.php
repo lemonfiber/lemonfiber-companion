@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Kernel\Api;
 
+use Closure;
+
 /**
  * The language a member chose to read a title's subtitles in, or none.
  *
@@ -14,47 +16,61 @@ final readonly class ReadIn
 {
     private const string NOTHING = 'none';
 
-    private function __construct(private string $word) {}
+    private function __construct(private ?Language $language) {}
 
     /** No subtitles. */
     public static function nothing(): self
     {
-        return new self(self::NOTHING);
+        return new self(null);
     }
 
-    /** The choice this word keeps, or null where it is neither the word for none nor an ISO 639-1 code. */
-    public static function tryFrom(string $word): ?self
+    public static function in(Language $language): self
     {
-        return $word === self::NOTHING || LanguageNames::of($word) !== null ? new self($word) : null;
+        return new self($language);
     }
 
-    /** The language named this in English, or null where no language is. */
-    public static function named(string $name): ?self
+    /** The choice kept under this word; a word that is neither none nor an ISO 639-1 code is refused. */
+    public static function kept(string $word): self
     {
-        $code = LanguageNames::codeOf($name);
+        if ($word === self::NOTHING) {
+            return self::nothing();
+        }
 
-        return $code === null ? null : new self($code);
+        $language = Language::tryFrom($word);
+
+        if (! $language instanceof Language) {
+            throw ReadInSaysNothing::of($word);
+        }
+
+        return self::in($language);
     }
 
     /** The word it is kept under, and for a language the tag a player matches a track by. */
     public function word(): string
     {
-        return $this->word;
-    }
-
-    /** The language's English name, or null for no subtitles. */
-    public function name(): ?string
-    {
-        return LanguageNames::of($this->word);
+        return $this->language instanceof Language ? $this->language->value : self::NOTHING;
     }
 
     public function isNothing(): bool
     {
-        return $this->word === self::NOTHING;
+        return ! $this->language instanceof Language;
     }
 
     public function is(self $other): bool
     {
-        return $this->word === $other->word;
+        return $this->language === $other->language;
+    }
+
+    /**
+     * @template T of object
+     *
+     * @param Closure(): T $nothing
+     * @param Closure(Language): T $in
+     *
+     * @return T
+     */
+    public function either(Closure $nothing, Closure $in): object
+    {
+        return $this->language instanceof Language ? $in($this->language) : $nothing();
     }
 }

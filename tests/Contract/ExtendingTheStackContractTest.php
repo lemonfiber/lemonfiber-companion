@@ -540,8 +540,8 @@ it('asks an update with the plugin and the source it came from, and a removal wi
     $extending->remove(aStackToExtend(), theSessionPluginsAreAskedOn(), APluginRemovalAgreed::after(APluginAsItArrives::theRemovalReading(), aTdarrThatCanBeUpdated()));
 
     expect($sent)->toBe([
-        ['/api/actions/plugin-update', ['offer' => null, 'plugin' => 'tdarr', 'source' => 'tdarr', 'approved' => [], 'inputs' => []], true],
-        ['/api/actions/plugin-update', ['offer' => APluginAsItArrives::AGREEMENT, 'plugin' => 'tdarr', 'source' => 'tdarr', 'approved' => [APluginAsItArrives::APPROVAL], 'inputs' => []], true],
+        ['/api/actions/plugin-update', ['offer' => null, 'plugin' => 'tdarr', 'source' => 'tdarr', 'signers' => [], 'approved' => [], 'inputs' => []], true],
+        ['/api/actions/plugin-update', ['offer' => APluginAsItArrives::AGREEMENT, 'plugin' => 'tdarr', 'source' => 'tdarr', 'signers' => [], 'approved' => [APluginAsItArrives::APPROVAL], 'inputs' => []], true],
         ['/api/actions/plugin-remove', ['offer' => null, 'plugin' => 'tdarr'], true],
         ['/api/actions/plugin-remove', ['offer' => APluginAsItArrives::AGREEMENT, 'plugin' => 'tdarr'], true],
     ]);
@@ -571,8 +571,8 @@ it('asks the listing at its endpoint, the rehearsal with the source alone, and t
     // recipe inputs, so `inputs` is always empty.
     expect($sent)->toBe([
         ['/api/plugins', null, false],
-        ['/api/actions/plugin-install', ['offer' => null, 'source' => 'https://example.com/tdarr.git@v2', 'approved' => [], 'inputs' => []], true],
-        ['/api/actions/plugin-install', ['offer' => APluginAsItArrives::AGREEMENT, 'source' => 'tdarr', 'approved' => [APluginAsItArrives::APPROVAL], 'inputs' => []], true],
+        ['/api/actions/plugin-install', ['offer' => null, 'source' => 'https://example.com/tdarr.git@v2', 'signers' => [], 'approved' => [], 'inputs' => []], true],
+        ['/api/actions/plugin-install', ['offer' => APluginAsItArrives::AGREEMENT, 'source' => 'tdarr', 'signers' => [], 'approved' => [APluginAsItArrives::APPROVAL], 'inputs' => []], true],
     ]);
 });
 

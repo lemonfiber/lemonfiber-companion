@@ -12,6 +12,7 @@ use function json_encode;
 
 use Modules\Kernel\Api\HearIn;
 use Modules\Kernel\Api\ReadIn;
+use Modules\Kernel\Api\ReadInSaysNothing;
 use Modules\Kernel\Api\Shape;
 use Modules\Kernel\Api\TheirLanguages;
 use Modules\Kernel\Api\Unsealed;
@@ -65,14 +66,18 @@ final readonly class TheirLanguagesAsKept
         $hears = self::textAt($written, self::HEAR);
         $reads = self::textAt($written, self::READ);
 
-        if ($hears === null || $reads === null) {
+        return $hears === null || $reads === null ? null : self::of($hears, $reads);
+    }
+
+    private static function of(string $hears, string $reads): ?TheirLanguages
+    {
+        $hear = HearIn::tryFrom($hears);
+
+        try {
+            return $hear instanceof HearIn ? TheirLanguages::of($hear, ReadIn::kept($reads)) : null;
+        } catch (ReadInSaysNothing) {
             return null;
         }
-
-        $hear = HearIn::tryFrom($hears);
-        $read = ReadIn::tryFrom($reads);
-
-        return $hear instanceof HearIn && $read instanceof ReadIn ? TheirLanguages::of($hear, $read) : null;
     }
 
     /** @param array<array-key, mixed> $written */
