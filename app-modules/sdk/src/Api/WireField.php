@@ -980,4 +980,7 @@ enum WireField: string implements NamesAWireField
 
     /** Until when something holds: what a disturbance with no clock waits for, or until when a provider is rate-limited. */
     case Until = 'until';
+
+    /** Languages: those a subtitle finder wants or an item misses, or the household's subtitle languages by name. */
+    case Languages = 'languages';
 }

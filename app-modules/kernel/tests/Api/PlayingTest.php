@@ -115,14 +115,14 @@ it('plays an episode it holds by its id, and nothing by an id it does not', func
 
 it('hands a title to play over as it was given', function (): void {
     $grant = AGrant::of(str_repeat('a', 32), Instant::atEpochSeconds(1));
-    $title = ATitleToPlay::of(Location::of('https://door.example/a1'), Fingerprint::of(str_repeat('d', 64)), $grant, HowFarIn::at(61), 'Alien', TheirLanguages::of(HearIn::English, ReadIn::Nothing));
+    $title = ATitleToPlay::of(Location::of('https://door.example/a1'), Fingerprint::of(str_repeat('d', 64)), $grant, HowFarIn::at(61), 'Alien', TheirLanguages::of(HearIn::English, ReadIn::nothing()));
 
     expect($title->location()->forThePlayer())->toBe('https://door.example/a1')
         ->and($title->door()->forThePlayer())->toBe(str_repeat('d', 64))
         ->and($title->grant())->toBe($grant)
         ->and($title->startAt()->seconds())->toBe(61)
         ->and($title->named())->toBe('Alien')
-        ->and($title->languages())->toEqual(TheirLanguages::of(HearIn::English, ReadIn::Nothing));
+        ->and($title->languages())->toEqual(TheirLanguages::of(HearIn::English, ReadIn::nothing()));
 });
 
 it('says where the player stands and how far in', function (): void {

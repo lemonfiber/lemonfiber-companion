@@ -160,6 +160,10 @@ final readonly class UnreadOnEnvelopesMToZ
             'because' => WhatThisAppDoesNotRead::THE_OPERATORS_OVERLAY,
         ],
         [
+            'path' => 'UpdateEnvelope.pulled_into',
+            'because' => 'Where the container engine keeps what the run pulled, as measured before the pull, or that it could not be measured. A store too full to pull into refuses the update before anything is pulled, and no requirement asks the app to show the measurement (`N1-R17`).',
+        ],
+        [
             'path' => 'UpdateEnvelope.rehearsed',
             'because' => WhatThisAppDoesNotRead::NEVER_ASKED_FOR_A_REHEARSAL,
         ],

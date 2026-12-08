@@ -24,6 +24,7 @@ use Modules\Kernel\Api\AtAGlance;
 use Modules\Kernel\Api\AWakeFingerprint;
 use Modules\Kernel\Api\HowFarADownloadIs;
 use Modules\Kernel\Api\Nonce;
+use Modules\Kernel\Api\ReadIn;
 use Modules\News\Internal\TheNewsAsKept;
 use Modules\Operator\Internal\Presenters\HowTheCopyRunningReads;
 use Modules\Sdk\Api\WhatTheStackSaidOfItself;
@@ -72,6 +73,7 @@ final readonly class Coincidences
         ],
         ARatio::class => ['HUNDREDTHS' => 'the hundredths in a ratio of one'],
         WhatTheStackSaidOfItself::class => ['BUNDLED' => 'the word the stack read writes for the stack this build ships, which a setting\'s `bundled` origin only shares a word with'],
+        ReadIn::class => ['NOTHING' => 'the word this phone keeps a choice of no subtitles under, which the other closed sets saying none only share a word with'],
         TheNewsAsKept::class => ['OFF' => 'the key this phone keeps the kinds of news switched off under, which the queue read\'s healing switch only shares a word with'],
         PlatformWorkLeftRunning::class => ['JOB_UNDER' => 'the key this phone keeps the job left running under, which the watcher read\'s `job` key only shares a word with'],
         APushName::class => ['PHONE' => 'the name this phone registers a push endpoint under where its key\'s name holds nothing a stack accepts, which the notify read\'s `phone` field only shares a word with'],

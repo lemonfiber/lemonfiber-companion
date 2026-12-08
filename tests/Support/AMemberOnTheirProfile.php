@@ -7,12 +7,15 @@ namespace Tests\Support;
 use Bootstrap\Composition\EveryKeeperOfAStack;
 use Modules\Connection\Api\RemovingAStack;
 use Modules\Household\Internal\Screens\YourCornerOfTheHouse;
+use Modules\Household\Internal\TheLanguagesOnOffer;
+use Modules\Kernel\Api\ListingSubtitleLanguages;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\Whose;
 use Modules\Vault\Api\PlatformKeychain;
 use Modules\Vault\Api\PlatformStacks;
 use Modules\Watching\Api\KeepingTheirLanguages;
+use Tests\Support\Fakes\AHouseThatNamesItsLanguages;
 use Tests\Support\Fakes\APlatformStore;
 use Tests\Support\Fakes\RemovalsUnderWayInMemory;
 
@@ -40,8 +43,8 @@ final readonly class AMemberOnTheirProfile
         }
     }
 
-    /** The Profile tab of this house, removing through a journal that writes, or one that will not. */
-    public function profileOf(Stack $stack, bool $journalWrites = true): YourCornerOfTheHouse
+    /** The Profile tab of this house, removing through a journal that writes, or one that will not, and asking a house that names Dutch and English unless another is given. */
+    public function profileOf(Stack $stack, bool $journalWrites = true, ?ListingSubtitleLanguages $house = null): YourCornerOfTheHouse
     {
         $journal = $journalWrites ? new PlatformStacks($this->store) : RemovalsUnderWayInMemory::refusing();
         $screen = new YourCornerOfTheHouse(
@@ -49,6 +52,7 @@ final readonly class AMemberOnTheirProfile
             $this->stacks,
             new RemovingAStack($journal, new EveryKeeperOfAStack($this->stacks, $this->keychain, $this->languages)),
             $this->languages,
+            new TheLanguagesOnOffer($this->keychain, $house ?? AHouseThatNamesItsLanguages::naming('Dutch', 'English'), $this->languages),
         );
         $screen->setParams(['stack' => $stack->id()->stored()]);
 

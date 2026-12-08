@@ -19,6 +19,7 @@ return [
         'holds' => [
             'data' => 'Waar de media en downloads staan',
             'services' => 'Waar de services hun instellingen en databases bewaren',
+            'images' => 'Waar de container-engine de images bewaart die hij ophaalt',
         ],
         'free' => ':figure :unit vrij',
         'free_unread' => 'Hoeveel er vrij is kon niet gelezen worden',

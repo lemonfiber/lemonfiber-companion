@@ -27,7 +27,7 @@ final readonly class TheirLanguages
     /** What a member who chose nothing gets: the title's own sound, and no subtitles. */
     public static function asTheTitleComes(): self
     {
-        return new self(HearIn::TheOriginal, ReadIn::Nothing);
+        return new self(HearIn::TheOriginal, ReadIn::nothing());
     }
 
     public function hear(): HearIn

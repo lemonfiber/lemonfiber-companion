@@ -17,9 +17,6 @@ enum SubtitlesField: string implements NamesAWireField
     /** The finder, by the service id it runs under. */
     case Finder = 'finder';
 
-    /** The languages wanted, most wanted first, or the ones an item misses. */
-    case Languages = 'languages';
-
     /** Each provider the finder offers. */
     case Providers = 'providers';
 

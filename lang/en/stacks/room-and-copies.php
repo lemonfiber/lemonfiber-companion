@@ -21,6 +21,7 @@ return [
         'holds' => [
             'data' => 'Where the media and downloads live',
             'services' => 'Where the services keep their settings and databases',
+            'images' => 'Where the container engine keeps the images it pulls',
         ],
         'free' => ':figure :unit free',
         // Never drawn as nought: an unplugged drive is not a full one.

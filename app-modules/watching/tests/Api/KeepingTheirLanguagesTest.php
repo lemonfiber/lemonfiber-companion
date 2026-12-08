@@ -6,7 +6,6 @@ use Modules\Kernel\Api\HearIn;
 use Modules\Kernel\Api\Instant;
 use Modules\Kernel\Api\Nonce;
 use Modules\Kernel\Api\Noted;
-use Modules\Kernel\Api\ReadIn;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\StackId;
 use Modules\Kernel\Api\TheirLanguages;
@@ -16,6 +15,7 @@ use Tests\Support\Fakes\AKeychainInMemory;
 use Tests\Support\Fakes\ASealInMemory;
 use Tests\Support\Fakes\FrozenClock;
 use Tests\Support\Fakes\ReadingsInMemory;
+use Tests\Support\ReadingIn;
 use Tests\Support\TheWordCarriedOut;
 
 /** A stack a member chooses languages on. Named for this file. */
@@ -41,7 +41,7 @@ function languagesKeptOver(ASealInMemory $seal, ReadingsInMemory $store, ?AKeych
 
 it('hands back what the member chose on a stack, and the title as it comes where they chose nothing', function (): void {
     $keeping = languagesKeptOver(ASealInMemory::working(), ReadingsInMemory::empty());
-    $chosen = TheirLanguages::of(HearIn::Dutch, ReadIn::English);
+    $chosen = TheirLanguages::of(HearIn::Dutch, ReadingIn::english());
 
     $before = $keeping->of(aStackLanguagesAreChosenOn(), Whose::member('ada'));
     $noted = $keeping->choose(aStackLanguagesAreChosenOn(), Whose::member('ada'), $chosen);
@@ -54,7 +54,7 @@ it('hands back what the member chose on a stack, and the title as it comes where
 });
 
 it('keeps nothing where the seal or the store will not', function (ASealInMemory $seal, ReadingsInMemory $store): void {
-    $noted = languagesKeptOver($seal, $store)->choose(aStackLanguagesAreChosenOn(), Whose::member('ada'), TheirLanguages::of(HearIn::Dutch, ReadIn::English));
+    $noted = languagesKeptOver($seal, $store)->choose(aStackLanguagesAreChosenOn(), Whose::member('ada'), TheirLanguages::of(HearIn::Dutch, ReadingIn::english()));
 
     expect(whetherTheChoiceWasKept($noted))->toBe('not kept');
 })->with([
@@ -66,7 +66,7 @@ it('lets go of a choice that does not open, or that a later build wrote, and pla
     $seal = ASealInMemory::working();
     $store = ReadingsInMemory::empty();
     $keeping = languagesKeptOver($seal, $store);
-    $keeping->choose(aStackLanguagesAreChosenOn(), Whose::member('ada'), TheirLanguages::of(HearIn::Dutch, ReadIn::English));
+    $keeping->choose(aStackLanguagesAreChosenOn(), Whose::member('ada'), TheirLanguages::of(HearIn::Dutch, ReadingIn::english()));
     $how === 'its keys went' ? $seal->losesItsKeys() : $store->holdsOneALaterBuildWrote($seal->stack(aStackLanguagesAreChosenOn()));
 
     expect($keeping->of(aStackLanguagesAreChosenOn(), Whose::member('ada')))->toEqual(TheirLanguages::asTheTitleComes())
@@ -83,11 +83,11 @@ it('changes one language at a time for whoever is signed in to the stack, and no
     $keeping = languagesKeptOver(ASealInMemory::working(), ReadingsInMemory::empty(), $signedIn);
 
     $keeping->hearIn(aStackLanguagesAreChosenOn(), HearIn::English);
-    $keeping->readIn(aStackLanguagesAreChosenOn(), ReadIn::Dutch);
+    $keeping->readIn(aStackLanguagesAreChosenOn(), ReadingIn::dutch());
     $nobody = $keeping->hearIn(aStackLanguagesAreChosenOn('m'), HearIn::Dutch);
 
-    expect($keeping->chosenOn(aStackLanguagesAreChosenOn()))->toEqual(TheirLanguages::of(HearIn::English, ReadIn::Dutch))
-        ->and($keeping->of(aStackLanguagesAreChosenOn(), Whose::member('ada')))->toEqual(TheirLanguages::of(HearIn::English, ReadIn::Dutch))
+    expect($keeping->chosenOn(aStackLanguagesAreChosenOn()))->toEqual(TheirLanguages::of(HearIn::English, ReadingIn::dutch()))
+        ->and($keeping->of(aStackLanguagesAreChosenOn(), Whose::member('ada')))->toEqual(TheirLanguages::of(HearIn::English, ReadingIn::dutch()))
         ->and(whetherTheChoiceWasKept($nobody))->toBe('not kept')
         ->and($keeping->chosenOn(aStackLanguagesAreChosenOn('m')))->toEqual(TheirLanguages::asTheTitleComes());
 });

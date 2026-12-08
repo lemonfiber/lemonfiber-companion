@@ -14,13 +14,13 @@ use Modules\Kernel\Api\HowFarIn;
 use Modules\Kernel\Api\Instant;
 use Modules\Kernel\Api\Location;
 use Modules\Kernel\Api\PlaybackIs;
-use Modules\Kernel\Api\ReadIn;
 use Modules\Kernel\Api\TheirLanguages;
 use Modules\Kernel\Api\WhatOpeningCameTo;
 use Modules\Kernel\Api\WherePlayingStands;
 use Modules\Kernel\Api\WhyPlayingDidNotStart;
 use Native\Mobile\Testing\FakeBridge;
 use Tests\Support\Fakes\APlayerOnAHandset;
+use Tests\Support\ReadingIn;
 use Tests\Support\TheWordCarriedOut;
 
 // The Playing contract, run against the adapter and against the fake.
@@ -55,7 +55,7 @@ function aTitleTheCoreStated(?TheirLanguages $languages = null): ATitleToPlay
         AGrant::of(str_repeat('0c', 16), Instant::atEpochSeconds(2_000_000_000)),
         HowFarIn::at(61),
         'Alien',
-        $languages ?? TheirLanguages::of(HearIn::Dutch, ReadIn::English),
+        $languages ?? TheirLanguages::of(HearIn::Dutch, ReadingIn::english()),
     );
 }
 
