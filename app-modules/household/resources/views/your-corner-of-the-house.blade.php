@@ -4,6 +4,9 @@
     <x-design::section>
         <x-design::row :headline="__('household.switch_house')" tap="switchHouse()" />
         <x-design::row :headline="__('household.app_settings')" :goes="$this->appSettings()" :carries="$this->appSettingsSpeakTo()" />
+        @if ($this->letsADeviceIn())
+            <x-design::row :headline="__('household.another_device.open')" tap="watchOnAnotherDevice()" />
+        @endif
         <x-design::row :headline="__('household.remove_house')" tap="askToRemove()" />
     </x-design::section>
 
@@ -70,6 +73,36 @@
 
                 <x-design::row :headline="__('household.add_house')" :goes="$this->addAHouse()" icon="add" ios-icon="plus" />
             </x-design::section>
+        @endif
+    </native:column>
+</native:bottom-sheet>
+
+{{-- Another device of the member's, let in by the code its own app shows.
+     The answer is the core's: that the device may play now, or why not. --}}
+<native:bottom-sheet :visible="$this->lettingADeviceIn" detents="medium" @dismiss="stayOnThisDevice()">
+    <native:column class="w-full gap-4 p-4">
+        @if ($this->lettingADeviceIn)
+            <x-design::title>{{ __('household.another_device.open') }}</x-design::title>
+            <x-design::body>{{ __('household.another_device.how') }}</x-design::body>
+
+            <native:outlined-text-input
+                native:model="deviceCode"
+                label="{{ __('household.another_device.code') }}"
+                autocorrect="off"
+                autocapitalize="none"
+            />
+
+            <x-design::action :label="__('household.another_device.let_in')" tap="letTheDeviceIn()" />
+
+            @if ($this->letIn?->said !== null)
+                <x-design::body>{{ __($this->letIn->said) }}</x-design::body>
+            @endif
+
+            @if ($this->letIn?->stopped !== null)
+                <x-design::notice tone="trouble">
+                    <x-household::what-stood-in-the-way :stopped="$this->letIn->stopped" />
+                </x-design::notice>
+            @endif
         @endif
     </native:column>
 </native:bottom-sheet>

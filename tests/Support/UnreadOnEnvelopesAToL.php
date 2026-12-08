@@ -18,6 +18,10 @@ final readonly class UnreadOnEnvelopesAToL
             'because' => WhatThisAppDoesNotRead::NEVER_ASKED_FOR_A_REHEARSAL,
         ],
         [
+            'path' => 'ApprovalEnvelope.rehearsed',
+            'because' => WhatThisAppDoesNotRead::NEVER_ASKED_FOR_A_REHEARSAL,
+        ],
+        [
             'path' => 'AskableEnvelope.asking',
             'because' => 'What the member\'s period allows and has left, in parts. A member is told it in the core\'s '
                 . 'own sentence: the rehearsal of each ask says what that ask would leave, and Requests says '

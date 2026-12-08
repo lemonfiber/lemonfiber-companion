@@ -41,6 +41,7 @@ use Modules\Kernel\Api\TakingItOff;
 use Modules\Kernel\Api\TakingThemOut;
 use Modules\Kernel\Api\TheStackEdits;
 use Modules\Kernel\Api\Upkeep;
+use Modules\Kernel\Api\WatchingOnAnotherDevice;
 use Modules\Kernel\Api\WhatFilenamesShow;
 use Modules\Kernel\Api\WhatThePlayerAsks;
 use Modules\Kernel\Api\WhatToChange;
@@ -76,7 +77,7 @@ function everyActionNamed(): array
         ...AcceptingAChoice::cases(), ...CheckingWhatDisturbs::cases(), ...RevokingAGrant::cases(), ...ReplacingACertificate::cases(), ...GivingBackTheRoom::cases(), ...SearchingTheIndexers::cases(), ...AskingThemIn::cases(), ...ChangingASetting::cases(), ...ChangingTheLine::cases(), ...ChoosingWhatIsAllowed::cases(), ...ConnectingADevice::cases(), ...ExtendingIt::cases(), ...ForgettingWhatIsKept::cases(), ...HandingOver::cases(), ...MovingInBy::cases(), ...RunningItNow::cases(), ...FetchingSubtitles::cases(),
         ...AskingForIt::cases(), ...ChoosingHowToBeTold::cases(), ...SwitchingTheForms::cases(), ...TakingItOff::cases(), ...TakingThemOut::cases(), ...WhatToChange::cases(), ...WhatToDoAboutPairing::cases(),
         ...WhatToDoAboutQuality::cases(), ...WhatToDoAboutWiring::cases(), ...WhatToDoWithACopy::cases(),
-        ...WhatToDoWithADownload::cases(), ...WhatToDoWithTheDownloads::cases(), ...WhatToDoWithARun::cases(), ...WhatToDoWithIt::cases(), ...WhatWasDecided::cases(), ...WhatThePlayerAsks::cases(),
+        ...WhatToDoWithADownload::cases(), ...WhatToDoWithTheDownloads::cases(), ...WhatToDoWithARun::cases(), ...WhatToDoWithIt::cases(), ...WhatWasDecided::cases(), ...WhatThePlayerAsks::cases(), ...WatchingOnAnotherDevice::cases(),
         ABundleAsked::described(HowManyLines::asMuchAsAPhoneShows(), WhatFilenamesShow::Replaced, SettingsToReveal::none()),
         AGuardAskedFor::of(Forms::these(Form::called('library'))),
         TakingAnUpdate::offeredBy(Upkeep::reported(

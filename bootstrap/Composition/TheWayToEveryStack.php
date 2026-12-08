@@ -64,6 +64,7 @@ use Modules\Kernel\Api\KeepingPhoneKeys;
 use Modules\Kernel\Api\KeepingThePlace;
 use Modules\Kernel\Api\KnowingWhatAStackOffers;
 use Modules\Kernel\Api\KnowingWhereAlertsGo;
+use Modules\Kernel\Api\LettingADeviceIn;
 use Modules\Kernel\Api\Linking;
 use Modules\Kernel\Api\ListingSubtitleLanguages;
 use Modules\Kernel\Api\MakingPairingCodes;
@@ -207,6 +208,7 @@ use Modules\Sdk\Api\Upkeepers;
 use Modules\Sdk\Api\Ushers;
 use Modules\Sdk\Api\Watchers;
 use Modules\Sdk\Api\WaysOfBeingTold;
+use Modules\Sdk\Api\Welcomers;
 use Modules\Sdk\Api\Wirers;
 use Modules\Sdk\Internal\WhatEachStackOffers;
 use Psr\Log\LoggerInterface;
@@ -474,6 +476,7 @@ final class TheWayToEveryStack extends ServiceProvider
         $this->app->bind(PausingDownloads::class, Pausers::class);
         $this->app->bind(FindingTitles::class, Finders::class);
         $this->app->bind(AskingForTitles::class, Askers::class);
+        $this->app->bind(LettingADeviceIn::class, Welcomers::class);
 
         // The running copy of lemonfiber, read beside the rest and bound for
         // the same reason.

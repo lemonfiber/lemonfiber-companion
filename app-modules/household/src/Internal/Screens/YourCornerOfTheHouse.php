@@ -4,20 +4,31 @@ declare(strict_types=1);
 
 namespace Modules\Household\Internal\Screens;
 
+use Modules\Connection\Api\LetsGoOfARefusedSession;
 use Modules\Connection\Api\RemovingAStack;
 use Modules\Connection\Api\WhatBecameOfRemoving;
 use Modules\Design\Api\WritesItsTaps;
 use Modules\Household\Internal\TheLanguagesOnOffer;
 use Modules\Household\Internal\ViewModels\AHouseToChooseAsShown;
 use Modules\Household\Internal\ViewModels\TheirLanguagesAsShown;
+use Modules\Household\Internal\ViewModels\WhatLettingADeviceInShows;
+use Modules\Household\Internal\ViewModels\WhatStoppedAMember;
+use Modules\Kernel\Api\ACodeADeviceShows;
 use Modules\Kernel\Api\HearIn;
 use Modules\Kernel\Api\ItsContent;
+use Modules\Kernel\Api\KindOfObstacle;
+use Modules\Kernel\Api\LettingADeviceIn;
+use Modules\Kernel\Api\Obstacle;
 use Modules\Kernel\Api\ReadIn;
 use Modules\Kernel\Api\ReadInSaysNothing;
+use Modules\Kernel\Api\SecureStorage;
+use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\StackId;
 use Modules\Kernel\Api\Stacks;
+use Modules\Kernel\Api\WatchingOnAnotherDevice;
 use Modules\Kernel\Api\WhatItShowsDoes;
+use Modules\Kernel\Api\WhetherItIsOffered;
 use Modules\Watching\Api\KeepingTheirLanguages;
 use Modules\Wayfinding\Api\AScreenWithoutAStack;
 use Modules\Wayfinding\Api\Screens\DrawsItsTemplate;
@@ -28,13 +39,16 @@ use Native\Mobile\Edge\NativeComponent;
 
 /**
  * The member's Profile tab: changing house, App settings, the languages
- * titles play in, and taking this house off the phone.
+ * titles play in, letting another device of theirs in, and taking this house
+ * off the phone.
  *
  * Changing house opens the houses this phone holds, by name and nothing else,
  * as a sheet over the tab. App settings is the same screen everybody reaches,
  * spoken in household words. The languages are the member's own, kept on this
  * phone by `watching` and never sent to the house; subtitles are offered in
- * the languages the house names. Taking the house off the
+ * the languages the house names. Another device is let in by the code its own
+ * app shows, typed in a sheet over the tab, and offered only where the house
+ * says it can let one in. Taking the house off the
  * phone is asked here, where the question can say that nothing changes at the
  * house, and then lands where the app goes once a stack is gone.
  */
@@ -44,6 +58,7 @@ final class YourCornerOfTheHouse extends NativeComponent
 {
     use WritesItsTaps;
     use FindsItsWayAroundTheHouse;
+    use LetsGoOfARefusedSession;
     use DrawsItsTemplate;
 
     public const string TEMPLATE = 'household::your-corner-of-the-house';
@@ -66,12 +81,23 @@ final class YourCornerOfTheHouse extends NativeComponent
     /** The languages as last read, so the frame that draws both rows of chips asks the phone once. */
     public ?TheirLanguagesAsShown $languagesRead = null;
 
+    /** Whether the field for another device's code is open over the tab. */
+    public bool $lettingADeviceIn = false;
+
+    /** The code another device shows, as the member is typing it. */
+    public string $deviceCode = '';
+
+    /** What letting the device in came to, once the code was sent. */
+    public ?WhatLettingADeviceInShows $letIn = null;
+
     public function __construct(
         private readonly TheWayAround $around,
         private readonly Stacks $stacks,
         private readonly RemovingAStack $removing,
         private readonly KeepingTheirLanguages $languages,
         private readonly TheLanguagesOnOffer $offered,
+        private readonly LettingADeviceIn $welcoming,
+        private readonly SecureStorage $storage,
     ) {}
 
     /** The house this screen is about, read once from the route and held. */
@@ -173,6 +199,46 @@ final class YourCornerOfTheHouse extends NativeComponent
 
         $this->languagesRead = null;
         $this->languages->readIn($this->stack()->id(), $read);
+    }
+
+    /** Whether the house lets another device of the member's in from here, which only a house that says so does. */
+    public function letsADeviceIn(): bool
+    {
+        return $this->around->offers($this->stack(), WatchingOnAnotherDevice::LetADeviceIn) === WhetherItIsOffered::Offered;
+    }
+
+    /** Open the field for the code another device shows over the tab. */
+    public function watchOnAnotherDevice(): void
+    {
+        $this->lettingADeviceIn = true;
+        $this->deviceCode = '';
+        $this->letIn = null;
+    }
+
+    /** Close the field without letting a device in. */
+    public function stayOnThisDevice(): void
+    {
+        $this->lettingADeviceIn = false;
+    }
+
+    /** Let the device showing the typed code in; nothing typed sends nothing. */
+    public function letTheDeviceIn(): void
+    {
+        $code = ACodeADeviceShows::typed($this->deviceCode);
+
+        if ($code->saysNothing()) {
+            return;
+        }
+
+        $stack = $this->stack();
+        $this->deviceCode = '';
+        $this->letIn = $this->storage->resume($stack->id())->either(
+            held: fn(Session $session): WhatLettingADeviceInShows => $this->welcoming->letIn($stack, $session, $code)->either(
+                answered: WhatLettingADeviceInShows::answered(...),
+                refused: $this->lettingGoIfRefused($stack, static fn(Obstacle $why): WhatLettingADeviceInShows => WhatLettingADeviceInShows::stoppedBy(WhatStoppedAMember::by($why))),
+            ),
+            notHeld: static fn(): WhatLettingADeviceInShows => WhatLettingADeviceInShows::stoppedBy(WhatStoppedAMember::by(Obstacle::of(KindOfObstacle::CredentialWasRefused))),
+        );
     }
 
     /** The member asked to take this house off the phone; they are asked whether they mean it, on this screen. */

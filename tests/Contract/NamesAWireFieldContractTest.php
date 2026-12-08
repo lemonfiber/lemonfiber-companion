@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Modules\Sdk\Api\Fields\AdoptionField;
 use Modules\Sdk\Api\Fields\AlertField;
+use Modules\Sdk\Api\Fields\ApprovalField;
 use Modules\Sdk\Api\Fields\ArchivesField;
 use Modules\Sdk\Api\Fields\AskableField;
 use Modules\Sdk\Api\Fields\AskableKindsField;
@@ -100,6 +101,7 @@ function everyFieldNamedOnTheWire(): array
     return [
         ...WireField::cases(),
         ...AdoptionField::cases(),
+        ...ApprovalField::cases(),
         ...AlertField::cases(),
         ...ArchivesField::cases(),
         ...BackupField::cases(),

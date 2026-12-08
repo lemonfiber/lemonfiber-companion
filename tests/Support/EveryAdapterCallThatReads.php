@@ -11,6 +11,7 @@ use Modules\Kernel\Api\ACertificateReplacement;
 use Modules\Kernel\Api\ACertificateReplacementAgreed;
 use Modules\Kernel\Api\AChallengeToSign;
 use Modules\Kernel\Api\ACheckThatDisturbs;
+use Modules\Kernel\Api\ACodeADeviceShows;
 use Modules\Kernel\Api\ACopy;
 use Modules\Kernel\Api\ACopyAsked;
 use Modules\Kernel\Api\ACredentialGrant;
@@ -298,6 +299,7 @@ use Modules\Sdk\Api\Upkeepers;
 use Modules\Sdk\Api\Ushers;
 use Modules\Sdk\Api\Watchers;
 use Modules\Sdk\Api\WaysOfBeingTold;
+use Modules\Sdk\Api\Welcomers;
 use Modules\Sdk\Api\Wirers;
 use Psr\Log\NullLogger;
 
@@ -493,6 +495,8 @@ final readonly class EveryAdapterCallThatReads
                 => new Menders($clients, $entropy)->whatWasDoneAbout($stack, $session, Job::named('a-job')),
             'Menders::whatBecameOf' => static fn(): object
                 => new Menders($clients, $entropy)->whatBecameOf($stack, $session, Job::named('a-job')),
+            'Welcomers::letIn' => static fn(): object
+                => new Welcomers($clients, $entropy)->letIn($stack, $session, ACodeADeviceShows::typed('482913')),
             'Askers::rehearse' => static fn(): object
                 => new Askers($clients, $entropy)->rehearse($stack, $session, self::aFoundTitleToSpoilTheAnswerTo()),
             'Askers::ask' => static fn(): object

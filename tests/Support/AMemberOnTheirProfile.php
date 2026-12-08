@@ -8,13 +8,18 @@ use Bootstrap\Composition\EveryKeeperOfAStack;
 use Modules\Connection\Api\RemovingAStack;
 use Modules\Household\Internal\Screens\YourCornerOfTheHouse;
 use Modules\Household\Internal\TheLanguagesOnOffer;
+use Modules\Kernel\Api\HowLettingADeviceInWent;
+use Modules\Kernel\Api\KnowingWhatAStackOffers;
+use Modules\Kernel\Api\LettingADeviceIn;
 use Modules\Kernel\Api\ListingSubtitleLanguages;
 use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
+use Modules\Kernel\Api\WhetherTheDeviceMayPlay;
 use Modules\Kernel\Api\Whose;
 use Modules\Vault\Api\PlatformKeychain;
 use Modules\Vault\Api\PlatformStacks;
 use Modules\Watching\Api\KeepingTheirLanguages;
+use Tests\Support\Fakes\AHouseThatLetsDevicesIn;
 use Tests\Support\Fakes\AHouseThatNamesItsLanguages;
 use Tests\Support\Fakes\APlatformStore;
 use Tests\Support\Fakes\RemovalsUnderWayInMemory;
@@ -43,16 +48,27 @@ final readonly class AMemberOnTheirProfile
         }
     }
 
-    /** The Profile tab of this house, removing through a journal that writes, or one that will not, and asking a house that names Dutch and English unless another is given. */
-    public function profileOf(Stack $stack, bool $journalWrites = true, ?ListingSubtitleLanguages $house = null): YourCornerOfTheHouse
-    {
+    /**
+     * The Profile tab of this house, removing through a journal that writes, or one that will not, asking a house that names
+     * Dutch and English unless another is given, offering everything unless told otherwise, and letting every device in
+     * unless another house is given.
+     */
+    public function profileOf(
+        Stack $stack,
+        bool $journalWrites = true,
+        ?ListingSubtitleLanguages $house = null,
+        ?KnowingWhatAStackOffers $offering = null,
+        ?LettingADeviceIn $welcoming = null,
+    ): YourCornerOfTheHouse {
         $journal = $journalWrites ? new PlatformStacks($this->store) : RemovalsUnderWayInMemory::refusing();
         $screen = new YourCornerOfTheHouse(
-            AroundThePhone::holding($this->stacks, storage: $this->keychain),
+            AroundThePhone::holding($this->stacks, storage: $this->keychain, offering: $offering),
             $this->stacks,
             new RemovingAStack($journal, new EveryKeeperOfAStack($this->stacks, $this->keychain, $this->languages)),
             $this->languages,
             new TheLanguagesOnOffer($this->keychain, $house ?? AHouseThatNamesItsLanguages::naming('Dutch', 'English'), $this->languages),
+            $welcoming ?? AHouseThatLetsDevicesIn::answering(HowLettingADeviceInWent::answered(WhetherTheDeviceMayPlay::MayPlay)),
+            $this->keychain,
         );
         $screen->setParams(['stack' => $stack->id()->stored()]);
 

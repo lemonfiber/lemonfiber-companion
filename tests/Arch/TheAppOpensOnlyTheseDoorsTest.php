@@ -40,6 +40,7 @@ use Modules\Kernel\Api\TakingItOff;
 use Modules\Kernel\Api\TakingThemOut;
 use Modules\Kernel\Api\TheStackEdits;
 use Modules\Kernel\Api\Upkeep;
+use Modules\Kernel\Api\WatchingOnAnotherDevice;
 use Modules\Kernel\Api\WhatFilenamesShow;
 use Modules\Kernel\Api\WhatThePlayerAsks;
 use Modules\Kernel\Api\WhatToChange;
@@ -288,6 +289,7 @@ const VERBS_THE_APP_ASKS_FOR = [
     // A member's own ask for a title their search found, rehearsed first and
     // sent under a key so a retry is one ask.
     'ask' => 'rehearses asking for a title a member found, and asks for it as that member once under one key',
+    'device-approve' => 'lets a device of the member\'s play on their own account, by the code that device\'s own app shows',
     'downloads-resume' => 'rehearses letting every download client fetch again, and resumes them only against that rehearsal',
     // Every part of a change to the line is sent as the operator wrote it, for
     // the core to read. The yes sends the change the rehearsal was asked with,
@@ -666,6 +668,7 @@ it('every action this app asks for has a reason, and every reason an action', fu
         ...array_map(static fn(FetchingSubtitles $fetching): string => $fetching->asked(), FetchingSubtitles::cases()),
         ...array_map(static fn(TakingItOff $off): string => $off->asked(), TakingItOff::cases()),
         ...array_map(static fn(AskingForIt $ask): string => $ask->asked(), AskingForIt::cases()),
+        ...array_map(static fn(WatchingOnAnotherDevice $device): string => $device->asked(), WatchingOnAnotherDevice::cases()),
         ...array_map(static fn(ChoosingHowToBeTold $told): string => $told->asked(), ChoosingHowToBeTold::cases()),
         ...array_map(static fn(HandingOver $over): string => $over->asked(), HandingOver::cases()),
         ...array_map(static fn(ExtendingIt $extending): string => $extending->asked(), ExtendingIt::cases()),
