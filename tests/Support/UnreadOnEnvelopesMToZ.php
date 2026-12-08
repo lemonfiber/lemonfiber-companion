@@ -303,6 +303,10 @@ final readonly class UnreadOnEnvelopesMToZ
             'because' => 'Whether a regrant gives a grant back or ends the one the change gave. The reversal is drawn by what it does and its target, which `regrant` says, and no requirement asks for the direction apart from it.',
         ],
         [
+            'path' => 'UndoEnvelope.reversed[].action.member',
+            'because' => 'The member whose device a let-in leaves as it stands. The reversal is drawn by what it does and its target, and no requirement asks for the member apart from it.',
+        ],
+        [
             'path' => 'UndoEnvelope.reversed[].action.grant',
             'because' => 'The grant a regrant gives back or ends, named by the setting the credential is held under and never by its value. No requirement asks this app to list a plugin\'s grants, so it is drawn by what it does and its target alone.',
         ],

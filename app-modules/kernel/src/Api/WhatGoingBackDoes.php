@@ -94,6 +94,9 @@ enum WhatGoingBackDoes: string
     /** A curator is left as a quality sync left it; only syncing it again puts it back. */
     case Unsynced = 'unsynced';
 
+    /** A device a member let in is left as it stands, because the device holds its own session at the media server. */
+    case LetIn = 'let-in';
+
     /** The catalogue key for this, as an operator reads it. */
     public function saidOnTheScreen(): string
     {

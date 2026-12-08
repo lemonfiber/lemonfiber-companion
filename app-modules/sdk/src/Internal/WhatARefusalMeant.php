@@ -347,6 +347,9 @@ final readonly class WhatARefusalMeant
         RefusalCode::SignsNoDeviceIn,
         RefusalCode::NotALanguage,
         RefusalCode::Unflagged,
+        RefusalCode::CodeNotApproved,
+        RefusalCode::CannotApprove,
+        RefusalCode::TooManyApprovals,
         RefusalCode::NoReleaseToExplain,
     ];
     /**
