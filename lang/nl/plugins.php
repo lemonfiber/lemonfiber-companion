@@ -23,6 +23,7 @@ return [
     'signed' => 'Ondertekend door :signed',
     'unsigned' => 'Niets heeft hem ondertekend',
     'images' => 'Zijn images',
+    'images_none' => 'Zijn record noemt geen images',
     'image' => ':service draait :image op :digest',
     'image_signed' => 'Ondertekend door :because',
     'image_unproven' => 'Onbewezen: :because',

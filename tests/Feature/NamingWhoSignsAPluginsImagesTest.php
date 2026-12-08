@@ -170,8 +170,9 @@ it('draws each image an installed plugin pins with what vouched for it in the st
     );
 });
 
-it('draws no images for a plugin whose record names none', function (): void {
+it('says a plugin\'s record names no images where it names none', function (): void {
     $screen = theSigningScreen(AStackThatExtendsItself::listing(APluginAsItArrives::theListing()));
 
-    expect(WhatTheDeviceWouldDraw::by($screen)->said())->not->toContain(aSigningLine('plugins.images'));
+    expect(WhatTheDeviceWouldDraw::by($screen)->said())->toContain(aSigningLine('plugins.images'), aSigningLine('plugins.images_none'))
+        ->and(WhatTheDeviceWouldDraw::by(theSigningScreen(AStackThatExtendsItself::listing(APluginsImagesAsTheyArrive::theListing())))->said())->not->toContain(aSigningLine('plugins.images_none'));
 });

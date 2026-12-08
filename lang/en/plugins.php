@@ -23,6 +23,7 @@ return [
     'signed' => 'Signed by :signed',
     'unsigned' => 'Nothing signed it',
     'images' => 'Its images',
+    'images_none' => 'Its record names no images',
     'image' => ':service runs :image at :digest',
     'image_signed' => 'Signed by :because',
     'image_unproven' => 'Unproven: :because',
