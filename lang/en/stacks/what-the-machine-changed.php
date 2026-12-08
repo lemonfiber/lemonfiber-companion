@@ -108,6 +108,7 @@ return [
             'regrab' => 'The release is grabbed again and taken off the blocklist',
             'unask' => 'The curator is asked to remove what was asked for, and the ask comes off the household list; nothing is removed that the curator held before',
             'unsynced' => 'The curator is left as the quality sync left it; only syncing it again puts it back',
+            'let-in' => 'A device a member let in is left as it stands; it holds its own session at the media server',
         ],
     ],
 ];
