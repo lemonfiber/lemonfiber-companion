@@ -207,7 +207,7 @@ final class AStackThatExtendsItself implements ExtendingTheStack
         foreach ($signers as $signer) {
             $named .= sprintf(' signed by %s', $signer->either(
                 key: static fn(string $pem): TheWordCarriedOut => new TheWordCarriedOut($pem),
-                identity: static fn(string $issuer, string $subject): TheWordCarriedOut => new TheWordCarriedOut(sprintf('%s as %s', $subject, $issuer)),
+                identity: static fn(string $issuer, string $subject, string $repository): TheWordCarriedOut => new TheWordCarriedOut(sprintf('%s as %s in %s', $subject, $issuer, $repository)),
             )->said);
         }
 

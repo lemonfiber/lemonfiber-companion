@@ -16,7 +16,7 @@ use function trim;
  */
 final readonly class ASigner
 {
-    private function __construct(private string $key, private string $issuer, private string $subject) {}
+    private function __construct(private string $key, private string $issuer, private string $subject, private string $repository) {}
 
     /** A public key, as pasted; blank is refused. */
     public static function aKey(string $pem): self
@@ -25,25 +25,25 @@ final readonly class ASigner
             throw ASignerSaysNothing::about('pem');
         }
 
-        return new self(trim($pem), '', '');
+        return new self(trim($pem), '', '', '');
     }
 
-    /** A keyless identity, as the issuer and the subject its certificate names; either blank is refused. */
-    public static function anIdentity(string $issuer, string $subject): self
+    /** A keyless identity, as the issuer, the subject and the source repository its certificate names; any blank is refused. */
+    public static function anIdentity(string $issuer, string $subject, string $repository): self
     {
-        foreach (['issuer' => $issuer, 'subject' => $subject] as $field => $said) {
+        foreach (['issuer' => $issuer, 'subject' => $subject, 'repository' => $repository] as $field => $said) {
             if (trim($said) === '') {
                 throw ASignerSaysNothing::about($field);
             }
         }
 
-        return new self('', trim($issuer), trim($subject));
+        return new self('', trim($issuer), trim($subject), trim($repository));
     }
 
     /** Whether that names the same key, or the same identity. */
     public function is(self $other): bool
     {
-        return $this->key === $other->key && $this->issuer === $other->issuer && $this->subject === $other->subject;
+        return $this->key === $other->key && $this->issuer === $other->issuer && $this->subject === $other->subject && $this->repository === $other->repository;
     }
 
     /**
@@ -52,12 +52,12 @@ final readonly class ASigner
      * @template T of object
      *
      * @param Closure(string): T         $key
-     * @param Closure(string, string): T $identity
+     * @param Closure(string, string, string): T $identity
      *
      * @return T
      */
     public function either(Closure $key, Closure $identity): object
     {
-        return $this->key === '' ? $identity($this->issuer, $this->subject) : $key($this->key);
+        return $this->key === '' ? $identity($this->issuer, $this->subject, $this->repository) : $key($this->key);
     }
 }

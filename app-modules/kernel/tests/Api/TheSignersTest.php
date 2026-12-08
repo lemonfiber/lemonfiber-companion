@@ -13,7 +13,7 @@ use Modules\Kernel\Api\TheSigners;
 
 it('keeps each key in the order named, and names one more last', function (): void {
     $first = ASigner::aKey('one');
-    $second = ASigner::anIdentity('i', 's');
+    $second = ASigner::anIdentity('i', 's', 'r');
     $third = ASigner::aKey('three');
     $named = TheSigners::of($first, $second)->naming($third);
 
@@ -24,7 +24,7 @@ it('keeps each key in the order named, and names one more last', function (): vo
 
 it('lets go of a key, and of nothing for one never named', function (): void {
     $first = ASigner::aKey('one');
-    $second = ASigner::anIdentity('i', 's');
+    $second = ASigner::anIdentity('i', 's', 'r');
     $named = TheSigners::of($first, $second);
 
     expect(iterator_to_array($named->without(ASigner::aKey('one')), preserve_keys: false))->toBe([$second])

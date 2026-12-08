@@ -604,6 +604,10 @@ final readonly class UnreadOnEnvelopesAToL
             'because' => 'Each fenced service a start holds back because no fence can be written for it, in the stack\'s words. What `N16-R6` asks a start to name is what did not come back, which is read off the services it answers with; no `N` requirement asks for the stack\'s sentence on why (`N1-R17`).',
         ],
         [
+            'path' => 'LifecycleEnvelope.unegressed',
+            'because' => 'Each service declaring egress a start holds back because no egress can be written for it, in the stack\'s words. What `N16-R6` asks a start to name is what did not come back, which is read off the services it answers with; no `N` requirement asks for the stack\'s sentence on why (`N1-R17`).',
+        ],
+        [
             'path' => 'LifecycleEnvelope.moves[].configured_by',
             'because' => 'The adapter that writes the configuration a moved service reads, once the move is taken. `N2-R31` asks a move in place to name the stack\'s own service and the plugin that would take its place, which are read; no `N` requirement asks it to name the adapter (`N1-R17`).',
         ],
