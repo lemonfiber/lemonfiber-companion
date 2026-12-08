@@ -9,6 +9,6 @@ namespace Modules\Sdk\Internal;
  */
 final readonly class ASignerAsSent
 {
-    /** @param array{pem: string}|array{issuer: string, subject: string} $fields */
+    /** @param array{pem: string}|array{issuer: string, repository: string, subject: string} $fields */
     public function __construct(public array $fields) {}
 }

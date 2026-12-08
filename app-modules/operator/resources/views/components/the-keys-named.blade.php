@@ -9,4 +9,5 @@
 <native:outlined-text-input native:model="pastedKey" label="{{ __('plugins.keys.pasted') }}" supporting="{{ __('plugins.keys.pasted_is') }}" />
 <native:outlined-text-input native:model="keyIssuer" label="{{ __('plugins.keys.issuer') }}" supporting="{{ __('plugins.keys.issuer_is') }}" />
 <native:outlined-text-input native:model="keySubject" label="{{ __('plugins.keys.subject') }}" supporting="{{ __('plugins.keys.subject_is') }}" />
+<native:outlined-text-input native:model="keyRepository" label="{{ __('plugins.keys.repository') }}" supporting="{{ __('plugins.keys.repository_is') }}" />
 <x-design::action :label="__('plugins.keys.name')" tap="nameAKey()" tone="tonal" />

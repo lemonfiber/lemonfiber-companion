@@ -84,6 +84,7 @@ it('offers keys for a source typed, rehearses again with each named or taken bac
     $screen->whileItRuns();
     $screen->keyIssuer = 'https://issuer';
     $screen->keySubject = 'repo:o/r';
+    $screen->keyRepository = 'o/r';
     $screen->nameAKey();
     $screen->whileItRuns();
     $named = WhatTheDeviceWouldDraw::by($screen);
@@ -93,15 +94,16 @@ it('offers keys for a source typed, rehearses again with each named or taken bac
     $screen->agree();
 
     expect($offered->said())->toContain(aSigningLine('plugins.keys.heading'), aSigningLine('plugins.keys.none'))
-        ->and($named->said())->toContain('PEM', aSigningLine('plugins.keys.an_identity', ['subject' => 'repo:o/r', 'issuer' => 'https://issuer']))
+        ->and($named->said())->toContain('PEM', aSigningLine('plugins.keys.an_identity', ['subject' => 'repo:o/r', 'issuer' => 'https://issuer', 'repository' => 'o/r']))
         ->and($screen->pastedKey)->toBe('')
         ->and($screen->keyIssuer)->toBe('')
+        ->and($screen->keyRepository)->toBe('')
         ->and($extending->asked())->toBe([
             'rehearse:tdarr', 'after:j-1',
             'rehearse:tdarr signed by PEM', 'after:j-2',
-            'rehearse:tdarr signed by PEM signed by repo:o/r as https://issuer', 'after:j-3',
-            'rehearse:tdarr signed by repo:o/r as https://issuer', 'after:j-4',
-            sprintf('install:tdarr:%s: signed by repo:o/r as https://issuer', APluginAsItArrives::AGREEMENT),
+            'rehearse:tdarr signed by PEM signed by repo:o/r as https://issuer in o/r', 'after:j-3',
+            'rehearse:tdarr signed by repo:o/r as https://issuer in o/r', 'after:j-4',
+            sprintf('install:tdarr:%s: signed by repo:o/r as https://issuer in o/r', APluginAsItArrives::AGREEMENT),
         ]);
 });
 
@@ -111,6 +113,8 @@ it('names nothing where nothing is typed, or only half an identity, and takes ba
     aTypedSourceRehearsed($screen);
     $screen->nameAKey();
     $screen->keyIssuer = 'https://issuer';
+    $screen->nameAKey();
+    $screen->keySubject = 'repo:o/r';
     $screen->nameAKey();
     $screen->forgetTheKey(0);
 

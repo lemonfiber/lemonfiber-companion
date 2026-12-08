@@ -22,7 +22,7 @@ final readonly class HowTheSignersRead
             $forget = ATap::calling('forgetTheKey', $at)->written();
             $shown[] = $signer->either(
                 key: static fn(string $pem): ASignerAsShown => new ASignerAsShown('plugins.keys.a_key', ['key' => $pem], $forget),
-                identity: static fn(string $issuer, string $subject): ASignerAsShown => new ASignerAsShown('plugins.keys.an_identity', ['subject' => $subject, 'issuer' => $issuer], $forget),
+                identity: static fn(string $issuer, string $subject, string $repository): ASignerAsShown => new ASignerAsShown('plugins.keys.an_identity', ['subject' => $subject, 'issuer' => $issuer, 'repository' => $repository], $forget),
             );
         }
 

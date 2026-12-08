@@ -46,6 +46,9 @@ trait NamesWhoSignsItsImages
     /** The subject a keyless identity's certificate names, as the operator is typing it. */
     public string $keySubject = '';
 
+    /** The source repository a keyless identity's certificate names, as the operator is typing it. */
+    public string $keyRepository = '';
+
     /** Every key named for the images of the plugin in hand. */
     public ?TheSigners $signers = null;
 
@@ -54,7 +57,7 @@ trait NamesWhoSignsItsImages
     {
         $signer = match (true) {
             trim($this->pastedKey) !== '' => ASigner::aKey($this->pastedKey),
-            trim($this->keyIssuer) !== '' && trim($this->keySubject) !== '' => ASigner::anIdentity($this->keyIssuer, $this->keySubject),
+            trim($this->keyIssuer) !== '' && trim($this->keySubject) !== '' && trim($this->keyRepository) !== '' => ASigner::anIdentity($this->keyIssuer, $this->keySubject, $this->keyRepository),
             default => null,
         };
 
@@ -65,6 +68,7 @@ trait NamesWhoSignsItsImages
         $this->pastedKey = '';
         $this->keyIssuer = '';
         $this->keySubject = '';
+        $this->keyRepository = '';
         $this->rehearseWith($this->keysNamed()->naming($signer));
     }
 

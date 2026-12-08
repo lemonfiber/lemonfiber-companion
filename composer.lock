@@ -3119,12 +3119,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/lemonfiber/sdk-php.git",
-                "reference": "eb4154e1b5d9a6e38aa3421ffc97866b06aaa59c"
+                "reference": "ec094954b7f0ca93f9e33d54d283bf9b3f8f276f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lemonfiber/sdk-php/zipball/eb4154e1b5d9a6e38aa3421ffc97866b06aaa59c",
-                "reference": "eb4154e1b5d9a6e38aa3421ffc97866b06aaa59c",
+                "url": "https://api.github.com/repos/lemonfiber/sdk-php/zipball/ec094954b7f0ca93f9e33d54d283bf9b3f8f276f",
+                "reference": "ec094954b7f0ca93f9e33d54d283bf9b3f8f276f",
                 "shasum": ""
             },
             "require": {
@@ -3263,7 +3263,7 @@
                 "source": "https://github.com/lemonfiber/sdk-php/tree/main",
                 "issues": "https://github.com/lemonfiber/sdk-php/issues"
             },
-            "time": "2026-12-08T00:37:13+00:00"
+            "time": "2026-12-08T15:03:13+00:00"
         },
         {
             "name": "marc-mabe/php-enum",
