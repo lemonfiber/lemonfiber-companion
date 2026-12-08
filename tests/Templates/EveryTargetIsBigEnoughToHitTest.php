@@ -256,3 +256,148 @@ it('reads a drawn target too narrow or too short as one a finger cannot hit, and
     'across its parent' => [['width' => 'fill', 'min_height' => 64], true],
     'a finger exactly' => [['width' => 48, 'min_height' => 48], true],
 ]);
+
+/** Where the package draws its iOS controls. */
+const IOS_CONTROLS_ARE_DRAWN_IN = 'vendor/nativephp/mobile-ui/resources/ios/';
+
+/** Where the package draws its Android controls. */
+const ANDROID_CONTROLS_ARE_DRAWN_IN = 'vendor/nativephp/mobile-ui/resources/android/';
+
+/** Where the package draws its iOS bars. */
+const IOS_BARS_ARE_DRAWN_IN = 'vendor/nativephp/mobile/resources/xcode/NativePHP/NativeRender/';
+
+/** Where the package draws its Android bars. */
+const ANDROID_BARS_ARE_DRAWN_IN = 'vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/';
+
+/**
+ * Every element a template draws that a finger operates, with each renderer that draws it on each platform.
+ *
+ * @var array<string, array{ios: list<array{string, string}>, android: list<array{string, string}>}>
+ */
+const EVERY_CONTROL = [
+    'button' => ['ios' => [[IOS_CONTROLS_ARE_DRAWN_IN, 'NativeUIButtonRenderer.swift']], 'android' => [[ANDROID_CONTROLS_ARE_DRAWN_IN, 'ButtonRenderer.kt']]],
+    'chip' => ['ios' => [[IOS_CONTROLS_ARE_DRAWN_IN, 'NativeUIChipRenderer.swift']], 'android' => [[ANDROID_CONTROLS_ARE_DRAWN_IN, 'ChipRenderer.kt']]],
+    'toggle' => ['ios' => [[IOS_CONTROLS_ARE_DRAWN_IN, 'NativeUIToggleRenderer.swift']], 'android' => [[ANDROID_CONTROLS_ARE_DRAWN_IN, 'ToggleRenderer.kt']]],
+    'list-item' => ['ios' => [[IOS_CONTROLS_ARE_DRAWN_IN, 'NativeUIListItemRenderer.swift']], 'android' => [[ANDROID_CONTROLS_ARE_DRAWN_IN, 'ListItemRenderer.kt']]],
+    'outlined-text-input' => ['ios' => [[IOS_CONTROLS_ARE_DRAWN_IN, 'NativeUIOutlinedTextInputRenderer.swift']], 'android' => [[ANDROID_CONTROLS_ARE_DRAWN_IN, 'OutlinedTextInputRenderer.kt']]],
+    'top-bar' => [
+        'ios' => [[IOS_BARS_ARE_DRAWN_IN, 'NativeRootStackRenderer.swift'], [IOS_BARS_ARE_DRAWN_IN, 'NativeRootTabsRenderer.swift'], [IOS_CONTROLS_ARE_DRAWN_IN, 'NativeUINavRenderers.swift']],
+        'android' => [[ANDROID_BARS_ARE_DRAWN_IN, 'NativeRootStackRenderer.kt'], [ANDROID_BARS_ARE_DRAWN_IN, 'NativeRootTabsRenderer.kt'], [ANDROID_CONTROLS_ARE_DRAWN_IN, 'NavRenderers.kt']],
+    ],
+    'bottom-nav-item' => ['ios' => [], 'android' => [[ANDROID_BARS_ARE_DRAWN_IN, 'NativeRootTabsRenderer.kt']]],
+    'lemonfiber-reorderable' => ['ios' => [['bridge/resources/ios/', 'ReorderableRenderer.swift']], 'android' => [['bridge/resources/android/', 'ReorderableRenderer.kt']]],
+];
+
+/** Each control a platform draws in its own bar, which no renderer here lays out, with what draws it. */
+const THE_PLATFORM_DRAWS = [
+    'bottom-nav-item' => ['ios' => 'the system tab bar a SwiftUI `TabView` draws'],
+];
+
+/** Every element whose target the markup states, which the rule above reads. */
+const THE_MARKUP_STATES_ITS_TARGET = [OPERATED_BY_A_FINGER];
+
+/** Every element moved by a gesture across all it holds, a sheet pulled down or a list pulled to refresh, rather than tapped. */
+const MOVED_ACROSS_WHAT_IT_HOLDS = ['bottom-sheet', 'refreshable'];
+
+/** Every element a template draws that takes no touch of its own. */
+const TAKES_NO_TOUCH = ['activity-indicator', 'bottom-nav', 'column', 'divider', 'icon', 'image', 'list', 'progress-bar', 'rect', 'row', 'scroll-view', 'stack', 'text', 'top-bar-title'];
+
+/**
+ * Every element the templates draw, by the name it is written as.
+ *
+ * @return list<string>
+ */
+function everyElementTheTemplatesDraw(): array
+{
+    $drawn = [];
+
+    foreach (Template::all() as $template) {
+        preg_match_all('/<native:([a-z][a-z-]*)/', $template->composedSource(), $found);
+        $drawn = [...$drawn, ...$found[1]];
+    }
+
+    $drawn = array_values(array_unique($drawn));
+    sort($drawn);
+
+    return $drawn;
+}
+
+/** Whether a renderer's source grows a target to its platform's minimum, in code rather than in a comment. */
+function growsItsTarget(string $source): bool
+{
+    return preg_match('/^(?!\s*(?:\/\/|\*|\/\*))[^\n]*\.nuiMinTapTarget\(\)/m', $source) === 1;
+}
+
+it('names every element a template draws as a control, a target the markup states, a gesture across what it holds or nothing a finger operates', function (): void {
+    $classes = [array_keys(EVERY_CONTROL), THE_MARKUP_STATES_ITS_TARGET, MOVED_ACROSS_WHAT_IT_HOLDS, TAKES_NO_TOUCH];
+    $named = array_merge(...$classes);
+    $drawn = everyElementTheTemplatesDraw();
+
+    expect($drawn)->toContain('button', 'pressable', 'text')
+        ->and(array_values(array_diff($drawn, $named)))->toBe([], 'a template draws an element this rule does not name: say whether a finger operates it and, if so, which renderers draw it')
+        ->and(array_values(array_diff($named, $drawn)))->toBe([], 'this rule names an element no template draws any more: take it out')
+        ->and(count($named))->toBe(count(array_unique($named)), 'an element is named twice');
+});
+
+it('grows the target of every control in each renderer that draws it, on both platforms', function (): void {
+    $small = [];
+    $read = 0;
+
+    foreach (EVERY_CONTROL as $control => $platforms) {
+        foreach ($platforms as $platform => $renderers) {
+            if ($renderers === [] && ! array_key_exists($platform, THE_PLATFORM_DRAWS[$control] ?? [])) {
+                $small[] = sprintf('%s on %s: no renderer named', $control, $platform);
+            }
+
+            foreach ($renderers as [$where, $file]) {
+                $read++;
+                $renderer = sprintf('%s%s', $where, $file);
+                $source = file_get_contents(base_path($renderer));
+
+                if (! is_string($source) || ! growsItsTarget($source)) {
+                    $small[] = sprintf('%s on %s: %s', $control, $platform, $renderer);
+                }
+            }
+        }
+    }
+
+    expect($read)->toBeGreaterThan(15, 'the renderers were not read, so this rule read nothing')
+        ->and($small)->toBe([], sprintf(
+            "These controls are drawn by a renderer that does not grow their target:\n  %s\n\n"
+            . 'Apply `.nuiMinTapTarget()` on the node that takes the press, through a patch in `scripts/patch_nativephp/`. '
+            . "It enlarges the target around what is drawn rather than making the words bigger.\n",
+            implode("\n  ", $small),
+        ));
+});
+
+it('declares each platform\'s minimum once, at the size the platform states', function (string $declaredIn, string $declaration, int $states, string $grows): void {
+    $source = (string) file_get_contents(base_path($declaredIn));
+
+    expect(preg_match_all($declaration, $source, $found))->toBe(1)
+        ->and((int) $found[1][0])->toBe($states)
+        ->and($source)->toContain($grows);
+})->with([
+    'iOS' => [
+        sprintf('%sNativeUITheme.swift', IOS_CONTROLS_ARE_DRAWN_IN),
+        '/static let points: CGFloat = (\d+)\b/',
+        TheSmallestTarget::ON_IOS,
+        'frame(minWidth: NativeUITarget.points, minHeight: NativeUITarget.points)',
+    ],
+    'Android' => [
+        sprintf('%sNodeModifiers.kt', ANDROID_BARS_ARE_DRAWN_IN),
+        '/val NUI_MIN_TAP_TARGET: Dp = (\d+)\.dp/',
+        TheSmallestTarget::ON_ANDROID,
+        'fun Modifier.nuiMinTapTarget(): Modifier = this.sizeIn(minWidth = NUI_MIN_TAP_TARGET, minHeight = NUI_MIN_TAP_TARGET)',
+    ],
+]);
+
+it('reads a renderer as growing its target only where it applies the growth in code', function (string $source, bool $grows): void {
+    expect(growsItsTarget($source))->toBe($grows);
+})->with([
+    'applied to a view' => ["Toggle(label, isOn: \$isOn)\n    .nuiMinTapTarget()\n", true],
+    'applied to a modifier' => ['val rowModifier = modifier.nuiMinTapTarget().nuiA11y(label, hint)', true],
+    'only declared' => ["func nuiMinTapTarget() -> some View {\n    frame(minWidth: 44)\n}", false],
+    'only said in a comment' => ["// Deliberately NOT `.nuiMinTapTarget()` here.\nText(label)", false],
+    'only said in a doc comment' => ["/**\n * Grows it with .nuiMinTapTarget() elsewhere.\n */\nText(label)", false],
+    'not applied at all' => ['Button(action: action) { content }', false],
+]);

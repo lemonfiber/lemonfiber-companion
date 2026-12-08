@@ -1,7 +1,7 @@
 What a package patched by an earlier build carries where
-21-a-tab-carries-its-name.patch makes a tab one control: the tab named by a
-semantics modifier beside its selectable, with the selection's own click, or
-said as a tab with semantics of its own written out in place.
+21-a-tab-carries-its-name.patch makes a tab one control: the imports of a tab
+named by a semantics modifier beside its selectable, and a tab said as a
+control whose target is not grown to the smallest one a finger can hit.
 
 --- a/vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootTabsRenderer.kt
 +++ b/vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootTabsRenderer.kt
@@ -14,7 +14,7 @@ said as a tab with semantics of its own written out in place.
 +import androidx.compose.ui.semantics.onClick
 +import androidx.compose.ui.semantics.role
 +import androidx.compose.ui.semantics.selected
-@@ -341,36 +341,35 @@
+@@ -341,35 +341,35 @@
                          val tabTapped: () -> Unit = {
                                  // Local selection updates instantly so
                                  // the ripple / selection indicator
@@ -42,17 +42,12 @@ said as a tab with semantics of its own written out in place.
                                  }
                          }
                          NavigationBarItem(
--                            modifier = Modifier.clearAndSetSemantics {
--                                contentDescription = tab.props.getString("badge_label", "").ifEmpty { label }
--                                role = Role.Tab
--                                selected = actualIdx == selection
--                                onClick { tabTapped(); true }
--                            },
-+                            modifier = Modifier.saidAsAControl(
-+                                tab.props.getString("badge_label", "").ifEmpty { label },
-+                                Role.Tab,
-+                                state = { selected = actualIdx == selection },
-+                            ) { tabTapped() },
+-                            modifier = Modifier.saidAsAControl(
++                            modifier = Modifier.nuiMinTapTarget().saidAsAControl(
+                                 tab.props.getString("badge_label", "").ifEmpty { label },
+                                 Role.Tab,
+                                 state = { selected = actualIdx == selection },
+                             ) { tabTapped() },
                              selected = actualIdx == selection,
                              onClick = tabTapped,
                              icon = {

@@ -57,7 +57,7 @@ it is said again: the count drawn in the badge is a number to the eye.
 -                            },
 +                        }
 +                        NavigationBarItem(
-+                            modifier = Modifier.saidAsAControl(
++                            modifier = Modifier.nuiMinTapTarget().saidAsAControl(
 +                                tab.props.getString("badge_label", "").ifEmpty { label },
 +                                Role.Tab,
 +                                state = { selected = actualIdx == selection },

@@ -1,0 +1,39 @@
+What a package patched by an earlier build carries where
+47-the-bars-buttons-are-one-control-and-the-screen-is-none.patch makes the bars' back buttons one control each, before their targets were grown to the smallest one a finger can hit.
+
+--- a/vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootStackRenderer.kt
++++ b/vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootStackRenderer.kt
+@@ -1,13 +1,13 @@
+                 } else {
+                     NativeElementBridge.sendSystemBackEvent()
+                 }
+             }
+-            IconButton(onClick = goBack, modifier = Modifier.saidAsAControl("Back", Role.Button, onPress = goBack)) {
++            IconButton(onClick = goBack, modifier = Modifier.nuiMinTapTarget().saidAsAControl("Back", Role.Button, onPress = goBack)) {
+                 // Font glyphs don't auto-mirror like AutoMirrored ImageVectors; flip for RTL.
+                 val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+                 MaterialIcon(
+                     name = "arrow_back",
+                     contentDescription = null,
+                     modifier = if (rtl) Modifier.scale(scaleX = -1f, scaleY = 1f) else Modifier
+                 )
+             }
+--- a/vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootTabsRenderer.kt
++++ b/vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootTabsRenderer.kt
+@@ -1,15 +1,15 @@
+                     },
+                     navigationIcon = {
+                         if (navBack) {
+                             IconButton(
+                                 onClick = { NativeElementBridge.sendSystemBackEvent() },
+-                                modifier = Modifier.saidAsAControl("Back", Role.Button) { NativeElementBridge.sendSystemBackEvent() },
++                                modifier = Modifier.nuiMinTapTarget().saidAsAControl("Back", Role.Button) { NativeElementBridge.sendSystemBackEvent() },
+                             ) {
+                                 // Font glyphs don't auto-mirror like AutoMirrored ImageVectors; flip for RTL.
+                                 val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+                                 MaterialIcon(
+                                     name = "arrow_back",
+                                     contentDescription = null,
+                                     modifier = if (rtl) Modifier.scale(scaleX = -1f, scaleY = 1f) else Modifier
+                                 )
+                             }

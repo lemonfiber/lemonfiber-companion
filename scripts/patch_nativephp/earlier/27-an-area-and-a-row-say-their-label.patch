@@ -10,3 +10,8 @@ element: the label said through `nuiA11y`.
      fun Render(node: NativeUINode, given: Modifier) {
 -        val modifier = given.nuiA11y(node.props.getString("a11y_label"), node.props.getString("a11y_hint"))
 +        val modifier = given.nuiSaidAsOne(node.props.getString("a11y_label"), node.props.getString("a11y_hint"))
+--- a/vendor/nativephp/mobile-ui/resources/android/ListItemRenderer.kt
++++ b/vendor/nativephp/mobile-ui/resources/android/ListItemRenderer.kt
+@@ -1,1 +1,1 @@
+-            modifier = clickModifier.nuiA11y(p.getString("a11y_label"), p.getString("a11y_hint")),
++            modifier = clickModifier.nuiMinTapTarget().nuiA11y(p.getString("a11y_label"), p.getString("a11y_hint")),

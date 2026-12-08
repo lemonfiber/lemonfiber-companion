@@ -60,6 +60,7 @@ struct ReorderableRenderer: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
         .frame(minHeight: Self.row)
+        .nuiMinTapTarget()
         .background(isLifted ? theme.surfaceVariant : theme.surface)
         .background(
             GeometryReader { measured in

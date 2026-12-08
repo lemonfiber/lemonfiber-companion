@@ -16,4 +16,4 @@ the helper 26-a-labelled-area-is-one-element.patch adds.
 +++ b/vendor/nativephp/mobile-ui/resources/android/ListItemRenderer.kt
 @@ -123 +123 @@
 -            modifier = clickModifier,
-+            modifier = clickModifier.nuiA11y(p.getString("a11y_label"), p.getString("a11y_hint")),
++            modifier = clickModifier.nuiMinTapTarget().nuiA11y(p.getString("a11y_label"), p.getString("a11y_hint")),

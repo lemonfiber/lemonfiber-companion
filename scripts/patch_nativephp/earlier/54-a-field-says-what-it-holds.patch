@@ -1,0 +1,10 @@
+What a package patched by an earlier build carries where
+54-a-field-says-what-it-holds.patch says what a field holds, before its target was grown to the smallest one a finger can hit.
+
+--- a/vendor/nativephp/mobile-ui/resources/android/OutlinedTextInputRenderer.kt
++++ b/vendor/nativephp/mobile-ui/resources/android/OutlinedTextInputRenderer.kt
+@@ -1,3 +1,3 @@
+             // layout mode) still wins since it comes later in the chain.
+-            modifier = Modifier.fillMaxWidth().then(modifier).nuiA11y(props.a11yLabel, props.a11yHint).nuiContentType(props.contentType)
++            modifier = Modifier.fillMaxWidth().then(modifier).nuiMinTapTarget().nuiA11y(props.a11yLabel, props.a11yHint).nuiContentType(props.contentType)
+                 .nuiAutofocus(props.autofocus),

@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.nativephp.mobile.ui.nativerender.NativeUIBridge
 import com.nativephp.mobile.ui.nativerender.NativeUINode
+import com.nativephp.mobile.ui.nativerender.nuiMinTapTarget
 import com.nativephp.plugins.native_ui.NativeUITheme
 import com.nativephp.plugins.native_ui.ui.nuiDefaultFontFamily
 
@@ -98,6 +99,7 @@ public object ReorderableRenderer {
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = ROW)
+                            .nuiMinTapTarget()
                             .onSizeChanged { heights[row] = it.height.toFloat() }
                             .zIndex(if (isLifted) 1f else 0f)
                             .graphicsLayer { translationY = if (isLifted) offset else 0f }

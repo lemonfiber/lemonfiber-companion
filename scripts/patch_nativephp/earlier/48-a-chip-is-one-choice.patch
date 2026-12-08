@@ -1,0 +1,36 @@
+What a package patched by an earlier build carries where
+48-a-chip-is-one-choice.patch makes a chip one choice, before its target was grown to the smallest one a finger can hit.
+
+--- a/vendor/nativephp/mobile-ui/resources/android/ChipRenderer.kt
++++ b/vendor/nativephp/mobile-ui/resources/android/ChipRenderer.kt
+@@ -1,18 +1,18 @@
+                         NativeUIBridge.sendToggleChangeEvent(onChangeCb, node.id, new)
+                     }
+                 }
+         }
+-        val chipModifier = modifier.saidAsAControl(
++        val chipModifier = modifier.nuiMinTapTarget().saidAsAControl(
+             listOf(a11yLabel.ifEmpty { label }, a11yHint).filter { it.isNotEmpty() }.joinToString(". "),
+             Role.RadioButton,
+             pressable = !disabled,
+             state = { selected = isSelected },
+             onPress = chosen,
+         )
+ 
+         FilterChip(
+             selected = isSelected,
+             onClick = chosen,
+             label = { Text(label, fontFamily = nuiDefaultFontFamily()) },
+             modifier = chipModifier,
+             enabled = !disabled,
+@@ -1,9 +1,10 @@
+ import com.nativephp.mobile.ui.MaterialIcon
+ import com.nativephp.mobile.ui.nativerender.NativeUIBridge
+ import com.nativephp.mobile.ui.nativerender.NativeUINode
++import com.nativephp.mobile.ui.nativerender.nuiMinTapTarget
+ import com.nativephp.mobile.ui.nativerender.saidAsAControl
+ import androidx.compose.ui.semantics.Role
+ import androidx.compose.ui.semantics.selected
+ import com.nativephp.plugins.native_ui.NativeUITheme
+ 
+ /**
