@@ -370,7 +370,7 @@ it('grows the target of every control in each renderer that draws it, on both pl
         ));
 });
 
-it('declares each platform\'s minimum once, at the size the platform states', function (string $declaredIn, string $declaration, int $states, string $grows): void {
+it('declares the minimum of each platform once, at the size the platform states', function (string $declaredIn, string $declaration, int $states, string $grows): void {
     $source = (string) file_get_contents(base_path($declaredIn));
 
     expect(preg_match_all($declaration, $source, $found))->toBe(1)
