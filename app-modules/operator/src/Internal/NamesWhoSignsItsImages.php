@@ -141,17 +141,21 @@ trait NamesWhoSignsItsImages
             return;
         }
 
-        if (! $subject instanceof APlugin) {
-            return;
+        if ($subject instanceof APlugin) {
+            $this->rehearseUpdating($subject, $signers);
         }
+    }
 
+    /** Ask what updating this plugin, with these keys, would do. */
+    private function rehearseUpdating(APlugin $plugin, TheSigners $signers): void
+    {
         $this->letGoOfTheRehearsal();
         $this->act = ExtendingIt::Update;
-        $this->subject = $subject;
+        $this->subject = $plugin;
         $this->signers = $signers;
 
         $this->reported($this->putTheAct(
-            fn(Stack $stack, Session $session): HowExtendingItIsGoing => $this->extending->rehearseUpdating($stack, $session, $subject, $signers),
+            fn(Stack $stack, Session $session): HowExtendingItIsGoing => $this->extending->rehearseUpdating($stack, $session, $plugin, $signers),
         ), PluginActFollowed::TheAct);
     }
 }

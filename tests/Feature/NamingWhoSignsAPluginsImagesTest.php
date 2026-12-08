@@ -176,3 +176,25 @@ it('says a plugin\'s record names no images where it names none', function (): v
     expect(WhatTheDeviceWouldDraw::by($screen)->said())->toContain(aSigningLine('plugins.images'), aSigningLine('plugins.images_none'))
         ->and(WhatTheDeviceWouldDraw::by(theSigningScreen(AStackThatExtendsItself::listing(APluginsImagesAsTheyArrive::theListing())))->said())->not->toContain(aSigningLine('plugins.images_none'));
 });
+
+it('asks nothing again while a rehearsal is still followed', function (): void {
+    $extending = AStackThatExtendsItself::listing(APluginAsItArrives::theListing(), HowExtendingItIsGoing::underway(Job::named('j-1')));
+    $screen = theSigningScreen($extending);
+    $screen->installOne();
+    $screen->source = 'tdarr';
+    $screen->rehearse();
+    $screen->rehearse();
+
+    expect($extending->asked())->toBe(['rehearse:tdarr']);
+});
+
+it('takes back no key for an update of a plugin the catalogue signed', function (): void {
+    $extending = AStackThatExtendsItself::listing(APluginAsItArrives::theListing(), ...rehearsedEachTime(APluginAsItArrives::theUpdateReading(), 1));
+    $screen = theSigningScreen($extending);
+    $screen->answer();
+    $screen->actOnTheRow('update', 0);
+    $screen->whileItRuns();
+    $screen->forgetTheKey(0);
+
+    expect($extending->asked())->toBe(['list', 'rehearse update:tdarr:tdarr', 'after:j-1']);
+});
