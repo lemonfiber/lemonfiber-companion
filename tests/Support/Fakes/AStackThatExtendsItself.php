@@ -26,10 +26,13 @@ use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\ThePluginCatalogue;
 use Modules\Kernel\Api\ThePlugins;
+use Modules\Kernel\Api\TheSigners;
 use Modules\Kernel\Api\WhatWasFoundOfThePluginCatalogue;
 use Modules\Kernel\Api\WhatWasFoundOfThePlugins;
 
 use function sprintf;
+
+use Tests\Support\TheWordCarriedOut;
 
 /**
  * A stack that lists the plugins a test gave it, answers each act with the next answer in line, and remembers what it was asked.
@@ -103,28 +106,28 @@ final class AStackThatExtendsItself implements ExtendingTheStack
 
     public function rehearseInstalling(Stack $stack, Session $session, APluginSource $source): HowExtendingItIsGoing
     {
-        $this->asked[] = sprintf('rehearse:%s', $source->said());
+        $this->asked[] = sprintf('rehearse:%s%s', $source->said(), $this->keys($source->signers()));
 
         return $this->next();
     }
 
     public function install(Stack $stack, Session $session, APluginInstallAgreed $agreed): HowExtendingItIsGoing
     {
-        $this->asked[] = sprintf('install:%s:%s:%s', $agreed->source()->said(), $agreed->agreement(), $this->joined($agreed->approved()));
+        $this->asked[] = sprintf('install:%s:%s:%s%s', $agreed->source()->said(), $agreed->agreement(), $this->joined($agreed->approved()), $this->keys($agreed->source()->signers()));
 
         return $this->next();
     }
 
-    public function rehearseUpdating(Stack $stack, Session $session, APlugin $plugin): HowExtendingItIsGoing
+    public function rehearseUpdating(Stack $stack, Session $session, APlugin $plugin, TheSigners $signers): HowExtendingItIsGoing
     {
-        $this->asked[] = sprintf('rehearse update:%s:%s', $plugin->id(), $plugin->vouched()->source());
+        $this->asked[] = sprintf('rehearse update:%s:%s%s', $plugin->id(), $plugin->vouched()->source(), $this->keys($signers));
 
         return $this->next();
     }
 
     public function update(Stack $stack, Session $session, APluginUpdateAgreed $agreed): HowExtendingItIsGoing
     {
-        $this->asked[] = sprintf('update:%s:%s:%s:%s', $agreed->plugin(), $agreed->source()->said(), $agreed->agreement(), $this->joined($agreed->approved()));
+        $this->asked[] = sprintf('update:%s:%s:%s:%s%s', $agreed->plugin(), $agreed->source()->said(), $agreed->agreement(), $this->joined($agreed->approved()), $this->keys($agreed->source()->signers()));
 
         return $this->next();
     }
@@ -194,5 +197,20 @@ final class AStackThatExtendsItself implements ExtendingTheStack
     private function next(): HowExtendingItIsGoing
     {
         return array_shift($this->answers) ?? HowExtendingItIsGoing::noOutcome();
+    }
+
+    /** The keys named, as ` signed by` each, or nothing where none is. */
+    private function keys(TheSigners $signers): string
+    {
+        $named = '';
+
+        foreach ($signers as $signer) {
+            $named .= sprintf(' signed by %s', $signer->either(
+                key: static fn(string $pem): TheWordCarriedOut => new TheWordCarriedOut($pem),
+                identity: static fn(string $issuer, string $subject): TheWordCarriedOut => new TheWordCarriedOut(sprintf('%s as %s', $subject, $issuer)),
+            )->said);
+        }
+
+        return $named;
     }
 }

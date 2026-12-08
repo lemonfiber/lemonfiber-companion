@@ -144,6 +144,7 @@ use Modules\Kernel\Api\TheServicesSettings;
 use Modules\Kernel\Api\TheServicesWaiting;
 use Modules\Kernel\Api\TheSettingAsChanged;
 use Modules\Kernel\Api\TheSettingsRead;
+use Modules\Kernel\Api\TheSigners;
 use Modules\Kernel\Api\TheStackEdits;
 use Modules\Kernel\Api\TheUpgrade;
 use Modules\Kernel\Api\ThisDevice;
@@ -399,9 +400,9 @@ final readonly class EveryAdapterCallThatReads
             'Extenders::install' => static fn(): object
                 => new Extenders($clients, $entropy)->install($stack, $session, APluginInstallAgreed::after(APluginAsItArrives::theReading(), APluginSource::typed('tdarr'), PluginLines::none())),
             'Extenders::rehearseUpdating' => static fn(): object
-                => new Extenders($clients, $entropy)->rehearseUpdating($stack, $session, APluginAsItArrives::held()),
+                => new Extenders($clients, $entropy)->rehearseUpdating($stack, $session, APluginAsItArrives::held(), TheSigners::of()),
             'Extenders::update' => static fn(): object
-                => new Extenders($clients, $entropy)->update($stack, $session, APluginUpdateAgreed::after(APluginAsItArrives::theUpdateReading(), APluginAsItArrives::held(), PluginLines::none())),
+                => new Extenders($clients, $entropy)->update($stack, $session, APluginUpdateAgreed::after(APluginAsItArrives::theUpdateReading(), APluginAsItArrives::held(), PluginLines::none(), TheSigners::of())),
             'Extenders::rehearseRemoving' => static fn(): object
                 => new Extenders($clients, $entropy)->rehearseRemoving($stack, $session, APluginAsItArrives::held()),
             'Extenders::remove' => static fn(): object

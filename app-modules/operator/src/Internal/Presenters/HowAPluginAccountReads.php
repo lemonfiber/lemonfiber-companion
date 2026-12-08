@@ -17,10 +17,12 @@ use Modules\Kernel\Api\ARecipe;
 use Modules\Kernel\Api\ARecipeRun;
 use Modules\Kernel\Api\ARunPutBack;
 use Modules\Kernel\Api\AShapeTaken;
+use Modules\Kernel\Api\HowAnImageIsVouchedFor;
 use Modules\Kernel\Api\HowItsSourceStands;
 use Modules\Kernel\Api\PluginLines;
 use Modules\Kernel\Api\TheAnswersOutOfContract;
 use Modules\Kernel\Api\TheGrantsAsked;
+use Modules\Kernel\Api\TheImagesVouchedFor;
 use Modules\Kernel\Api\TheProofs;
 use Modules\Kernel\Api\TheShapesTaken;
 use Modules\Kernel\Api\TheUpstreamsWritten;
@@ -31,6 +33,7 @@ use Modules\Operator\Internal\ViewModels\AChangeAndWhyAsShown;
 use Modules\Operator\Internal\ViewModels\AContestAsShown;
 use Modules\Operator\Internal\ViewModels\AGrantAskedAsShown;
 use Modules\Operator\Internal\ViewModels\AnAnswerOutOfContractAsShown;
+use Modules\Operator\Internal\ViewModels\AnImageAsShown;
 use Modules\Operator\Internal\ViewModels\AnUpstreamWrittenAsShown;
 use Modules\Operator\Internal\ViewModels\APluginAsShown;
 use Modules\Operator\Internal\ViewModels\APluginChangeAsShown;
@@ -90,6 +93,7 @@ final readonly class HowAPluginAccountReads
             recipes: $recipes,
             updatable: $plugin->canBeUpdated(),
             outOfContract: $this->outOfContract($outOfContract),
+            images: $this->images($plugin->images()),
         );
     }
 
@@ -296,6 +300,32 @@ final readonly class HowAPluginAccountReads
 
         foreach ($left as $taken) {
             $shown[] = $this->shape($taken, null);
+        }
+
+        return $shown;
+    }
+
+    /**
+     * Each image a plugin pins, with what vouched for it in the stack's words.
+     *
+     * @return list<AnImageAsShown>
+     */
+    private function images(TheImagesVouchedFor $images): array
+    {
+        $shown = [];
+
+        foreach ($images as $image) {
+            $shown[] = new AnImageAsShown(
+                service: $image->service()->named(),
+                image: $image->image(),
+                digest: $image->digest()->said(),
+                said: match ($image->standing()) {
+                    HowAnImageIsVouchedFor::Signed => 'plugins.image_signed',
+                    HowAnImageIsVouchedFor::Unproven => 'plugins.image_unproven',
+                    HowAnImageIsVouchedFor::Refused => 'plugins.image_refused',
+                },
+                because: $image->said(),
+            );
         }
 
         return $shown;

@@ -29,6 +29,13 @@
     @else
         <x-operator::note>{{ __('plugins.unsigned') }}</x-operator::note>
     @endif
+    <x-design::strong>{{ __('plugins.images') }}</x-design::strong>
+    @forelse ($plugin->images as $image)
+        <x-design::body>{{ __('plugins.image', ['service' => $image->service, 'image' => $image->image, 'digest' => $image->digest]) }}</x-design::body>
+        <x-operator::note>{{ __($image->said, ['because' => $image->because]) }}</x-operator::note>
+    @empty
+        <x-operator::note>{{ __('plugins.images_none') }}</x-operator::note>
+    @endforelse
     @if ($plugin->upstream !== '')
         <x-operator::note>{{ __('plugins.upstream', ['upstream' => $plugin->upstream]) }}</x-operator::note>
     @endif

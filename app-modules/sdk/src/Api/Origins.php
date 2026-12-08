@@ -138,7 +138,7 @@ final readonly class Origins
         $origin = WhereItComesFrom::declared(
             ServiceId::called(self::text($row, WireField::Id, $position)),
             self::text($row, WireField::Name, $position),
-            self::text($row, ProvenanceField::Image, $position),
+            self::text($row, WireField::Image, $position),
             self::text($row, ProvenanceField::Pinned, $position),
             self::text($row, WireField::Upstream, $position),
             self::text($row, WireField::License, $position),
@@ -147,11 +147,11 @@ final readonly class Origins
         // Absent and null mean the same here: the stack pins this image by tag
         // alone. A digest that is there and blank is refused, for `text()`'s
         // reason.
-        if (! array_key_exists(ProvenanceField::Digest->value, $row) || $row[ProvenanceField::Digest->value] === null) {
+        if (! array_key_exists(WireField::Digest->value, $row) || $row[WireField::Digest->value] === null) {
             return $origin;
         }
 
-        return $origin->pinnedAt(ImageDigest::of(self::text($row, ProvenanceField::Digest, $position)));
+        return $origin->pinnedAt(ImageDigest::of(self::text($row, WireField::Digest, $position)));
     }
 
     /**

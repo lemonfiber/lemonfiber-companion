@@ -31,6 +31,7 @@ use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\StackId;
 use Modules\Kernel\Api\StackName;
 use Modules\Kernel\Api\ThePlugins;
+use Modules\Kernel\Api\TheSigners;
 use Modules\Kernel\Api\WhatARecipeRunDid;
 use Modules\Kernel\Api\WhatTheRefusalNamed;
 use Modules\Kernel\Api\WhatWasFoundOfThePlugins;
@@ -320,7 +321,7 @@ function aTdarrThatCanBeUpdated(): APlugin
 /** The yes to the update's reading, the one value approved. */
 function aYesToUpdatingTdarr(): APluginUpdateAgreed
 {
-    return APluginUpdateAgreed::after(APluginAsItArrives::theUpdateReading(), aTdarrThatCanBeUpdated(), PluginLines::under('approved', APluginAsItArrives::APPROVAL));
+    return APluginUpdateAgreed::after(APluginAsItArrives::theUpdateReading(), aTdarrThatCanBeUpdated(), PluginLines::under('approved', APluginAsItArrives::APPROVAL), TheSigners::of());
 }
 
 /** The handle the stack answers an install with. */
@@ -441,7 +442,7 @@ it('rehearses an update, and follows it to the reading of the install it carries
     foreach (everyWayOfExtendingIt(APluginAsItArrives::theUpdateReading(), aPluginJob(), $read) as $which => $make) {
         $extending = $make();
 
-        expect(everythingExtendingItSays($extending->rehearseUpdating(aStackToExtend(), theSessionPluginsAreAskedOn(), aTdarrThatCanBeUpdated())))->toBe('underway j-1', $which)
+        expect(everythingExtendingItSays($extending->rehearseUpdating(aStackToExtend(), theSessionPluginsAreAskedOn(), aTdarrThatCanBeUpdated(), TheSigners::of())))->toBe('underway j-1', $which)
             ->and(everythingExtendingItSays($extending->whatBecameOf(aStackToExtend(), theSessionPluginsAreAskedOn(), Job::named('j-1'))))->toEndWith(implode("\n", [
                 sprintf('agreement %s', APluginAsItArrives::AGREEMENT),
                 'update tdarr 2.1.0>2.2.0 interrupts tdarr',
@@ -534,7 +535,7 @@ it('asks an update with the plugin and the source it came from, and a removal wi
     ]);
 
     $extending = new Extenders(new PinnedClients(), SequencedEntropy::counting());
-    $extending->rehearseUpdating(aStackToExtend(), theSessionPluginsAreAskedOn(), aTdarrThatCanBeUpdated());
+    $extending->rehearseUpdating(aStackToExtend(), theSessionPluginsAreAskedOn(), aTdarrThatCanBeUpdated(), TheSigners::of());
     $extending->update(aStackToExtend(), theSessionPluginsAreAskedOn(), aYesToUpdatingTdarr());
     $extending->rehearseRemoving(aStackToExtend(), theSessionPluginsAreAskedOn(), aTdarrThatCanBeUpdated());
     $extending->remove(aStackToExtend(), theSessionPluginsAreAskedOn(), APluginRemovalAgreed::after(APluginAsItArrives::theRemovalReading(), aTdarrThatCanBeUpdated()));

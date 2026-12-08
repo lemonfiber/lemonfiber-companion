@@ -10,20 +10,21 @@ namespace Modules\Kernel\Api;
  * Two agreements, as for an install ({@see APluginInstallAgreed}): the yes
  * quotes the reading's name, and each value the new version's recipes would
  * carry elsewhere is approved as itself. The source is the one the plugin was
- * installed from, as its record names it.
+ * installed from, as its record names it, with
+ * the keys the operator named for its images where the catalogue did not sign it.
  */
 final readonly class APluginUpdateAgreed
 {
     private function __construct(private string $plugin, private APluginSource $source, private string $agreement, private PluginLines $approved) {}
 
-    /** Agreed against that reading of updating this plugin; anything else is refused. */
-    public static function after(ThePlugins $reading, APlugin $plugin, PluginLines $approved): self
+    /** Agreed against that reading of updating this plugin, with the keys it was read with; anything else is refused, and so are keys for a plugin the catalogue signed. */
+    public static function after(ThePlugins $reading, APlugin $plugin, PluginLines $approved, TheSigners $signers): self
     {
         if (! $reading->readsAnUpdateOf($plugin) || $reading->agreement() === '') {
             throw APluginActWasNotRehearsed::before(ExtendingIt::Update);
         }
 
-        return new self($plugin->id(), APluginSource::typed($plugin->vouched()->source()), $reading->agreement(), $approved->alsoIn($reading->approvals()));
+        return new self($plugin->id(), APluginSource::toUpdate($plugin)->signedBy($signers), $reading->agreement(), $approved->alsoIn($reading->approvals()));
     }
 
     /** The plugin, by its id. */

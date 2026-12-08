@@ -983,4 +983,10 @@ enum WireField: string implements NamesAWireField
 
     /** Languages: those a subtitle finder wants or an item misses, or the household's subtitle languages by name. */
     case Languages = 'languages';
+
+    /** The image a service runs, without a version. */
+    case Image = 'image';
+
+    /** The digest an image is pinned to. */
+    case Digest = 'digest';
 }

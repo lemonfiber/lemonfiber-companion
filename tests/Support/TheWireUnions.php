@@ -24,6 +24,7 @@ use Modules\Kernel\Api\Conclusion;
 use Modules\Kernel\Api\Cost;
 use Modules\Kernel\Api\HowAFetchWent;
 use Modules\Kernel\Api\HowAMonitorStands;
+use Modules\Kernel\Api\HowAnImageIsVouchedFor;
 use Modules\Kernel\Api\HowAProviderStands;
 use Modules\Kernel\Api\HowAScoreStands;
 use Modules\Kernel\Api\HowAServiceRuns;
@@ -198,6 +199,7 @@ final readonly class TheWireUnions
         HowTheHouseholdAsks::class => 'policy',
         WhereTheRoomStands::class => 'level',
         WhatAVolumeHolds::class => 'role',
+        HowAnImageIsVouchedFor::class => 'provenance',
         WhatGettingItBackCosts::class => 'reclaim',
         HowLemonfiberWasInstalled::class => 'installed',
         HowSureTheTraceIs::class => 'confidence',

@@ -41,10 +41,12 @@ use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\TheAppsSettings;
 use Modules\Kernel\Api\ThePlugins;
 use Modules\Kernel\Api\TheShapesTaken;
+use Modules\Kernel\Api\TheSigners;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\WhyTheWorkEnded;
 use Modules\Operator\Internal\AwaitsAnOutcome;
 use Modules\Operator\Internal\ChoosesFromTheCatalogue;
+use Modules\Operator\Internal\NamesWhoSignsItsImages;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\PluginActFollowed;
 use Modules\Operator\Internal\Presenters\HowExtendingItReads;
@@ -104,6 +106,7 @@ final class WhatExtendsThisStack extends NativeComponent implements AwaitsAnOutc
     use LetsGoOfARefusedSession;
     use DrawsItsTemplateAFrameAtATime;
     use ReadsACode;
+    use NamesWhoSignsItsImages;
     use ChoosesFromTheCatalogue, FindsItsWayAround {
         ChoosesFromTheCatalogue::letGoOfWhatElseItHears insteadof FindsItsWayAround;
     }
@@ -183,18 +186,9 @@ final class WhatExtendsThisStack extends NativeComponent implements AwaitsAnOutc
     /** Ask what installing from the typed source would do. A blank source asks nothing. */
     public function rehearse(): void
     {
-        if ($this->awaitsAnOutcome(PluginActFollowed::TheAct) || trim($this->source) === '') {
-            return;
+        if (trim($this->source) !== '') {
+            $this->rehearseInstallingFrom(APluginSource::typed($this->source));
         }
-
-        $source = APluginSource::typed($this->source);
-        $this->letGoOfTheRehearsal();
-        $this->act = ExtendingIt::Install;
-        $this->subject = $source;
-
-        $this->reported($this->putTheAct(
-            fn(Stack $stack, Session $session): HowExtendingItIsGoing => $this->extending->rehearseInstalling($stack, $session, $source),
-        ), PluginActFollowed::TheAct);
     }
 
     /**
@@ -355,7 +349,7 @@ final class WhatExtendsThisStack extends NativeComponent implements AwaitsAnOutc
 
         $agreed = match (true) {
             $subject instanceof APluginSource => APluginInstallAgreed::after($rehearsal, $subject, $approved),
-            $act === ExtendingIt::Update => APluginUpdateAgreed::after($rehearsal, $subject, $approved),
+            $act === ExtendingIt::Update => APluginUpdateAgreed::after($rehearsal, $subject, $approved, $this->keysNamed()),
             $act === ExtendingIt::Prove => APluginProofAgreed::after($rehearsal, $subject),
             $act === ExtendingIt::Run && $recipe instanceof ARecipe => ARecipeRunAgreed::after($rehearsal, $subject, $recipe, $approved),
             default => APluginRemovalAgreed::after($rehearsal, $subject),
@@ -400,7 +394,7 @@ final class WhatExtendsThisStack extends NativeComponent implements AwaitsAnOutc
         $this->recipe = $running;
         $this->reported($this->putTheAct(
             fn(Stack $stack, Session $session): HowExtendingItIsGoing => match (true) {
-                $act === ExtendingIt::Update => $this->extending->rehearseUpdating($stack, $session, $chosen),
+                $act === ExtendingIt::Update => $this->extending->rehearseUpdating($stack, $session, $chosen, TheSigners::of()),
                 $act === ExtendingIt::Prove => $this->extending->readProving($stack, $session, $chosen),
                 $running instanceof ARecipe => $this->extending->rehearseRunning($stack, $session, $chosen, $running),
                 default => $this->extending->rehearseRemoving($stack, $session, $chosen),
@@ -478,6 +472,7 @@ final class WhatExtendsThisStack extends NativeComponent implements AwaitsAnOutc
         $this->leftUnapproved = null;
         $this->act = null;
         $this->subject = null;
+        $this->signers = null;
         $this->recipe = null;
         $this->agreed = false;
         $this->typing = false;

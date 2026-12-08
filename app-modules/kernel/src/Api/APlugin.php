@@ -25,6 +25,7 @@ final readonly class APlugin
         private Services $services,
         private TheCredentialGrants $grants,
         private PluginLines $captured,
+        private TheImagesVouchedFor $images,
     ) {}
 
     /** The plugin, with each service it placed; a blank id or version is refused. */
@@ -36,7 +37,7 @@ final readonly class APlugin
             }
         }
 
-        return new self($id, $version, trim($name), $vouched, $recipes, Services::these(...$services), TheCredentialGrants::of(), PluginLines::none());
+        return new self($id, $version, trim($name), $vouched, $recipes, Services::these(...$services), TheCredentialGrants::of(), PluginLines::none(), TheImagesVouchedFor::of());
     }
 
     /** The name it is installed under. */
@@ -78,13 +79,25 @@ final readonly class APlugin
     /** The same plugin, holding these grants of credentials of other services. */
     public function holding(TheCredentialGrants $grants): self
     {
-        return new self($this->id, $this->version, $this->name, $this->vouched, $this->recipes, $this->services, $grants, $this->captured);
+        return new self($this->id, $this->version, $this->name, $this->vouched, $this->recipes, $this->services, $grants, $this->captured, $this->images);
     }
 
     /** The same plugin, one of whose recipes captures each of these secrets, by the name the stack's store keeps it under. */
     public function capturing(PluginLines $secrets): self
     {
-        return new self($this->id, $this->version, $this->name, $this->vouched, $this->recipes, $this->services, $this->grants, $secrets);
+        return new self($this->id, $this->version, $this->name, $this->vouched, $this->recipes, $this->services, $this->grants, $secrets, $this->images);
+    }
+
+    /** The same plugin, with what vouched for each image it pins. */
+    public function vouchingFor(TheImagesVouchedFor $images): self
+    {
+        return new self($this->id, $this->version, $this->name, $this->vouched, $this->recipes, $this->services, $this->grants, $this->captured, $images);
+    }
+
+    /** Each image it pins, by the service it runs as, and what vouched for it. */
+    public function images(): TheImagesVouchedFor
+    {
+        return $this->images;
     }
 
     /** Each secret one of its recipes captures, by the name the stack's store keeps it under. */
