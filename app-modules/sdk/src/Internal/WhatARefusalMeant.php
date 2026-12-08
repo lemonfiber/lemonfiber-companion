@@ -267,6 +267,9 @@ final readonly class WhatARefusalMeant
         RefusalCode::ManifestUnkept,
         RefusalCode::VpnDeclined,
         RefusalCode::MediaShared,
+        RefusalCode::CodeNotApproved,
+        RefusalCode::CannotApprove,
+        RefusalCode::TooManyApprovals,
     ];
 
     /**
@@ -347,9 +350,6 @@ final readonly class WhatARefusalMeant
         RefusalCode::SignsNoDeviceIn,
         RefusalCode::NotALanguage,
         RefusalCode::Unflagged,
-        RefusalCode::CodeNotApproved,
-        RefusalCode::CannotApprove,
-        RefusalCode::TooManyApprovals,
         RefusalCode::NoReleaseToExplain,
     ];
     /**

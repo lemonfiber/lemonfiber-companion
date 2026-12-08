@@ -212,6 +212,16 @@ return [
     'keep_it' => 'Keep it',
     'remove_house_refused' => 'The phone could not remove :house. Nothing was removed.',
 
+    // Another device of the member's, let in by the code its own app shows.
+    'another_device' => [
+        'open' => 'Watch on another device',
+        'how' => 'Type the code your other device shows, and it can play on your account.',
+        'code' => 'Code',
+        'let_in' => 'Let it in',
+        'may_play' => 'That device can play now.',
+        'may_not' => 'That device was not let in. Check the code it shows and try again.',
+    ],
+
     // What a member chose to hear and read titles in. Kept on this phone for
     // them, and never sent to the house.
     'languages' => [

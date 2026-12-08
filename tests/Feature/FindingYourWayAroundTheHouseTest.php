@@ -21,7 +21,7 @@ use Tests\Support\WhatTheRouterHolds;
 // offers the platform's way back.
 
 /**
- * Each tab's screen, built from the container against a stand-in that answers.
+ * Each tab's screen, built from the container against a stand-in that answers, past the frame that asks it what it offers.
  *
  * @return array<string, array{TheHouseholdsTabs, NativeComponent}>
  */
@@ -38,6 +38,7 @@ function everyMembersTab(): array
 
         if ($screen instanceof NativeComponent) {
             $screen->setParams(['stack' => $stack]);
+            WhatTheDeviceWouldDraw::by($screen);
             $screens[$tab->value] = [$tab, $screen];
         }
     }

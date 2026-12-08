@@ -204,6 +204,16 @@ return [
     'keep_it' => 'Laten staan',
     'remove_house_refused' => 'De telefoon kon :house niet weghalen. Er is niets weggehaald.',
 
+    // Een ander apparaat van het lid, binnengelaten met de code die zijn eigen app toont.
+    'another_device' => [
+        'open' => 'Kijken op een ander apparaat',
+        'how' => 'Typ de code die je andere apparaat toont, dan kan het afspelen op jouw account.',
+        'code' => 'Code',
+        'let_in' => 'Binnenlaten',
+        'may_play' => 'Dat apparaat kan nu afspelen.',
+        'may_not' => 'Dat apparaat is niet binnengelaten. Controleer de code die het toont en probeer het opnieuw.',
+    ],
+
     // Welke taal een lid wil horen en lezen. Bewaard op deze telefoon, voor
     // hen, en nooit naar het huis gestuurd.
     'languages' => [

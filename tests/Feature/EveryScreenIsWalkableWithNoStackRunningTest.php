@@ -361,7 +361,21 @@ it('a screen that asks nothing on open still offers the act that asks', function
  * list holds them to exactly that, so a screen named here that starts asking
  * its machine is caught rather than excused.
  */
-const ASKS_NOTHING_OF_THE_MACHINE = ['OnThisPhone', 'Search', 'Profile', 'Title'];
+const ASKS_NOTHING_OF_THE_MACHINE = ['OnThisPhone', 'Search', 'Title'];
+
+/**
+ * Screens that ask their machine only whether to offer one thing, each with what it asks.
+ *
+ * Drawn as a screen that asks nothing is drawn, but for that one offer, which a
+ * machine that does not answer or refuses the session leaves out; none says
+ * anything stood in the way. The rule after the next one holds them to exactly
+ * that.
+ *
+ * @var array<string, string> the screen's name => what it asks
+ */
+const ASKS_ONLY_WHETHER_TO_OFFER = [
+    'Profile' => 'whether the house lets another device of the member\'s in, a row drawn only where it says so (N3-R46)',
+];
 
 /**
  * Screens among those whose only ways off are the tabs in the bar under them, and why.
@@ -393,6 +407,24 @@ it('draws a screen that asks its machine nothing the same against every machine,
     }
 });
 
+it('draws a screen that asks only whether to offer one thing the same against every machine but for that offer, and never what stood in the way', function (): void {
+    withNoStackRunning();
+
+    $names = array_keys(ASKS_ONLY_WHETHER_TO_OFFER);
+    $answering = whatEachScreenDrewOf(AStandInStack::Answering, $names);
+
+    foreach ([AStandInStack::NotAnswering, AStandInStack::RefusingTheSession] as $machine) {
+        $against = whatEachScreenDrewOf($machine, $names);
+
+        foreach ($names as $name) {
+            expect($against)->toHaveKey($name)
+                ->and(array_values(array_diff($answering[$name]->offers(), $against[$name]->offers())))->toHaveCount(1, $name)
+                ->and(array_values(array_diff($against[$name]->offers(), $answering[$name]->offers())))->toBe([], $name)
+                ->and(array_intersect(whatNoAnswerLooksLike(), $against[$name]->said()))->toBe([], $name);
+        }
+    }
+});
+
 it('a machine that does not answer draws what stood in the way, and the way back', function (): void {
     withNoStackRunning();
 
@@ -405,7 +437,7 @@ it('a machine that does not answer draws what stood in the way, and the way back
     $served = WhereAScreenCanSendYou::read()->screensTheRouterServes();
 
     foreach (whatEachScreenDrewOf(AStandInStack::NotAnswering) as $name => $drawn) {
-        if ($name === $wayBackIn || in_array($name, [...NEVER_REACHES_THE_MACHINE, ...ASKS_NOTHING_OF_THE_MACHINE], strict: true) || array_key_exists($name, ASKS_NOTHING_UNTIL_TAPPED)) {
+        if ($name === $wayBackIn || in_array($name, [...NEVER_REACHES_THE_MACHINE, ...ASKS_NOTHING_OF_THE_MACHINE, ...array_keys(ASKS_ONLY_WHETHER_TO_OFFER)], strict: true) || array_key_exists($name, ASKS_NOTHING_UNTIL_TAPPED)) {
             continue;
         }
 
@@ -452,7 +484,7 @@ it('a machine that refuses the session draws the way back in', function (): void
     $wayBackIn = theScreenASignedOutOperatorIsSentTo(AStandInStack::RefusingTheSession->asAStack()->id()->stored());
 
     foreach (whatEachScreenDrewOf(AStandInStack::RefusingTheSession) as $name => $drawn) {
-        if ($name === $wayBackIn || $name === AStacksScreen::SignInByCode->name || in_array($name, ASKS_NOTHING_OF_THE_MACHINE, strict: true) || array_key_exists($name, ASKS_NOTHING_UNTIL_TAPPED)) {
+        if ($name === $wayBackIn || $name === AStacksScreen::SignInByCode->name || in_array($name, [...ASKS_NOTHING_OF_THE_MACHINE, ...array_keys(ASKS_ONLY_WHETHER_TO_OFFER)], strict: true) || array_key_exists($name, ASKS_NOTHING_UNTIL_TAPPED)) {
             continue;
         }
 

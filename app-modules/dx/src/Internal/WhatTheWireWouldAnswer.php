@@ -20,6 +20,7 @@ use const JSON_THROW_ON_ERROR;
 use Lemonfiber\Sdk\Admission;
 use Lemonfiber\Sdk\Contract\Api;
 use Lemonfiber\Sdk\Generated\AcceptAction;
+use Lemonfiber\Sdk\Generated\ApprovalEnvelope;
 use Lemonfiber\Sdk\Generated\AskedEnvelope;
 use Lemonfiber\Sdk\Generated\BandwidthAction;
 use Lemonfiber\Sdk\Generated\BandwidthEnvelope;
@@ -48,6 +49,7 @@ use Lemonfiber\Sdk\Generated\WatchedEnvelope;
 use Modules\Dx\Api\AStandInStack;
 use Modules\Kernel\Api\AskingForIt;
 use Modules\Kernel\Api\ChoosingHowToBeTold;
+use Modules\Kernel\Api\WatchingOnAnotherDevice;
 use Modules\Kernel\Api\WhatThePlayerAsks;
 use Modules\Kernel\Api\WhatToChange;
 use Modules\Kernel\Api\WhatToDoWithADownload;
@@ -417,6 +419,7 @@ final readonly class WhatTheWireWouldAnswer
             $endpoint === Api::action(WhatThePlayerAsks::Watched->value) => self::oneEnvelope(WhatTheContractDeclares::envelopeOfKind(WatchedEnvelope::KIND->value)),
             $endpoint === Api::action(WhatThePlayerAsks::Tune->value) => self::oneEnvelope(WhatTheContractDeclares::envelopeOfKind(TunedEnvelope::KIND->value)),
             $endpoint === Api::action(AskingForIt::AskForIt->asked()) => self::oneEnvelope(WhatTheContractDeclares::envelopeOfKind(AskedEnvelope::KIND->value)),
+            $endpoint === Api::action(WatchingOnAnotherDevice::LetADeviceIn->asked()) => self::oneEnvelope(WhatTheContractDeclares::envelopeOfKind(ApprovalEnvelope::KIND->value)),
             $endpoint === Api::action(ChoosingHowToBeTold::Choose->asked()) => self::oneEnvelope(WhatTheContractDeclares::envelopeOfKind(NotifyMineEnvelope::KIND->value)),
             str_starts_with($endpoint, Api::JOBS_ENDPOINT) => self::oneEnvelope(self::WHAT_WORK_BECOMES),
             default => self::oneEnvelope(self::whateverTheContractSaysAbout($endpoint, ...$asked)),
