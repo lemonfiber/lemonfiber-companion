@@ -61,7 +61,7 @@ reader all find it as focusable.
                  }
 -            }) {
 +            }
-+            IconButton(onClick = goBack, modifier = Modifier.saidAsAControl("Back", Role.Button, onPress = goBack)) {
++            IconButton(onClick = goBack, modifier = Modifier.nuiMinTapTarget().saidAsAControl("Back", Role.Button, onPress = goBack)) {
                  // Font glyphs don't auto-mirror like AutoMirrored ImageVectors; flip for RTL.
                  val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
                  MaterialIcon(
@@ -104,7 +104,7 @@ reader all find it as focusable.
 -                            IconButton(onClick = { NativeElementBridge.sendSystemBackEvent() }) {
 +                            IconButton(
 +                                onClick = { NativeElementBridge.sendSystemBackEvent() },
-+                                modifier = Modifier.saidAsAControl("Back", Role.Button) { NativeElementBridge.sendSystemBackEvent() },
++                                modifier = Modifier.nuiMinTapTarget().saidAsAControl("Back", Role.Button) { NativeElementBridge.sendSystemBackEvent() },
 +                            ) {
                                  // Font glyphs don't auto-mirror like AutoMirrored ImageVectors; flip for RTL.
                                  val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl

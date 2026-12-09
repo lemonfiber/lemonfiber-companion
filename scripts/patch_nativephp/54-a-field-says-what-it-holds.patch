@@ -100,7 +100,7 @@ is filled and saved as one. Anything else leaves the field untyped.
 @@ -164,3 +164,3 @@
              // layout mode) still wins since it comes later in the chain.
 -            modifier = Modifier.fillMaxWidth().then(modifier).nuiA11y(props.a11yLabel, props.a11yHint)
-+            modifier = Modifier.fillMaxWidth().then(modifier).nuiA11y(props.a11yLabel, props.a11yHint).nuiContentType(props.contentType)
++            modifier = Modifier.fillMaxWidth().then(modifier).nuiMinTapTarget().nuiA11y(props.a11yLabel, props.a11yHint).nuiContentType(props.contentType)
                  .nuiAutofocus(props.autofocus),
 --- a/vendor/nativephp/mobile-ui/resources/android/FilledTextInputRenderer.kt
 +++ b/vendor/nativephp/mobile-ui/resources/android/FilledTextInputRenderer.kt

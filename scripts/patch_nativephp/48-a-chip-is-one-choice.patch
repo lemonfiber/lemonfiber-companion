@@ -14,10 +14,11 @@ phone speaks, said the state twice and is left out.
 
 --- a/vendor/nativephp/mobile-ui/resources/android/ChipRenderer.kt
 +++ b/vendor/nativephp/mobile-ui/resources/android/ChipRenderer.kt
-@@ -17,6 +17,9 @@
+@@ -17,6 +17,10 @@
  import com.nativephp.mobile.ui.MaterialIcon
  import com.nativephp.mobile.ui.nativerender.NativeUIBridge
  import com.nativephp.mobile.ui.nativerender.NativeUINode
++import com.nativephp.mobile.ui.nativerender.nuiMinTapTarget
 +import com.nativephp.mobile.ui.nativerender.saidAsAControl
 +import androidx.compose.ui.semantics.Role
 +import androidx.compose.ui.semantics.selected
@@ -43,7 +44,7 @@ phone speaks, said the state twice and is left out.
                  }
 -            },
 +        }
-+        val chipModifier = modifier.saidAsAControl(
++        val chipModifier = modifier.nuiMinTapTarget().saidAsAControl(
 +            listOf(a11yLabel.ifEmpty { label }, a11yHint).filter { it.isNotEmpty() }.joinToString(". "),
 +            Role.RadioButton,
 +            pressable = !disabled,

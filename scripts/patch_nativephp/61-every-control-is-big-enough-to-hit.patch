@@ -1,0 +1,238 @@
+Every control is a target a finger can hit: at least 44 points across and
+down on iOS and 48 density-independent pixels on Android, measured on what
+responds to a touch rather than on what is drawn inside it.
+
+Each platform declares its minimum once, `NativeUITarget.points` on iOS and
+`NUI_MIN_TAP_TARGET` on Android, and `nuiMinTapTarget()` on each grows a
+control's target to it. On iOS a pill, a bezel or a switch is drawn as it was
+and the target around it is enlarged. On Android it bounds the node that takes
+the press, so a Material surface smaller than the minimum, the medium button's
+and the chip's, is drawn at it, and a glyph in the top bar is centred in it.
+
+This grows the button, toggle, row and field on both platforms, the top bar's
+back and action glyphs on Android, and the chip and the bars' back buttons on
+iOS. On Android the chip, the bars' back buttons, the row and the field take
+it on the modifier line the patches that say them as one control already
+write, and the tabs take it where 21-a-tab-carries-its-name.patch writes a
+tab's modifier.
+
+--- a/vendor/nativephp/mobile-ui/resources/ios/NativeUITheme.swift
++++ b/vendor/nativephp/mobile-ui/resources/ios/NativeUITheme.swift
+@@ -311,12 +311,18 @@
+     }
+ 
+-    /// Ensures a minimum 44×44pt hit target (Apple HIG) without changing the
+-    /// visual size of the content. Apply to small tappable controls.
++    /// Ensures a minimum hit target of `NativeUITarget.points` across and
++    /// down without changing the visual size of the content.
+     func nuiMinTapTarget() -> some View {
+-        frame(minWidth: 44, minHeight: 44)
++        frame(minWidth: NativeUITarget.points, minHeight: NativeUITarget.points)
+             .contentShape(Rectangle())
+     }
+ }
+ 
++/// The smallest target iOS asks a finger be given.
++enum NativeUITarget {
++    /// The points it takes, across and down.
++    static let points: CGFloat = 44
++}
++
+ extension Color {
+     /// Construct from `#RRGGBB` or `#AARRGGBB` hex string. Falls back to black
+--- a/vendor/nativephp/mobile-ui/resources/ios/NativeUIButtonRenderer.swift
++++ b/vendor/nativephp/mobile-ui/resources/ios/NativeUIButtonRenderer.swift
+@@ -46,4 +46,9 @@
+ 
+     var body: some View {
++        buttonOrMenu.nuiMinTapTarget()
++    }
++
++    @ViewBuilder
++    private var buttonOrMenu: some View {
+         let hasMenu = node.props.getBool("has_menu")
+         if hasMenu {
+--- a/vendor/nativephp/mobile-ui/resources/ios/NativeUIChipRenderer.swift
++++ b/vendor/nativephp/mobile-ui/resources/ios/NativeUIChipRenderer.swift
+@@ -79,9 +79,8 @@
+                 hasUserBg: hasUserBg
+             ))
+-            // Extend the hit area to a 44pt-tall band without inflating the
+-            // visual pill (the capsule background is painted above, so the
+-            // extra frame height stays transparent).
+-            .frame(minHeight: 44)
+-            .contentShape(Rectangle())
++            // Extend the hit area to the smallest target without inflating
++            // the visual pill (the capsule background is painted above, so
++            // the extra frame stays transparent).
++            .nuiMinTapTarget()
+         }
+         .buttonStyle(.plain)
+--- a/vendor/nativephp/mobile-ui/resources/ios/NativeUIToggleRenderer.swift
++++ b/vendor/nativephp/mobile-ui/resources/ios/NativeUIToggleRenderer.swift
+@@ -30,4 +30,5 @@
+             .tint(theme.primary)
+             .disabled(disabled)
++            .nuiMinTapTarget()
+             .onAppear {
+                 if !initialized {
+--- a/vendor/nativephp/mobile-ui/resources/ios/NativeUIListItemRenderer.swift
++++ b/vendor/nativephp/mobile-ui/resources/ios/NativeUIListItemRenderer.swift
+@@ -135,5 +135,5 @@
+         // trailing content (most of the row) are tap-dead. Make the whole
+         // row bounds hittable before attaching @tap / @longPress handlers.
+-        .contentShape(Rectangle())
++        .nuiMinTapTarget()
+         .applyClickHandlers(node: node)
+     }
+--- a/vendor/nativephp/mobile-ui/resources/ios/NativeUIOutlinedTextInputRenderer.swift
++++ b/vendor/nativephp/mobile-ui/resources/ios/NativeUIOutlinedTextInputRenderer.swift
+@@ -152,4 +152,5 @@
+             )
+             .opacity(disabled ? 0.6 : 1.0)
++            .nuiMinTapTarget()
+             .allowsHitTesting(!disabled && !readOnly)
+ 
+--- a/vendor/nativephp/mobile/resources/xcode/NativePHP/NativeRender/NativeRootStackRenderer.swift
++++ b/vendor/nativephp/mobile/resources/xcode/NativePHP/NativeRender/NativeRootStackRenderer.swift
+@@ -187,4 +187,5 @@
+                                 .font(.system(size: 17, weight: .semibold))
+                                 .foregroundColor(textColor)
++                                .nuiMinTapTarget()
+                         }
+                     }
+--- a/vendor/nativephp/mobile/resources/xcode/NativePHP/NativeRender/NativeRootTabsRenderer.swift
++++ b/vendor/nativephp/mobile/resources/xcode/NativePHP/NativeRender/NativeRootTabsRenderer.swift
+@@ -615,4 +615,5 @@
+                                 .font(.system(size: 17, weight: .semibold))
+                                 .foregroundColor(textColor)
++                                .nuiMinTapTarget()
+                         }
+                     }
+--- a/vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NodeModifiers.kt
++++ b/vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NodeModifiers.kt
+@@ -25,4 +25,5 @@
+ import androidx.compose.foundation.layout.widthIn
+ import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.layout.sizeIn
+ import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.runtime.Composable
+@@ -40,4 +41,5 @@
+ import androidx.compose.ui.input.pointer.pointerInput
+ import androidx.compose.ui.unit.DpOffset
++import androidx.compose.ui.unit.Dp
+ import androidx.compose.ui.unit.dp
+ 
+@@ -328,5 +330,13 @@
+     return mod
+ }
++
++// MARK: - The smallest target
++
++/** The smallest target Android asks a finger be given, across and down. */
++val NUI_MIN_TAP_TARGET: Dp = 48.dp
+ 
++/** Grows what responds to a touch to at least [NUI_MIN_TAP_TARGET] across and down. */
++fun Modifier.nuiMinTapTarget(): Modifier = this.sizeIn(minWidth = NUI_MIN_TAP_TARGET, minHeight = NUI_MIN_TAP_TARGET)
++
+ // MARK: - Said as a control
+ 
+--- a/vendor/nativephp/mobile-ui/resources/android/ButtonRenderer.kt
++++ b/vendor/nativephp/mobile-ui/resources/android/ButtonRenderer.kt
+@@ -31,4 +31,5 @@
+ import com.nativephp.mobile.ui.nativerender.NativeUIBridge
+ import com.nativephp.mobile.ui.nativerender.NativeUINode
++import com.nativephp.mobile.ui.nativerender.nuiMinTapTarget
+ import androidx.compose.foundation.isSystemInDarkTheme
+ import com.nativephp.plugins.native_ui.NativeUITheme
+@@ -86,4 +87,5 @@
+ 
+         val buttonModifier = modifier
++            .nuiMinTapTarget()
+             .defaultMinSize(minHeight = metrics.minHeight)
+             .nuiA11y(a11yLabel, a11yHint)
+--- a/vendor/nativephp/mobile-ui/resources/android/ToggleRenderer.kt
++++ b/vendor/nativephp/mobile-ui/resources/android/ToggleRenderer.kt
+@@ -21,4 +21,5 @@
+ import com.nativephp.mobile.ui.nativerender.NativeUIBridge
+ import com.nativephp.mobile.ui.nativerender.NativeUINode
++import com.nativephp.mobile.ui.nativerender.nuiMinTapTarget
+ import com.nativephp.plugins.native_ui.NativeUITheme
+ 
+@@ -72,5 +73,5 @@
+         }
+ 
+-        val rowModifier = modifier.nuiA11y(a11yLabel, a11yHint)
++        val rowModifier = modifier.nuiMinTapTarget().nuiA11y(a11yLabel, a11yHint)
+ 
+         if (label.isNotEmpty()) {
+--- a/vendor/nativephp/mobile-ui/resources/android/ListItemRenderer.kt
++++ b/vendor/nativephp/mobile-ui/resources/android/ListItemRenderer.kt
+@@ -41,4 +41,5 @@
+ import com.nativephp.mobile.ui.nativerender.NativeUIBridge
+ import com.nativephp.mobile.ui.nativerender.NativeUINode
++import com.nativephp.mobile.ui.nativerender.nuiMinTapTarget
+ 
+ object ListItemRenderer {
+--- a/vendor/nativephp/mobile-ui/resources/android/OutlinedTextInputRenderer.kt
++++ b/vendor/nativephp/mobile-ui/resources/android/OutlinedTextInputRenderer.kt
+@@ -27,4 +27,5 @@
+ import androidx.compose.ui.unit.dp
+ import com.nativephp.mobile.ui.nativerender.NativeUINode
++import com.nativephp.mobile.ui.nativerender.nuiMinTapTarget
+ import com.nativephp.plugins.native_ui.NativeUITheme
+ 
+--- a/vendor/nativephp/mobile-ui/resources/android/NavRenderers.kt
++++ b/vendor/nativephp/mobile-ui/resources/android/NavRenderers.kt
+@@ -10,4 +10,5 @@
+ import androidx.compose.foundation.layout.offset
+ import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.layout.wrapContentSize
+ import androidx.compose.foundation.shape.CircleShape
+ import androidx.compose.foundation.shape.RoundedCornerShape
+@@ -21,5 +22,4 @@
+ import androidx.compose.foundation.selection.selectable
+ import androidx.compose.material3.Text
+-import androidx.compose.material3.minimumInteractiveComponentSize
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.remember
+@@ -43,4 +43,5 @@
+ import com.nativephp.mobile.ui.nativerender.NativeElementBridge
+ import com.nativephp.mobile.ui.nativerender.NativeUINode
++import com.nativephp.mobile.ui.nativerender.nuiMinTapTarget
+ import kotlinx.coroutines.launch
+ 
+@@ -83,6 +84,6 @@
+                 // calls onBackPressed → back(), popping the navigation stack.
+                 // Same path the device hardware back button uses.
+-                // minimumInteractiveComponentSize grows the tap target to
+-                // 48dp (glyph stays 24sp); the smaller end padding keeps the
++                // nuiMinTapTarget grows the tap target to the smallest one
++                // (glyph stays 24sp, centred); the smaller end padding keeps the
+                 // title gap roughly where it was (~12dp slack + 4dp).
+                 Text(
+@@ -93,9 +94,10 @@
+                     modifier = Modifier
+                         .padding(end = 4.dp)
+-                        .minimumInteractiveComponentSize()
++                        .nuiMinTapTarget()
+                         .clickable(role = Role.Button) {
+                             NativeElementBridge.sendSystemBackEvent()
+                         }
+                         .semantics { contentDescription = "Back" }
++                        .wrapContentSize()
+                 )
+             }
+@@ -116,5 +118,5 @@
+                     text = getIconName(icon), fontFamily = iconFont, fontSize = 24.sp, color = textColor,
+                     modifier = Modifier
+-                        .minimumInteractiveComponentSize()
++                        .nuiMinTapTarget()
+                         .clickable(role = Role.Button) {
+                             if (url.isNotEmpty()) {
+@@ -127,4 +129,5 @@
+                             if (actionLabel.isNotEmpty()) m.semantics { contentDescription = actionLabel } else m
+                         }
++                        .wrapContentSize()
+                 )
+             }

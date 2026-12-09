@@ -50,7 +50,7 @@ KOTLIN,
         'vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootTabsRenderer.kt',
         <<<'KOTLIN'
                         NavigationBarItem(
-                            modifier = Modifier.saidAsAControl(
+                            modifier = Modifier.nuiMinTapTarget().saidAsAControl(
                                 tab.props.getString("badge_label", "").ifEmpty { label },
                                 Role.Tab,
                                 state = { selected = actualIdx == selection },
@@ -67,7 +67,7 @@ KOTLIN,
     ],
     'the back arrow over a pushed screen' => [
         'vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootStackRenderer.kt',
-        'IconButton(onClick = goBack, modifier = Modifier.saidAsAControl("Back", Role.Button, onPress = goBack)) {',
+        'IconButton(onClick = goBack, modifier = Modifier.nuiMinTapTarget().saidAsAControl("Back", Role.Button, onPress = goBack)) {',
     ],
     'an action in the top bar' => [
         'vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootStackRenderer.kt',
@@ -76,7 +76,7 @@ KOTLIN,
     ],
     'the back arrow over a tab' => [
         'vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootTabsRenderer.kt',
-        'modifier = Modifier.saidAsAControl("Back", Role.Button) { NativeElementBridge.sendSystemBackEvent() },',
+        'modifier = Modifier.nuiMinTapTarget().saidAsAControl("Back", Role.Button) { NativeElementBridge.sendSystemBackEvent() },',
     ],
     'the button that closes the drawer' => [
         'vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeNavRenderers.kt',
@@ -87,7 +87,7 @@ KOTLIN,
     'a chip' => [
         'vendor/nativephp/mobile-ui/resources/android/ChipRenderer.kt',
         <<<'KOTLIN'
-        val chipModifier = modifier.saidAsAControl(
+        val chipModifier = modifier.nuiMinTapTarget().saidAsAControl(
             listOf(a11yLabel.ifEmpty { label }, a11yHint).filter { it.isNotEmpty() }.joinToString(". "),
             Role.RadioButton,
             pressable = !disabled,
