@@ -406,7 +406,13 @@ final readonly class APluginAsItArrives
     /** The update's reading, as this app holds it. */
     public static function theUpdateReading(string $agreement = self::AGREEMENT): ThePlugins
     {
-        return self::anUpdate(self::theReadingInstall(), self::wentBack(WhetherItWasRehearsed::Rehearsed), '', WhatPuttingTheOldVersionBackCameTo::notNeeded(), $agreement);
+        return self::anUpdateReadingOf(self::held(), $agreement);
+    }
+
+    /** An update's reading that would install the plugin given, as this app holds it. */
+    public static function anUpdateReadingOf(APlugin $would, string $agreement = self::AGREEMENT): ThePlugins
+    {
+        return self::anUpdate(self::theReadingInstall($would), self::wentBack(WhetherItWasRehearsed::Rehearsed), '', WhatPuttingTheOldVersionBackCameTo::notNeeded(), $agreement);
     }
 
     /** The update that did not hold, as this app holds it. */
@@ -451,11 +457,17 @@ final readonly class APluginAsItArrives
     /** The reading, as this app holds it. */
     public static function theReading(string $agreement = self::AGREEMENT): ThePlugins
     {
+        return self::aReadingOf(self::held(), $agreement);
+    }
+
+    /** A reading that would install the plugin given, as this app holds it. */
+    public static function aReadingOf(APlugin $would, string $agreement = self::AGREEMENT): ThePlugins
+    {
         return ThePlugins::about(
             TheInstalledPlugins::these(self::held()),
             ThePluginSources::these(),
             $agreement,
-            self::theReadingInstall(),
+            self::theReadingInstall($would),
         );
     }
 
@@ -719,10 +731,10 @@ final readonly class APluginAsItArrives
         );
     }
 
-    private static function theReadingInstall(): APluginInstall
+    private static function theReadingInstall(APlugin $would): APluginInstall
     {
         return APluginInstall::reported(
-            self::held(),
+            $would,
             recorded: false,
             changing: WhatAnInstallChanges::these(self::changes(), self::contests(), self::overrides(), TheShapesTaken::these(), TheGrantsAsked::these(), TheUpstreamsWritten::these(), TheServicesWaiting::none()),
             proofs: TheProofs::these(self::proof(WhatAProofCameTo::notAsked())),
