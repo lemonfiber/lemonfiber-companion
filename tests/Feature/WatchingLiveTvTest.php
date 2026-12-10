@@ -229,7 +229,7 @@ it('tells the core a stream the player would not take stopped, and says why in h
     $home->tuneTo('c1');
 
     expect($tuner->stopped())->toBe(['s1'])
-        ->and(WhatTheDeviceWouldDraw::by($home)->said())->toContain('NPO 1: Playing isn\'t possible on this device.');
+        ->and(WhatTheDeviceWouldDraw::by($home)->said())->toContain('NPO 1: Playing isn\'t possible on this phone.');
 });
 
 it('says what stood in the way where asking for the channel met an obstacle', function (): void {

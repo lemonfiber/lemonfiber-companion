@@ -77,7 +77,7 @@ return [
         'phone_not_woken' => 'Deze telefoon krijgt het niet te horen.',
     ],
     'your_ask' => [
-        'heading' => 'Je vraag',
+        'heading' => 'Je aanvraag',
         'not_among' => 'Dit staat niet meer tussen wat je vroeg.',
         'in_the_music' => "In de muziek van het huis. Speel het af waar het huis zijn muziek bewaart.",
         'in_the_books' => "In de boeken van het huis. Lees het waar het huis zijn boeken bewaart.",
@@ -184,7 +184,7 @@ return [
         'ask' => 'Vraag erom',
         'ask_named' => 'Vraag om :title',
         'to_requests' => 'Bekijk je aanvragen',
-        'may_have_gone' => 'Je vraag is misschien wel of niet bij het huis aangekomen. Opnieuw vragen vraagt niet twee keer, en Aanvragen laat zien of hij is aangekomen.',
+        'may_have_gone' => 'Je aanvraag is misschien wel of niet bij het huis aangekomen. Opnieuw vragen vraagt niet twee keer, en Aanvragen laat zien of hij is aangekomen.',
         'became' => [
             'asked' => 'Gevraagd',
             'waiting' => 'Gevraagd, en wacht op een ja',
@@ -385,10 +385,10 @@ return [
     // gezegd als wat een lid eraan kan doen.
     'play' => [
         'cannot_be_played' => 'Dit kan nu niet worden afgespeeld. Laat het weten aan wie het huis beheert.',
-        'no_player' => 'Afspelen kan niet op dit apparaat.',
+        'no_player' => 'Afspelen kan niet op deze telefoon.',
         'out_of_reach' => 'Het huis is van hieruit niet te bereiken. Afspelen werkt als je thuis bent.',
         'not_the_house' => 'Dit is gestopt omdat iets anders dan het huis antwoordde. Laat het weten aan wie het huis beheert.',
-        'not_on_this_device' => 'Dit apparaat kan deze niet afspelen.',
+        'not_on_this_device' => 'Deze telefoon kan deze niet afspelen.',
         'not_let_in' => 'Dit is gestopt omdat het huis het hier niet liet afspelen. Druk op Afspelen om het opnieuw te proberen.',
     ],
 

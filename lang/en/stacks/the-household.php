@@ -249,7 +249,7 @@ return [
         'invite_them' => 'Invite them',
         'on_their_device' => 'On their device',
         'which_app' => 'Which app',
-        'opens_at_this_server' => 'A link that opens :client at this server',
+        'opens_at_this_server' => 'A link that opens :client at this stack',
         'signed_in_devices' => 'Signed-in devices',
         'last_seen' => 'Last seen :when',
         'first_given' => 'Code first given :when',

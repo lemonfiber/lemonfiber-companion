@@ -202,7 +202,7 @@ it('runs what the route covers, follows it to its end, and draws what it came ba
     'a family' => [Category::Vpn, 'vpn', ['Traffic stops when the tunnel drops']],
 ]);
 
-it('says a run that came back with no findings found none', function (): void {
+it('says a run that came back with no problems found none', function (): void {
     $screen = theScreenRunningChecks(AStackThatWasAsked::saying(aReportBeforeTheRun()), AStackThatRunsChecks::sayingAtOnce(WhatBecameOfTheWork::answered(Report::of(Overall::Healthy, Findings::of()))));
     $screen->run();
 

@@ -486,7 +486,7 @@ return [
         'run_it' => 'Uitvoeren',
         'working' => 'De stack voert de controles uit',
         'found' => 'Waar de uitvoering mee terugkwam',
-        'found_nothing' => 'De uitvoering kwam terug zonder bevindingen.',
+        'found_nothing' => 'De uitvoering kwam terug zonder problemen.',
         'no_outcome' => 'De stack heeft geen antwoord meer voor deze uitvoering.',
         'refused' => 'De stack heeft deze niet uitgevoerd',
     ],

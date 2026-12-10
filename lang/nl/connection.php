@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'no_network' => 'Dit apparaat heeft geen netwerkverbinding.',
+    'no_network' => 'Deze telefoon heeft geen netwerkverbinding.',
     'no_network_action' => 'Maak verbinding met wifi of zet mobiele data aan en probeer het opnieuw.',
     'local_network_refused' => 'Deze app mag het lokale netwerk niet op.',
     'local_network_refused_action' => 'Geef lemonfiber toegang tot het lokale netwerk in Instellingen.',

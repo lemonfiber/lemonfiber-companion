@@ -490,7 +490,7 @@ return [
         'run_it' => 'Run them',
         'working' => 'The stack is running the checks',
         'found' => 'What the run came back with',
-        'found_nothing' => 'The run came back with no findings.',
+        'found_nothing' => 'The run came back with no problems.',
         'no_outcome' => 'The stack no longer has an answer for this run.',
         'refused' => 'The stack did not run these',
     ],

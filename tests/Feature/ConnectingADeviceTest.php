@@ -195,7 +195,7 @@ it('shows the address as a code and as text, the steps, the apps and when the co
         ->and($drawn)->not->toContain(__('stacks.invitation.no_code'));
 });
 
-it('draws a code beside each link that opens an app at this server, and says where one could not be drawn', function (): void {
+it('draws a code beside each link that opens an app at this stack, and says where one could not be drawn', function (): void {
     $drawn = WhatTheDeviceWouldDraw::by(theConnectingScreenAnswered(aHandoffThatStands(WhereTheHandoffStands::Ready), ACodeOfWhatItWasGiven::drawingNothing()))->said();
 
     expect(array_filter($drawn, static fn(string $line): bool => $line === __('stacks.invitation.no_code')))->toHaveCount(2);

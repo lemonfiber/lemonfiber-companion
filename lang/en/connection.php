@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'no_network' => 'This device has no network connection.',
+    'no_network' => 'This phone has no network connection.',
     'no_network_action' => 'Connect to Wi-Fi or turn on mobile data, then try again.',
     'local_network_refused' => 'This app is not allowed onto the local network.',
     'local_network_refused_action' => 'Allow local network access for lemonfiber in Settings.',
