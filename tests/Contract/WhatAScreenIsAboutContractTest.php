@@ -18,6 +18,7 @@ use Modules\Kernel\Api\RequestId;
 use Modules\Kernel\Api\ServiceId;
 use Modules\Kernel\Api\SomebodyInTheHousehold;
 use Modules\Kernel\Api\StackId;
+use Modules\Kernel\Api\TheWordsOnAScreen;
 use Modules\Kernel\Api\WhatALineIsAbout;
 use Modules\Kernel\Api\WhatARunCovers;
 use Modules\Kernel\Api\WhatAScreenIsAbout;
@@ -39,6 +40,7 @@ function everythingAScreenCanBeAbout(): array
         'a service' => [ServiceId::called('a service/2')],
         'a whole form' => [Form::called('arr')],
         'a word' => [AWordInUse::named('down/up ratio')],
+        'the words on a screen' => [TheWordsOnAScreen::named('down/up ratio', 'download client')],
         'a check' => [Check::of('disk/free space')],
         'a run of every check' => [WhatARunCovers::everyCheck()],
         'a run of one family' => [WhatARunCovers::theFamily(Category::Storage)],

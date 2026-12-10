@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Operator\Internal\Presenters;
 
+use function array_values;
 use function count;
 
 use Modules\Kernel\Api\AWord;
@@ -11,6 +12,7 @@ use Modules\Kernel\Api\AWordInUse;
 use Modules\Kernel\Api\LookingFor;
 use Modules\Kernel\Api\Obstacle;
 use Modules\Kernel\Api\TheGlossary;
+use Modules\Kernel\Api\TheWordsOnAScreen;
 use Modules\Operator\Internal\Listed;
 use Modules\Operator\Internal\ViewModels\AWordAskedAbout;
 use Modules\Operator\Internal\ViewModels\AWordAsShown;
@@ -63,6 +65,31 @@ final readonly class HowTheWordsRead
             unexplained: $unexplained ? $looking->typed() : null,
             askingMet: $answered?->met,
         );
+    }
+
+    /**
+     * The stack answered, and these are the entries for the words one screen
+     * draws, in that screen's order, with the one named open; a word the
+     * glossary has no entry for is named as it came.
+     */
+    public function onAScreen(TheGlossary $glossary, TheWordsOnAScreen $on, string $open): TheWordsTurnedOutToBe
+    {
+        $shown = [];
+        $notExplained = [];
+
+        foreach ($on as $drawn) {
+            $entries = $glossary->explaining($drawn);
+
+            if (count($entries) === 0) {
+                $notExplained[] = $drawn->said();
+            }
+
+            foreach ($entries as $word) {
+                $shown[$word->word()] = $this->shown($word, $open);
+            }
+        }
+
+        return new TheWordsTurnedOutToBe(HowTheReadingWent::itCameBack(), array_values($shown), isSearching: false, onAScreen: true, notExplained: Listed::these(...$notExplained));
     }
 
     /** It did not, and this is what the operator met. */

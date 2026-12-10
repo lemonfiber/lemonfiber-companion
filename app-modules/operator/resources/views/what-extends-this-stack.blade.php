@@ -1,7 +1,8 @@
+@use('Modules\Operator\Internal\AGlossedWord')
 @use('Modules\Operator\Internal\PluginActFollowed')
 @use('Modules\Operator\Internal\ASettingChangeFollowed')
 @use('Modules\Kernel\Api\ExtendingIt')
-<x-wayfinding::stack-opens :back="$this->hasAWayBack()" :title="$this->stack()->name()->shown()" :stacks="$this->stacksToChooseFrom()" :choosing="$this->choosingAStack" />
+<x-wayfinding::stack-opens :back="$this->hasAWayBack()" :title="$this->stack()->name()->shown()" :stacks="$this->stacksToChooseFrom()" :choosing="$this->choosingAStack" :words="$this->wordsOnThisScreen(AGlossedWord::Certificate, AGlossedWord::Configuration, AGlossedWord::Image, AGlossedWord::Plugin, AGlossedWord::Seed, AGlossedWord::Upstream)" />
 
 @if ($this->answer()->stands->went->cameBack())
 <x-operator::content>

@@ -17,6 +17,7 @@ use Modules\Kernel\Api\TheAppsSettings;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\WhatLeavesThisMachine;
 use Modules\Operator\Internal\LooksAgainWhileItMoves;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowHostedBackEndsRead;
 use Modules\Operator\Internal\Presenters\HowWhatLeavesReads;
@@ -57,6 +58,7 @@ use function view;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class WhatLeavesHere extends NativeComponent
 {
+    use NamesTheWordsItDraws;
     use AsksTheStackAgain;
     use LooksAgainWhileItMoves;
     use OffersTheAppsSettings;

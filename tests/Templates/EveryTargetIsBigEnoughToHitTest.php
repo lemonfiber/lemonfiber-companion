@@ -284,6 +284,10 @@ const EVERY_CONTROL = [
         'ios' => [[IOS_BARS_ARE_DRAWN_IN, 'NativeRootStackRenderer.swift'], [IOS_BARS_ARE_DRAWN_IN, 'NativeRootTabsRenderer.swift'], [IOS_CONTROLS_ARE_DRAWN_IN, 'NativeUINavRenderers.swift']],
         'android' => [[ANDROID_BARS_ARE_DRAWN_IN, 'NativeRootStackRenderer.kt'], [ANDROID_BARS_ARE_DRAWN_IN, 'NativeRootTabsRenderer.kt'], [ANDROID_CONTROLS_ARE_DRAWN_IN, 'NavRenderers.kt']],
     ],
+    'top-bar-action' => [
+        'ios' => [[IOS_BARS_ARE_DRAWN_IN, 'NativeRootStackRenderer.swift'], [IOS_BARS_ARE_DRAWN_IN, 'NativeRootTabsRenderer.swift']],
+        'android' => [[ANDROID_BARS_ARE_DRAWN_IN, 'NativeRootStackRenderer.kt']],
+    ],
     'bottom-nav-item' => ['ios' => [], 'android' => [[ANDROID_BARS_ARE_DRAWN_IN, 'NativeRootTabsRenderer.kt']]],
     'lemonfiber-reorderable' => ['ios' => [['bridge/resources/ios/', 'ReorderableRenderer.swift']], 'android' => [['bridge/resources/android/', 'ReorderableRenderer.kt']]],
 ];

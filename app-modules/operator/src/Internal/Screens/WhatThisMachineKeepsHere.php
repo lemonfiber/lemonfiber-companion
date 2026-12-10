@@ -23,6 +23,7 @@ use Modules\Operator\Internal\AwaitsAnOutcome;
 use Modules\Operator\Internal\FollowsTheCopyRunning;
 use Modules\Operator\Internal\ForgetsWhatIsKept;
 use Modules\Operator\Internal\LooksAgainWhileOpen;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowWhatIsKeptReads;
 use Modules\Operator\Internal\ViewModels\TheCopiesAsFound;
@@ -64,6 +65,7 @@ use function view;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class WhatThisMachineKeepsHere extends NativeComponent implements AwaitsAnOutcome
 {
+    use NamesTheWordsItDraws;
     use AsksTheStackAgain;
     use LooksAgainWhileOpen;
     use OffersTheAppsSettings;

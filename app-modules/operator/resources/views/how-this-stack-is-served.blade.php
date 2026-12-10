@@ -1,5 +1,6 @@
+@use('Modules\Operator\Internal\AGlossedWord')
 @use('Modules\Operator\Api\HowTheColumnScrolls')
-<x-wayfinding::stack-opens :back="$this->hasAWayBack()" :title="$this->stack()->name()->shown()" :stacks="$this->stacksToChooseFrom()" :choosing="$this->choosingAStack" />
+<x-wayfinding::stack-opens :back="$this->hasAWayBack()" :title="$this->stack()->name()->shown()" :stacks="$this->stacksToChooseFrom()" :choosing="$this->choosingAStack" :words="$this->wordsOnThisScreen(AGlossedWord::Certificate, AGlossedWord::Port)" />
 
 @if ($this->answer()->went->cameBack())
 <x-operator::content :scrolls="HowTheColumnScrolls::PulledDownToReadAgain">

@@ -23,6 +23,7 @@ use Modules\Kernel\Api\WhatBecameOfThePairingCode;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Operator\Internal\AwaitsAnOutcome;
 use Modules\Operator\Internal\FollowsOneJobAtATime;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowThePairingCodeReads;
 use Modules\Operator\Internal\ViewModels\HowThePairingCodeWent;
@@ -60,6 +61,7 @@ use Native\Mobile\Edge\NativeComponent;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class PairingAPhone extends NativeComponent implements AwaitsAnOutcome
 {
+    use NamesTheWordsItDraws;
     use OffersTheAppsSettings;
     use LetsGoOfARefusedSession;
     use DrawsItsTemplate;

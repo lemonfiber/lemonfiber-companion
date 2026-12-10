@@ -29,6 +29,7 @@ use Modules\Kernel\Api\TheDownloadsOnDisk;
 use Modules\Kernel\Api\TheGlossary;
 use Modules\Kernel\Api\TheRoomOnOffer;
 use Modules\Kernel\Api\TheVolumes;
+use Modules\Kernel\Api\TheWordsOnAScreen;
 use Modules\Kernel\Api\WhatALineIsAbout;
 use Modules\Kernel\Api\WhatAVolumeHolds;
 use Modules\Kernel\Api\WhatGettingItBackCosts;
@@ -52,6 +53,7 @@ use Tests\Support\Fakes\AStackThatExplainsItsWords;
 use Tests\Support\Fakes\AStackThatMeasuresItsRoom;
 use Tests\Support\Fakes\FrozenClock;
 use Tests\Support\Fakes\StacksInMemory;
+use Tests\Support\TheWayToItsWords;
 use Tests\Support\WhatTheDeviceWouldDraw;
 
 // How full this machine is, and where the room went.
@@ -407,4 +409,13 @@ it('lets the session go where the stack refuses it the glossary', function (): v
 
     expect($drawn)->toContain(__('stacks.room.ratio', ['ratio' => '1.25']))
         ->and($keychain->isHolding(theStackWhoseRoomIsRead()->id()))->toBeFalse();
+});
+
+it('carries the way to the words it draws in its bar', function (): void {
+    $screen = theRoomScreen(AStackThatMeasuresItsRoom::with(aFillingLoft()));
+
+    expect(TheWayToItsWords::on($screen))->toBe([[
+        'label' => __('stacks.words.on_this_screen'),
+        'url' => $screen->goes()->about(AStacksScreen::WordAbout, TheWordsOnAScreen::named('seeding')),
+    ]]);
 });

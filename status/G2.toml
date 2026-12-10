@@ -7,7 +7,7 @@
 # request that changes whether a requirement is met changes its row.
 
 requirement = [
-  { id = "G2-R1", state = "partial", evidence = ["app-modules/operator/src/Internal/ShowsWhatItsWordsMean.php", "tests/Feature/SeeingWhatTheWordsMeanTest.php"] },
+  { id = "G2-R1", state = "done", evidence = ["app-modules/operator/src/Internal/ShowsWhatItsWordsMean.php", "app-modules/operator/src/Internal/NamesTheWordsItDraws.php", "tests/Templates/EveryWordAnOperatorReadsIsExplainedTest.php::names in its bar the words each operator screen draws, as the screen draws them", "tests/Feature/SeeingWhatTheWordsMeanTest.php::lists only the words another screen draws, in its order, with no search, and the way to every word", "tests/Feature/SeeingHowFullThisMachineIsTest.php::carries the way to the words it draws in its bar"] },
   { id = "G2-R3", state = "partial", evidence = ["tests/Arch/TheNamesThisProductGivesTest.php"] },
   { id = "G2-R13", state = "done", evidence = ["tests/Arch/EveryAcronymAnOperatorReadsTest.php"] },
   { id = "G2-R14", state = "done", evidence = ["tests/Arch/TheNamesThisProductGivesTest.php", "tests/Support/TheHouseholdsWords.php"] },

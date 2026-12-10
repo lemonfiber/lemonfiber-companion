@@ -20,6 +20,7 @@ use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\WhatToDoWithIt;
 use Modules\Kernel\Api\WhatToDoWithTheDownloads;
 use Modules\Operator\Internal\AwaitsAnOutcome;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowPausingReads;
 use Modules\Operator\Internal\SwitchesTheForms;
@@ -102,6 +103,7 @@ use function view;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class WhatThisStackRuns extends NativeComponent implements AwaitsAnOutcome
 {
+    use NamesTheWordsItDraws;
     use WritesItsTaps;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;

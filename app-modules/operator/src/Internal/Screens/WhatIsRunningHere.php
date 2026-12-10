@@ -15,6 +15,7 @@ use Modules\Kernel\Api\TheAppsSettings;
 use Modules\Kernel\Api\ThisCopyOfLemonfiber;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Operator\Internal\LooksAgainWhileOpen;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowThisCopyReads;
 use Modules\Operator\Internal\ViewModels\ThisCopyTurnedOutToBe;
@@ -45,6 +46,7 @@ use Native\Mobile\Edge\NativeComponent;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class WhatIsRunningHere extends NativeComponent
 {
+    use NamesTheWordsItDraws;
     use AsksTheStackAgain;
     use LooksAgainWhileOpen;
     use OffersTheAppsSettings;

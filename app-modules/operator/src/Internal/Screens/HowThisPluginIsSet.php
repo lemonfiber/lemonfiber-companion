@@ -23,6 +23,7 @@ use Modules\Kernel\Api\TheServicesSettings;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Operator\Internal\AwaitsAnOutcome;
 use Modules\Operator\Internal\ChangesASetting;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowAPluginsSettingsRead;
 use Modules\Operator\Internal\ViewModels\WhatAPluginsSettingsShow;
@@ -46,6 +47,7 @@ use Native\Mobile\Edge\NativeComponent;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class HowThisPluginIsSet extends NativeComponent implements AwaitsAnOutcome
 {
+    use NamesTheWordsItDraws;
     use WritesItsTaps;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;

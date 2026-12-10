@@ -3,6 +3,11 @@
 
 @if ($this->answer()->went->cameBack())
 <x-operator::content>
+    @if ($this->answer()->onAScreen)
+    {{-- Opened from another screen's bar: that screen's words alone, and the
+         way to every word. --}}
+    <x-design::title>{{ __('stacks.words.on_this_screen_heading') }}</x-design::title>
+    @else
     <x-design::title>{{ __('stacks.words.heading') }}</x-design::title>
 
     {{-- Over the words and what else they are called, which is what somebody
@@ -12,6 +17,7 @@
         label="{{ __('stacks.words.search_label') }}"
         placeholder="{{ __('stacks.words.search_placeholder') }}"
     />
+    @endif
 
     @forelse ($this->answer()->words as $place => $word)
         <x-design::card>
@@ -30,12 +36,21 @@
             @endif
         </x-design::card>
     @empty
-        @if ($this->answer()->isSearching)
+        @if ($this->answer()->onAScreen)
+            {{-- Said below, by the words the machine has no entry for. --}}
+        @elseif ($this->answer()->isSearching)
             <x-design::body>{{ __('stacks.words.nothing_matched') }}</x-design::body>
         @else
             <x-design::body>{{ __('stacks.words.none') }}</x-design::body>
         @endif
     @endforelse
+
+    @if ($this->answer()->notExplained !== '')
+        <x-design::note>{{ __('stacks.words.on_this_screen_unexplained', ['words' => $this->answer()->notExplained]) }}</x-design::note>
+    @endif
+    @if ($this->answer()->onAScreen)
+        <x-design::link :label="__('stacks.words.every_word')" :goes="$this->goes()->to(AStacksScreen::Words)" />
+    @endif
 
     {{-- A word searched for that the held glossary has no entry for. Asking
          is the operator's, for that one word; the stack saying it has none

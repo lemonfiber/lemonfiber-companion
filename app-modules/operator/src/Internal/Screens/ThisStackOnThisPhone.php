@@ -17,6 +17,7 @@ use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\News\Api\KindOfNews;
 use Modules\News\Api\MarkingAsNew;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\ViewModels\AKindOfNewsAsShown;
 use Modules\Operator\Internal\WakesThisPhoneForTheStack;
 use Modules\Operator\Internal\WhereRemovingTheStackStands;
@@ -41,6 +42,7 @@ use Native\Mobile\Edge\NativeComponent;
 #[ItsContent(WhatItShowsDoes::ChangesOnlyWhenAsked)]
 final class ThisStackOnThisPhone extends NativeComponent
 {
+    use NamesTheWordsItDraws;
     use WritesItsTaps;
     use LetsGoOfARefusedSession;
     use FindsItsWayAround;

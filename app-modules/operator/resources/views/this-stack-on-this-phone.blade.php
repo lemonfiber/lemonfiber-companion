@@ -1,6 +1,7 @@
+@use('Modules\Operator\Internal\AGlossedWord')
 @use('Modules\Stacks\Api\AStacksScreen')
 @use('Modules\Operator\Internal\WhereRemovingTheStackStands')
-<x-wayfinding::stack-opens :back="$this->hasAWayBack()" :title="$this->stack()->name()->shown()" :stacks="$this->stacksToChooseFrom()" :choosing="$this->choosingAStack" />
+<x-wayfinding::stack-opens :back="$this->hasAWayBack()" :title="$this->stack()->name()->shown()" :stacks="$this->stacksToChooseFrom()" :choosing="$this->choosingAStack" :words="$this->wordsOnThisScreen(AGlossedWord::Certificate)" />
 
 <x-operator::content>
     <x-design::title>{{ __('navigation.menu.stack_settings') }}</x-design::title>

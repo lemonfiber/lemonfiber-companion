@@ -32,6 +32,7 @@ use Modules\Operator\Internal\AwaitsAnOutcome;
 use Modules\Operator\Internal\ChoosesHowTheLineIsShared;
 use Modules\Operator\Internal\FollowsOneJobAtATime;
 use Modules\Operator\Internal\LooksAgainWhileItMoves;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowTheLineChangeReads;
 use Modules\Operator\Internal\Presenters\HowTheLineReads;
@@ -75,6 +76,7 @@ use Native\Mobile\Edge\NativeComponent;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class HowTheLineIsSharedHere extends NativeComponent implements AwaitsAnOutcome
 {
+    use NamesTheWordsItDraws;
     use WritesItsTaps;
     use AsksTheStackAgain;
     use LooksAgainWhileItMoves;

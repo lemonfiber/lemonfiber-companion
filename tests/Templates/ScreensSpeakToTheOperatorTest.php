@@ -45,6 +45,8 @@ const WHAT_A_COMPONENT_IS = [
     // it, and a scroll view is a box the platform already describes by moving.
     'top-bar' => false,
     'top-bar-title' => false,
+    // An action in the bar is a control, and says the label it is given.
+    'top-bar-action' => true,
     'scroll-view' => false,
     // The platform's own pull-down gesture, which speaks for itself to a screen reader.
     'refreshable' => false,

@@ -1,8 +1,9 @@
+@use('Modules\Operator\Internal\AGlossedWord')
 @use('Modules\Operator\Internal\ViewModels\AFoldOfLinesAsShown')
 @use('Modules\Stacks\Api\AStacksScreen')
 @use('Modules\Operator\Api\HowTheColumnScrolls')
 @use('Modules\Operator\Internal\ViewModels\WhereTheLinesStart')
-<x-operator::screen-opens :title="__('health.logs_for', ['service' => $this->called()])" :back="$this->hasAWayBack()" />
+<x-operator::screen-opens :title="__('health.logs_for', ['service' => $this->called()])" :back="$this->hasAWayBack()" :words="$this->wordsOnThisScreen(AGlossedWord::Certificate)" />
 <x-wayfinding::stacks-to-choose :stacks="$this->stacksToChooseFrom()" :choosing="$this->choosingAStack" />
 
 @if ($this->answer()->went->cameBack())
