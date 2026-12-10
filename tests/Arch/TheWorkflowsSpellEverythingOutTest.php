@@ -50,9 +50,13 @@ it('names no anchor and repeats no alias in any workflow', function (): void {
         ));
 });
 
-it('runs both Swift gates on the one macOS image', function (): void {
+it('runs both Swift gates in the one job on macOS, and no other job there', function (): void {
     $ci = (string) file_get_contents(Tree::at('.github/workflows/ci.yml'));
+    preg_match_all('/^  ([\w-]+):\n/m', $ci, $jobs);
+    $onMacos = array_values(array_filter($jobs[1], static fn(string $job): bool => str_starts_with(whereAJobRuns($ci, $job), 'macos-')));
+    preg_match('/^  swift:\n(?:(?:    .*|)\n)+/m', $ci, $swift);
 
-    expect(whereAJobRuns($ci, 'typecheck'))->toStartWith('macos-')
-        ->and(whereAJobRuns($ci, 'swift'))->toBe(whereAJobRuns($ci, 'typecheck'));
+    expect($onMacos)->toBe(['swift'], 'a second job takes a macOS runner, which the Swift gates share')
+        ->and($swift[0] ?? '')->toContain('scripts/typecheck_native.sh')
+        ->and($swift[0] ?? '')->toContain('./ios/coverage.sh');
 });

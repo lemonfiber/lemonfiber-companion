@@ -19,6 +19,14 @@ const THE_PHP_GATES_A_PROOF_NEEDS = ['guards', 'checks', 'tests'];
 /** The outputs of `scope` that are not a gate it starts. */
 const WHAT_SCOPE_SAYS_BESIDE_ITS_GATES = ['tree', 'proved', 'code'];
 
+/** The job each bridge gate `scope` starts runs in, by the output that starts it. */
+const THE_JOB_EACH_BRIDGE_GATE_RUNS_IN = [
+    'typecheck' => 'swift',
+    'kotlin' => 'kotlin',
+    'swift' => 'swift',
+    'agreement' => 'agreement',
+];
+
 /** One job of the workflow: its id's line and every line indented under it, up to the next job. */
 function theProvenTreeWorkflowJob(string $id): string
 {
@@ -28,7 +36,7 @@ function theProvenTreeWorkflowJob(string $id): string
 }
 
 /**
- * Every bridge gate `scope` decides, by the output that starts it, which is also the gate's job id.
+ * Every bridge gate `scope` decides, by the output that starts it.
  *
  * @return list<string>
  */
@@ -48,10 +56,11 @@ it('records a proof only where each bridge gate scope started succeeded', functi
     $recording = theProvenTreeWorkflowJob('proved-tree');
     $gates = theBridgeGatesScopeStarts();
 
-    expect($gates)->not->toBe([], 'scope names no bridge gate, so this guard read nothing');
+    expect($gates)->not->toBe([], 'scope names no bridge gate, so this guard read nothing')
+        ->and($gates)->toEqualCanonicalizing(array_keys(THE_JOB_EACH_BRIDGE_GATE_RUNS_IN), 'scope starts a bridge gate this guard names no job for');
 
-    foreach ($gates as $gate) {
-        expect(str_contains($recording, sprintf("(needs.scope.outputs.%s != 'true' || needs.%s.result == 'success')", $gate, $gate)))
+    foreach (THE_JOB_EACH_BRIDGE_GATE_RUNS_IN as $gate => $job) {
+        expect(str_contains($recording, sprintf("(needs.scope.outputs.%s != 'true' || needs.%s.result == 'success')", $gate, $job)))
             ->toBeTrue(sprintf('a proof is recorded where the %s gate scope started did not succeed', $gate));
     }
 });
