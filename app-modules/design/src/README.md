@@ -11,7 +11,11 @@ words of the operator's quieter actions) and the hex each paints in the
 member's theme and in the operator's, both from the brand's ink theme. Only
 the operator's theme paints a severity as one, and lemon as words only in
 own-action; the member's paints those roles as text, as the raised surface and
-as muted text. `Api\WhoseTheme` names the two themes, and whose session a
+as muted text. Each role declares what it is drawn as, `Api\DrawnAs`: a
+foreground, a ground, a fill, a glyph, or words on one fill. Which roles may be
+set as words is computed from that and the measured contrast: a foreground at
+WCAG AA on every ground in both themes, or words on a fill at AA on that fill.
+`Api\WhoseTheme` names the two themes, and whose session a
 screen is drawn for chooses between them.
 `Api\Theme::resolver()` is what the composition root gives EDGE's
 `TailwindParser` for the screen on view, as its light and its dark resolver

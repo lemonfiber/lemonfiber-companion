@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\Design\Api;
 
+use function array_filter;
+use function array_values;
+use function mb_strlen;
+use function mb_substr;
+
+use Modules\Design\Internal\Contrast;
+
 /**
  * Every colour role this surface asserts, with the hex it paints in each theme.
  *
@@ -92,6 +99,15 @@ enum ThemeToken: string
      */
     case OwnAction = 'own-action';
 
+    /** The contrast words need on what they are read on: WCAG AA for body text. */
+    public const float READABLE = 4.5;
+
+    /** The contrast a glyph needs on what it is drawn on: WCAG's for a graphic. */
+    public const float VISIBLE = 3.0;
+
+    /** How a role on a fill begins its name, before the name of that fill. */
+    private const string ON_A_FILL = 'on-';
+
     /** The brand's `lemon`. */
     private const string LEMON = '#F0C419';
 
@@ -156,22 +172,65 @@ enum ThemeToken: string
         };
     }
 
+    /** What this role is drawn as, which decides what it is measured against. */
+    public function drawnAs(): DrawnAs
+    {
+        return match ($this) {
+            self::Text, self::Muted, self::Faint, self::OwnAction => DrawnAs::Foreground,
+            self::Surface, self::Raised => DrawnAs::Ground,
+            self::Accent, self::Line, self::WarnTint, self::AlarmTint => DrawnAs::Fill,
+            self::Ok, self::Warn, self::Alarm, self::Activity, self::OnAlarm => DrawnAs::Glyph,
+            self::OnAccent => DrawnAs::OnAFill,
+        };
+    }
+
+    /** The WCAG 2 contrast ratio between this role and another, as both paint in one theme. */
+    public function contrastWith(self $other, WhoseTheme $theme): float
+    {
+        return Contrast::between($this->in($theme), $other->in($theme));
+    }
+
     /**
      * Whether this role may appear in a `text-theme-*` class.
      *
-     * `lemon` is a fill rather than a foreground, and a surface or a line is a
-     * ground. `on-accent` is text only on an accent fill; no rule can see the
-     * fill from a class string, because it is often on the parent. A severity
-     * colours a glyph beside the words that say the state, and never the words,
-     * and `on-alarm` is a glyph on an alarm fill. `own-action` is the one role
-     * that paints lemon as words, and only in the operator's theme.
+     * Computed rather than listed: a foreground or a role on a fill that
+     * measures at {@see self::READABLE} or better on everything it is read on,
+     * in both themes. A fill, a ground and a glyph are never words, whatever
+     * they measure.
      */
     public function safeAsText(): bool
     {
-        return match ($this) {
-            self::Text, self::Muted, self::Faint, self::OnAccent, self::OwnAction => true,
-            self::Accent, self::Surface, self::Raised, self::Line,
-            self::Ok, self::Warn, self::Alarm, self::Activity, self::WarnTint, self::AlarmTint, self::OnAlarm => false,
+        $readOn = $this->readOn();
+
+        foreach (WhoseTheme::cases() as $theme) {
+            foreach ($readOn as $ground) {
+                if ($this->contrastWith($ground, $theme) < self::READABLE) {
+                    return false;
+                }
+            }
+        }
+
+        return $readOn !== [];
+    }
+
+    /**
+     * What this role is read on: every ground for a foreground, its own fill
+     * for a role on a fill, and nothing for a role that is never words.
+     *
+     * A role on a fill whose name names no role is read on itself, which
+     * measures 1:1 and so is never words.
+     *
+     * @return list<self>
+     */
+    private function readOn(): array
+    {
+        return match ($this->drawnAs()) {
+            DrawnAs::Foreground => array_values(array_filter(
+                self::cases(),
+                static fn(self $role): bool => $role->drawnAs() === DrawnAs::Ground,
+            )),
+            DrawnAs::OnAFill => [self::tryFrom(mb_substr($this->value, mb_strlen(self::ON_A_FILL))) ?? $this],
+            DrawnAs::Ground, DrawnAs::Fill, DrawnAs::Glyph => [],
         };
     }
 }

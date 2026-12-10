@@ -7,7 +7,7 @@
 # request that changes whether a requirement is met changes its row.
 
 requirement = [
-  { id = "DES-R15", state = "partial", evidence = ["tests/Templates/ThemeColourIsNotSetAsTextTest.php", "app-modules/design/src/Api/ThemeToken.php", "app-modules/design/tests/Api/ThemeTokenTest.php::sets every text pairing at AA or better, in both themes"] },
+  { id = "DES-R15", state = "done", evidence = ["app-modules/design/src/Api/DrawnAs.php", "app-modules/design/src/Api/ThemeToken.php", "app-modules/design/tests/Api/ThemeTokenTest.php::computes the words from what each role is drawn as and what it measures", "app-modules/design/tests/Api/ThemeTokenTest.php::sets every text pairing at AA or better, in both themes", "tests/Templates/ThemeColourIsNotSetAsTextTest.php"] },
   { id = "DES-R18", state = "done", evidence = ["app-modules/design/src/Api/ThemeToken.php", "tests/Feature/TheAccentIsTheBrandsTest.php", "app-modules/design/tests/Api/ThemeTokenTest.php::sets as text only the roles that are foregrounds", "tests/Templates/ThemeColourIsNotSetAsTextTest.php", "tests/Templates/ThemeColourIsNotSetAsTextTest.php::sets no unreadable theme colour as text"] },
   { id = "DES-R28", state = "done", evidence = ["tests/Arch/NoSettingChoosesTheThemeTest.php", "tests/Contract/TakesTheThemeItOpensOverContractTest.php"] },
   { id = "DES-R29", state = "done", evidence = ["app-modules/design/src/Api/ThemeToken.php", "app-modules/design/tests/Api/ThemeTokenTest.php", "tests/Arch/BrandPaletteParityTest.php"] },
