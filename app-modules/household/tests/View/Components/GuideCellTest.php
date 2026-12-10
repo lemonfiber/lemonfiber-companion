@@ -61,14 +61,14 @@ it('letters several programmes drawn together with how many and the time they ru
         ->and(new GuideCell(app(Translator::class), $cell, 'NPO 1')->named)->toBe('Two programmes, 20:30–20:42');
 });
 
-it('draws the cut-off edge of a programme with its title and nothing to press', function (): void {
+it('draws the cut-off edge of a programme as its outline alone, with nothing to press', function (): void {
     $cell = WhatACellSays::aProgramme('The film', '18:30–20:05', '', 20, 'aboutTheProgramme(0, 0)', isOnNow: false, at: 0)->cutOff();
     $drawn = WhatMarkupDraws::drawn('<x-household::guide-cell :cell="$cell" channel="NPO 1" />', ['cell' => $cell]);
 
     expect($drawn['type'] ?? null)->toBe('column')
         ->and(json_encode($drawn))->not->toContain('pressable')
         ->and(json_encode($drawn))->not->toContain('on_press')
-        ->and(WhatMarkupDraws::outline('<x-household::guide-cell :cell="$cell" channel="NPO 1" />', ['cell' => $cell]))->toContain('The film');
+        ->and(WhatMarkupDraws::outline('<x-household::guide-cell :cell="$cell" channel="NPO 1" />', ['cell' => $cell]))->not->toContain('The film');
 });
 
 it('says a programme in the list of several as its own cell would be said', function (): void {

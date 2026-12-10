@@ -19,7 +19,7 @@
                 <native:column class="h-8" />
                 @forelse ($this->guide()->rows as $row)
                 <native:pressable class="w-28 h-16 min-h-12 justify-center" a11y-label="{{ __('household.guide.channel_named', ['channel' => $row->shown]) }}" :press-opacity="0.6" @press="{{ $row->tap }}">
-                    <native:text class="text-[12] font-medium text-theme-muted" font="DMMono-Medium" :fixed-size="true" :max-lines="1">{{ $row->number }}</native:text>
+                    <native:text class="text-[12] font-medium text-theme-muted" font="DMMono-Medium" :fixed-size="true">{{ $row->number }}</native:text>
                     <native:text class="text-[15] font-extrabold text-theme-text" font="GolosText-ExtraBold" :fixed-size="true" :max-lines="2">{{ $row->name }}</native:text>
                 </native:pressable>
                 @empty
@@ -30,7 +30,7 @@
             <native:column class="gap-1">
                 <native:row class="h-8">
                     @forelse ($this->guide()->marks as $mark)
-                    <native:text class="text-[12] font-medium text-theme-muted" font="DMMono-Medium" :width="$mark->width" :fixed-size="true" :max-lines="1">{{ $mark->time }}</native:text>
+                    <native:text class="text-[12] font-medium text-theme-muted" font="DMMono-Medium" :width="$mark->width" :fixed-size="true">{{ $mark->time }}</native:text>
                     @empty
                     {{-- No programme reaches past now, so no half hour is drawn. --}}
                     @endforelse

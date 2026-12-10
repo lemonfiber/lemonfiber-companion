@@ -258,7 +258,7 @@ it('leads with what is theirs: what arrived for them, then what is on its way, i
         ->and(array_map(static fn(WhatOnePosterSays $poster): string => $poster->titled, $rows[1]->posters))->toBe(['Heat', 'Severance', 'Alien']);
 });
 
-it('draws a music or book ask with its kind, opening its own page, named or not, and a film ask opening nothing', function (): void {
+it('draws every ask opening its own page, named or not, and a music or book ask with its kind', function (): void {
     $screen = theShelfScreen(AShelfThatWasRead::holding(aShelfOfThree()), owing: AMemberWhoIsOwed::asking(Requested::of(
         Wanted::of(RequestId::named('music-3'), 'Robin', 'Rumours', KindOfRequest::Album, Size::unknown(), HowARequestStands::said(Waiting::Here)),
         Wanted::of(RequestId::named('books-1'), 'Robin', 'Discworld', KindOfRequest::BookSeries, Size::unknown(), HowARequestStands::said(Waiting::Getting)),
@@ -271,7 +271,7 @@ it('draws a music or book ask with its kind, opening its own page, named or not,
     expect(array_map(static fn(WhatOnePosterSays $poster): array => [$poster->titled, $poster->above, $poster->keyed, $poster->goes], [...$rows[0]->posters, ...$rows[1]->posters]))->toBe([
         ['Rumours', 'household.poster.above_standing_kind', ['standing' => 'household.asked.here', 'kind' => 'household.request_kind.album'], sprintf('/stacks/%s/asked/music-3', $stack)],
         ['Discworld', 'household.poster.above_standing_kind', ['standing' => 'household.asked.getting', 'kind' => 'household.request_kind.book_series'], sprintf('/stacks/%s/asked/books-1', $stack)],
-        ['Heat', 'household.asked.getting', ['standing' => 'household.asked.getting'], null],
+        ['Heat', 'household.asked.getting', ['standing' => 'household.asked.getting'], sprintf('/stacks/%s/asked/7', $stack)],
         ['household.not_yet_named.theirs.author', 'household.asked.getting', ['title' => 'household.not_yet_named.theirs.author', 'standing' => 'household.asked.getting'], sprintf('/stacks/%s/asked/books-2', $stack)],
     ])
         ->and($rows[0]->posters[0]->plays)->toBeNull()
@@ -300,7 +300,7 @@ it('letters a music or book ask where no cover comes back', function (): void {
     expect($screen->theirOwn()->rows[0]->posters[0]->pictured)->toBeNull();
 });
 
-it('draws each request as a poster saying where it stands, opening nothing, ahead of the house\'s own', function (): void {
+it('draws each request as a poster saying where it stands, opening its own page, ahead of the house\'s own', function (): void {
     $drawn = WhatTheDeviceWouldDraw::by(theShelfScreen(AShelfThatWasRead::holding(aShelfOfThree()), owing: AMemberWhoIsOwed::asking(whatTheyAskedFor())));
     $said = $drawn->said();
     $ready = array_search(__('household.shelf.ready_for_you'), $said, strict: true);
@@ -313,7 +313,7 @@ it('draws each request as a poster saying where it stands, opening nothing, ahea
             'Dune',
         ])
         ->and($ready)->toBeLessThan(whereHomeSays($said, WhatMarkupDraws::words('household.title.play')))
-        ->and($drawn->offers())->not->toContain(sprintf('Dune, %s', WhatMarkupDraws::words(Waiting::Here->saidToTheMember())));
+        ->and($drawn->offers())->toContain(sprintf('Dune, %s', WhatMarkupDraws::words(Waiting::Here->saidToTheMember())));
 });
 
 it('draws the hero after their own rows, at the head of the house\'s, where they have titles of their own', function (): void {
