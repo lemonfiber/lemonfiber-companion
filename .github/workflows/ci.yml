@@ -728,14 +728,21 @@ jobs:
       COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
 
   # Records that every gate passed on this tree, so a later run on the same
-  # tree — see `scope` — does not test it again. Only where the PHP gates
-  # actually ran and nothing it waits on failed or was cancelled: a skipped PHP
-  # gate proved nothing. A bridge gate is skipped where nothing it reads moved
-  # against the base, so it passed here or had nothing to check.
+  # tree — see `scope` — does not test it again. Only where each PHP gate and
+  # each bridge gate `scope` started succeeded, and nothing it waits on failed
+  # or was cancelled: a gate that never ran, such as one no runner took up,
+  # proved nothing. A bridge gate `scope` did not start had nothing to check.
   proved-tree:
     name: record the proven tree
     needs: [scope, guards, checks, typecheck, kotlin, swift, agreement, tests, sonar, mutation]
-    if: ${{ !cancelled() && needs.scope.outputs.code == 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    if: >-
+      ${{ !cancelled() && needs.scope.outputs.code == 'true'
+      && needs.guards.result == 'success' && needs.checks.result == 'success' && needs.tests.result == 'success'
+      && (needs.scope.outputs.typecheck != 'true' || needs.typecheck.result == 'success')
+      && (needs.scope.outputs.kotlin != 'true' || needs.kotlin.result == 'success')
+      && (needs.scope.outputs.swift != 'true' || needs.swift.result == 'success')
+      && (needs.scope.outputs.agreement != 'true' || needs.agreement.result == 'success')
+      && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
