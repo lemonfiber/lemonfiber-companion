@@ -51,4 +51,5 @@ requirement = [
   { id = "N3-R43", state = "done", evidence = ["app-modules/operator/resources/views/sign-into-a-stack.blade.php", "app-modules/operator/src/Internal/Screens/SigningInByACode.php", "tests/Feature/SigningInByACodeTest.php"] },
   { id = "N3-R44", state = "done", evidence = ["app-modules/operator/src/Internal/Screens/SigningInByACode.php", "app-modules/sdk/src/Api/Admissions.php", "app-modules/kernel/src/Api/AWaitingCode.php", "tests/Feature/SigningInByACodeTest.php", "tests/Contract/AdmittingByACodeContractTest.php"] },
   { id = "N3-R45", state = "done", evidence = ["app-modules/household/src/Internal/Playing/PutsATitleOnScreen.php", "tests/Feature/PlayingATitleTest.php", "tests/Feature/EveryActionTheStackTakesTest.php"] },
+  { id = "N3-R46", state = "done", evidence = ["app-modules/household/src/Internal/Screens/YourCornerOfTheHouse.php", "app-modules/household/resources/views/your-corner-of-the-house.blade.php", "app-modules/sdk/src/Api/Welcomers.php", "tests/Feature/WatchingOnAnotherDeviceTest.php", "tests/Contract/LettingADeviceInContractTest.php"] },
 ]

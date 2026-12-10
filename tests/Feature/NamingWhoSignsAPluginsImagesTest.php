@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Modules\Kernel\Api\Address;
+use Modules\Kernel\Api\ARefusalInItsWords;
 use Modules\Kernel\Api\Fingerprint;
 use Modules\Kernel\Api\HowExtendingItIsGoing;
 use Modules\Kernel\Api\Job;
@@ -11,6 +12,7 @@ use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\StackId;
 use Modules\Kernel\Api\StackName;
 use Modules\Kernel\Api\ThePlugins;
+use Modules\Kernel\Api\WhatTheRefusalNamed;
 use Modules\Operator\Internal\Screens\WhatExtendsThisStack;
 use Tests\Support\APluginAsItArrives;
 use Tests\Support\APluginsImagesAsTheyArrive;
@@ -63,6 +65,21 @@ function aSigningLine(string $key, array $with = []): string
     $said = __($key, $with);
 
     return is_string($said) ? $said : '';
+}
+
+/**
+ * The line for each image Tdarr pins, with what vouched for it in the stack's words. Named for this file.
+ *
+ * @return list<string>
+ */
+function theImageLines(): array
+{
+    return [
+        aSigningLine('plugins.image', ['service' => 'tdarr', 'image' => 'ghcr.io/haveagitgat/tdarr:2.1.0', 'digest' => APluginsImagesAsTheyArrive::DIGEST]),
+        aSigningLine('plugins.image_signed', ['because' => 'the operator\'s key SHA256:k1']),
+        aSigningLine('plugins.image_unproven', ['because' => 'No key was named for it']),
+        aSigningLine('plugins.image_refused', ['because' => 'Its signature does not verify against any key named']),
+    ];
 }
 
 /** The screen rehearsing an install from a source typed. Named for this file. */
@@ -165,13 +182,7 @@ it('draws each image an installed plugin pins with what vouched for it in the st
     $screen = theSigningScreen(AStackThatExtendsItself::listing(APluginsImagesAsTheyArrive::theListing()));
     $said = WhatTheDeviceWouldDraw::by($screen)->said();
 
-    expect($said)->toContain(
-        aSigningLine('plugins.images'),
-        aSigningLine('plugins.image', ['service' => 'tdarr', 'image' => 'ghcr.io/haveagitgat/tdarr:2.1.0', 'digest' => APluginsImagesAsTheyArrive::DIGEST]),
-        aSigningLine('plugins.image_signed', ['because' => 'the operator\'s key SHA256:k1']),
-        aSigningLine('plugins.image_unproven', ['because' => 'No key was named for it']),
-        aSigningLine('plugins.image_refused', ['because' => 'Its signature does not verify against any key named']),
-    );
+    expect($said)->toContain(aSigningLine('plugins.images'), ...theImageLines());
 });
 
 it('says a plugin\'s record names no images where it names none', function (): void {
@@ -201,4 +212,40 @@ it('takes back no key for an update of a plugin the catalogue signed', function 
     $screen->forgetTheKey(0);
 
     expect($extending->asked())->toBe(['list', 'rehearse update:tdarr:tdarr', 'after:j-1']);
+});
+
+it('draws each image a rehearsed install would pin with what would vouch for it', function (): void {
+    $screen = theSigningScreen(AStackThatExtendsItself::listing(APluginAsItArrives::theListing(), ...rehearsedEachTime(APluginAsItArrives::aReadingOf(APluginsImagesAsTheyArrive::unsigned()), 1)));
+    aTypedSourceRehearsed($screen);
+
+    expect(WhatTheDeviceWouldDraw::by($screen)->said())->toContain(...theImageLines());
+});
+
+it('draws each image a rehearsed update would pin with what would vouch for it', function (): void {
+    $screen = theSigningScreen(AStackThatExtendsItself::listing(APluginAsItArrives::theListing(), ...rehearsedEachTime(APluginAsItArrives::anUpdateReadingOf(APluginsImagesAsTheyArrive::unsigned()), 1)));
+    $screen->answer();
+    $screen->actOnTheRow('update', 0);
+    $screen->whileItRuns();
+
+    expect(WhatTheDeviceWouldDraw::by($screen)->said())->toContain(...theImageLines());
+});
+
+it('draws a rehearsal refused for the keys named in the stack\'s words', function (): void {
+    $refused = 'No key named verifies ghcr.io/haveagitgat/tdarr:2.1.0';
+    $extending = AStackThatExtendsItself::listing(
+        APluginAsItArrives::theListing(),
+        ...[
+            ...rehearsedEachTime(APluginAsItArrives::theReading(), 1),
+            HowExtendingItIsGoing::underway(Job::named('j-2')),
+            HowExtendingItIsGoing::refused(ARefusalInItsWords::said($refused, 'Nothing was installed and nothing was written.', WhatTheRefusalNamed::nothing())),
+        ],
+    );
+    $screen = theSigningScreen($extending);
+    aTypedSourceRehearsed($screen);
+    $screen->pastedKey = APluginsImagesAsTheyArrive::KEY;
+    $screen->nameAKey();
+    $screen->whileItRuns();
+
+    expect(WhatTheDeviceWouldDraw::by($screen)->said())->toContain($refused)
+        ->and($extending->asked())->toBe(['rehearse:tdarr', 'after:j-1', sprintf('rehearse:tdarr signed by %s', APluginsImagesAsTheyArrive::KEY), 'after:j-2']);
 });
