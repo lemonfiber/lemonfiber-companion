@@ -753,3 +753,12 @@ it('leads to what the operator told lemonfiber to leave alone from a connection 
         ->and(count($declared))->toBe(17)
         ->and(array_values(array_filter(WhatTheDeviceWouldDraw::by($screen)->offers(), static fn(string $offer): bool => in_array($offer, $named, strict: true))))->toBe([__('stacks.left_alone.open_for', ['what' => 'J'])]);
 });
+
+it('says beside the run it offers that the stack gives no bound for what a run disturbs, and says it no more while one runs', function (): void {
+    $screen = theWiringScreen(AStackThatWires::answering(WhatBecameOfTheWiring::underway(Job::named('j-1'))));
+    $offered = WhatTheDeviceWouldDraw::by($screen)->said();
+    $screen->wire();
+
+    expect($offered)->toContain(__('health.disturbance_not_said'))
+        ->and(WhatTheDeviceWouldDraw::by($screen)->said())->not->toContain(__('health.disturbance_not_said'));
+});

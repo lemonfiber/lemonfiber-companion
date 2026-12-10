@@ -418,3 +418,12 @@ it('says the session has ended when it is lost while a run is followed, and foll
         ->and($screen->awaitsAnOutcome())->toBeFalse()
         ->and($asking->followed())->toBe([AStackThatSaysWhatRunsOnASchedule::THE_RUN]);
 });
+
+it('says before the yes that the stack gives no bound for what a run disturbs or how long it takes', function (): void {
+    $screen = theScheduleScreen(aStackThatRunsOneNow(WhatBecameOfTheWork::noOutcome()));
+    $before = WhatTheDeviceWouldDraw::by($screen)->said();
+    $screen->askToRun('unpackerr');
+
+    expect(WhatTheDeviceWouldDraw::by($screen)->said())->toContain(aScheduleLine('health.disturbance_not_said'))
+        ->and($before)->not->toContain(aScheduleLine('health.disturbance_not_said'));
+});

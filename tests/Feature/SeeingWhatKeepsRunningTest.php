@@ -582,3 +582,16 @@ it('points a machine that keeps nothing running to the machine, and offers no se
     expect($drawn->said())->toContain(__('stacks.keeps_nothing_running'), __('stacks.keeps_nothing_running_action'))
         ->and($drawn->offers())->toBe([__('health.ask_again'), __('stacks.guard.road_in')]);
 });
+
+it('says before the yes what handing one command over or back does to the machine, and to that command alone', function (Closure $asks, string $means): void {
+    $stack = AStackThatHosts::with(aMachineWithTheGuardAndTheBootStart());
+    $screen = theHostingScreen($stack);
+    $asks($screen);
+    $drawn = WhatTheDeviceWouldDraw::by($screen)->said();
+
+    expect($drawn)->toContain(__($means))
+        ->and($stack->told())->toBe([]);
+})->with([
+    'keeping it running' => [static fn(WhatKeepsRunningHere $screen) => $screen->wouldInstall('watch'), 'stacks.handing_over_means.install'],
+    'taking it back' => [static fn(WhatKeepsRunningHere $screen) => $screen->wouldRemove('boot'), 'stacks.handing_over_means.remove'],
+]);

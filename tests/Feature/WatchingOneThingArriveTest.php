@@ -738,3 +738,12 @@ it('asks after a running walk once a wake and takes its own stream once, holding
         ->and($narrating->asked() - $taken)->toBe(3)
         ->and($ports)->not->toContain(HearingTheJobs::class);
 });
+
+it('says before a walk that it fetches as a fetch does, open-ended, and says it no more while the walk runs', function (): void {
+    $screen = TheWalkthroughScreenOfTheLoft::theWalkthroughScreen(AStackThatWalksThrough::whichWalked(HowTheWalkthroughIsGoing::stillRunning()));
+    $before = WhatTheDeviceWouldDraw::by($screen)->said();
+    $screen->walk();
+
+    expect($before)->toContain(__('health.fetch_may_take_long'), __('health.fetch_unbounded'))
+        ->and(WhatTheDeviceWouldDraw::by($screen)->said())->not->toContain(__('health.fetch_may_take_long'));
+});

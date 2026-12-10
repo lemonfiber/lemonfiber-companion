@@ -297,3 +297,14 @@ it('asks once a frame, and again when asked again', function (): void {
 
     expect($finding->asked())->toBe(['subtitles', 'subtitles']);
 });
+
+it('says before any fetch that the stack gives no bound for it, and that the proof is one fetch the stack picks', function (): void {
+    $missing = WhatTheDeviceWouldDraw::by(theSubtitlesScreen(AStackThatFindsSubtitles::with(aFinderMissingTwo())))->said();
+
+    $noneMissing = WhatTheDeviceWouldDraw::by(theSubtitlesScreen(AStackThatFindsSubtitles::with(aFinderMissingNone())))->said();
+
+    expect($missing)->toContain(aSubtitlesLine('subtitles.now.fetching_has_no_bound'))
+        ->and($missing)->toContain(aSubtitlesLine('subtitles.now.the_proof_is_one_fetch'))
+        ->and($noneMissing)->not->toContain(aSubtitlesLine('subtitles.now.fetching_has_no_bound'))
+        ->and($noneMissing)->toContain(aSubtitlesLine('subtitles.now.the_proof_is_one_fetch'));
+});

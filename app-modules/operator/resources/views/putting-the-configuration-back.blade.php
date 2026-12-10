@@ -54,6 +54,7 @@
     @endforelse
 
     @if ($this->answer()->mayBeAgreedTo)
+        <x-design::note>{{ __('health.disturbance_not_said') }}</x-design::note>
         <x-operator::offered-action :label="__('stacks.reset.put_them_back')" tap="agree()" :offer="$this->offered(WhatToChange::BackToItsOwn)" />
     @endif
 @endif
