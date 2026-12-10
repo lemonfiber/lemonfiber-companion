@@ -7,6 +7,6 @@
 # request that changes whether a requirement is met changes its row.
 
 requirement = [
-  { id = "E5-R6", state = "partial", evidence = ["app-modules/kernel/src/Api/Release.php", "app-modules/kernel/src/Api/WhatAReleaseDelivers.php", "tests/Contract/KeepingCurrentContractTest.php", "tests/Support/WhatThisAppDoesNotRead.php"] },
-  { id = "E5-R10", state = "partial", evidence = ["app-modules/kernel/src/Api/WhatAReleaseDelivers.php", "tests/Contract/KeepingCurrentContractTest.php"] },
+  { id = "E5-R6", state = "done", evidence = ["app-modules/kernel/src/Api/Release.php", "app-modules/kernel/src/Api/WhatAReleaseDelivers.php", "tests/Contract/KeepingCurrentContractTest.php", "tests/Support/WhatThisAppDoesNotRead.php", "tests/Feature/SeeingHowCurrentAStackIsTest.php::draws what the running release changed where the notes describe it, and withholds nothing", "tests/Feature/SeeingWhatIsRunningTest.php::leads to which versions run, and what the running release changed"] },
+  { id = "E5-R10", state = "done", evidence = ["app-modules/kernel/src/Api/WhatAReleaseDelivers.php", "tests/Contract/KeepingCurrentContractTest.php", "tests/Feature/SeeingHowCurrentAStackIsTest.php::says which releases the household would notice"] },
 ]

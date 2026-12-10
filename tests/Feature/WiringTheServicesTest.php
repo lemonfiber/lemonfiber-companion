@@ -628,6 +628,21 @@ it('draws a contest as one, naming every claimant in the contest\'s order with w
         ->and($contest?->choices)->toBe(['plex', 'jellyfin']);
 });
 
+it('says a claimant the stack gave no origin for came from nobody knows where, and never draws it as the stack\'s own', function (): void {
+    $contest = TheLinks::of(WhatNothingFills::none(), aLinkAskingFor(
+        'seerr',
+        'media-server',
+        Services::none(),
+        WhatSettledIt::contested(Services::these(ServiceId::called('plex'), ServiceId::called('emby'))),
+        AClaimant::of(ServiceId::called('plex'), WhoPutItThere::plugin('plex')),
+    ));
+    $drawn = WhatTheDeviceWouldDraw::onTheSecondFrame(theWiringScreen(AStackThatWires::answering(), linking: AStackThatSaysWhatAnswersWhat::with($contest)))->said();
+
+    expect($drawn)->toContain(__('stacks.outbound.theirs.origin.unsaid'))
+        ->and($drawn)->toContain(__(WhoSetIt::Plugin->ofAService(), ['named' => 'plex']))
+        ->and($drawn)->not->toContain(__(WhoSetIt::Bundled->ofAService()));
+});
+
 it('says the stack asks nothing of its services where it wires nothing, and is not a wiring it could not read', function (): void {
     $drawn = WhatTheDeviceWouldDraw::onTheSecondFrame(theWiringScreen(AStackThatWires::answering(), linking: AStackThatSaysWhatAnswersWhat::with(TheLinks::of(WhatNothingFills::none()))))->said();
 

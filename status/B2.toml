@@ -7,7 +7,7 @@
 # request that changes whether a requirement is met changes its row.
 
 requirement = [
-  { id = "B2-R10", state = "partial", evidence = ["app-modules/kernel/tests/Api/HowAServiceRunsTest.php"] },
-  { id = "B2-R15", state = "partial", evidence = ["app-modules/kernel/src/Api/HowAServiceRuns.php", "app-modules/kernel/tests/Api/DaemonTest.php", "app-modules/kernel/tests/Api/DaemonsTest.php"] },
+  { id = "B2-R10", state = "done", evidence = ["app-modules/kernel/tests/Api/HowAServiceRunsTest.php", "app-modules/kernel/tests/Api/HowAServiceRunsTest.php::the seven states an operator must be told apart are each here", "app-modules/operator/tests/Internal/Presenters/HowAServiceReadsTest.php::draws each state a service can be in with its own tone"] },
+  { id = "B2-R15", state = "done", evidence = ["app-modules/kernel/src/Api/HowAServiceRuns.php", "app-modules/kernel/tests/Api/DaemonTest.php", "app-modules/kernel/tests/Api/DaemonsTest.php", "app-modules/kernel/tests/Api/HowAServiceRunsTest.php::nothing this stack does not run can be told to do anything", "tests/Feature/DecidingWhatToDoWithOneThingTest.php::offers only the verbs this one state can take"] },
   { id = "B2-R16", state = "partial", evidence = ["app-modules/kernel/src/Api/AgreedTo.php", "app-modules/kernel/src/Api/Supervising.php", "app-modules/kernel/tests/Api/AgreedToTest.php", "app-modules/sdk/tests/Api/ClientsThatAskWhatIsOfferedTest.php"] },
 ]

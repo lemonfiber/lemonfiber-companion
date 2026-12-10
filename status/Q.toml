@@ -7,7 +7,7 @@
 # request that changes whether a requirement is met changes its row.
 
 requirement = [
-  { id = "Q-R64", state = "partial", evidence = [".github/workflows/ci.yml", "sonar-project.properties", "tests/Arch/EveryGateReadsEveryTreeTest.php::every tree the scanner is pointed at is on disk"] },
-  { id = "Q-R66", state = "partial", evidence = [".docs/architecture/tests.md", "tests/Arch/EveryRuleHasSubjectsFindsThemTest.php", "tests/Guards/TheReadingRefusesWhatItCannotFollowTest.php"] },
-  { id = "Q-R72", state = "partial", evidence = ["app-modules/dx/src/Api/AStandInStack.php", "tests/Arch/EveryStandInReplacesItsOwnPortTest.php", "tests/Arch/NoStandInCanReachAReleaseTest.php"] },
+  { id = "Q-R64", state = "done", evidence = [".github/workflows/ci.yml", "sonar-project.properties", "tests/Arch/EveryGateReadsEveryTreeTest.php::every tree the scanner is pointed at is on disk", "tests/Arch/NoSonarIssueIsLeftOpenTest.php::holds every pull request to no open Sonar issue"] },
+  { id = "Q-R66", state = "done", evidence = [".docs/architecture/tests.md", "tests/Arch/EveryRuleHasSubjectsFindsThemTest.php", "tests/Guards/TheReadingRefusesWhatItCannotFollowTest.php", "tests/Guards/EveryRuleRefusesAViolationTest.php::has a fixture for every rule that claims to be enforced", "tests/Guards/EveryRuleRefusesAViolationTest.php::the suite fails every rule it is supposed to"] },
+  { id = "Q-R72", state = "done", evidence = ["app-modules/dx/src/Api/AStandInStack.php", "tests/Arch/EveryStandInReplacesItsOwnPortTest.php", "tests/Arch/NoStandInCanReachAReleaseTest.php"] },
 ]

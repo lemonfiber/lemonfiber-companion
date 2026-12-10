@@ -6,6 +6,7 @@ namespace Modules\Operator\Internal\Presenters;
 
 use function count;
 
+use Modules\Kernel\Api\AClaimant;
 use Modules\Kernel\Api\ALink;
 use Modules\Kernel\Api\ARefusalInItsWords;
 use Modules\Kernel\Api\Capability;
@@ -15,6 +16,7 @@ use Modules\Kernel\Api\Services;
 use Modules\Kernel\Api\TheClaimants;
 use Modules\Kernel\Api\TheLinks;
 use Modules\Kernel\Api\WhatSettledIt;
+use Modules\Kernel\Api\WhoSetIt;
 use Modules\Kernel\Api\WhoSettledIt;
 use Modules\Kernel\Api\WhyItWasChosen;
 use Modules\Operator\Internal\AsText;
@@ -23,6 +25,7 @@ use Modules\Operator\Internal\ViewModels\AClaimantAsShown;
 use Modules\Operator\Internal\ViewModels\ALinkAsShown;
 use Modules\Operator\Internal\ViewModels\HowTheReadingWent;
 use Modules\Operator\Internal\ViewModels\TheLinksTurnedOutToBe;
+use Modules\Operator\Internal\ViewModels\WhereARowSaysItCameFrom;
 use Modules\Operator\Internal\WhatTheCatalogueNames;
 
 /**
@@ -36,6 +39,9 @@ final readonly class HowTheLinksRead
 {
     /** How many claimants it takes for there to be a choice between them. */
     private const int A_CHOICE = 2;
+
+    /** What a claimant the stack named without saying where it came from reads as. */
+    private const string NO_ORIGIN_SAID = 'stacks.outbound.theirs.origin.unsaid';
 
     /**
      * This device no longer holds a session for that stack.
@@ -213,7 +219,7 @@ final readonly class HowTheLinksRead
         $shown = [];
 
         foreach ($claimants as $claimant) {
-            $shown[] = new AClaimantAsShown($claimant->service()->named(), new HowAnOriginReads()->of($claimant->from()));
+            $shown[] = $this->claimant($claimant);
         }
 
         return $shown;
@@ -232,17 +238,29 @@ final readonly class HowTheLinksRead
         $shown = [];
 
         foreach ($contesting as $candidate) {
-            $from = null;
-
-            foreach ($claimants as $claimant) {
-                if ($claimant->service()->isTheSameAs($candidate)) {
-                    $from = new HowAnOriginReads()->of($claimant->from());
-                }
-            }
-
-            $shown[] = new AClaimantAsShown($candidate->named(), $from);
+            $shown[] = $this->candidate($candidate, $claimants);
         }
 
         return $shown;
+    }
+
+    /** One candidate with where the stack said it came from, or of unknown origin where it said nothing of it. */
+    private function candidate(ServiceId $candidate, TheClaimants $claimants): AClaimantAsShown
+    {
+        foreach ($claimants as $claimant) {
+            if ($claimant->service()->isTheSameAs($candidate)) {
+                return $this->claimant($claimant);
+            }
+        }
+
+        return new AClaimantAsShown($candidate->named(), new WhereARowSaysItCameFrom(WhoSetIt::Unknown), self::NO_ORIGIN_SAID);
+    }
+
+    /** One claimant with where it came from. */
+    private function claimant(AClaimant $claimant): AClaimantAsShown
+    {
+        $from = new HowAnOriginReads()->of($claimant->from());
+
+        return new AClaimantAsShown($claimant->service()->named(), $from, $from->came->ofAService());
     }
 }
