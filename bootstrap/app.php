@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Bootstrap\Composition\HearsWhatWokeTheApp;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -21,8 +22,8 @@ use Illuminate\Foundation\Configuration\Middleware;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__ . '/../routes/native.php',
-        commands: __DIR__ . '/../routes/console.php',
     )
+    ->withCommands([HearsWhatWokeTheApp::class])
     ->withMiddleware(static function (Middleware $middleware): void {
         //
     })

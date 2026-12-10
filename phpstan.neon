@@ -207,6 +207,10 @@ parameters:
                 # capability's table is created by one in its own
                 # `database/migrations`, and there is no other way to be one.
                 - Illuminate\Database\Migrations\Migration
+                # The command a wake runs. Laravel runs a command class or a
+                # closure bound to one, and a closure lives where no coverage
+                # report measures it.
+                - Illuminate\Console\Command
                 # The plugin's scanner builder, so a suite can run the scanner
                 # adapter at all. `PendingScanner::scan()` reaches
                 # `nativephp_call()`, which is a no-op off a handset — so the

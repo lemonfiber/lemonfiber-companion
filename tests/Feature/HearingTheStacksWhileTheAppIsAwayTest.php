@@ -178,22 +178,29 @@ it('listens for at most ten seconds of reads', function (): void {
     expect(HearingWhileAway::AT_MOST_READS * HearingWhileAway::EACH_READ_WAITS_MS)->toBe(10_000);
 });
 
-/** Run the command a wake runs, and answer its exit code. */
-function theCommandAWakeRuns(): int
+/**
+ * Run the command a wake runs with these options, and answer its exit code.
+ *
+ * @param array<array-key, mixed> $options
+ */
+function theCommandAWakeRuns(array $options): int
 {
-    return Artisan::call(Wakes::COMMAND);
+    return Artisan::call(Wakes::COMMAND, $options);
 }
 
-it('is what the command a wake runs does', function (): void {
+it('is what the command a wake runs does where the wake names no stack', function (array $options): void {
     $phone = AWakeOnThePhone::holding(AStackThatSpeaksUp::holdingOpen(itIsHealthy()), Instant::atEpochSeconds(WOKEN_AT), theBoathouse())
         ->signedInTo(theBoathouse(), Whose::theOperator());
 
     app()->instance(HearingWhileAway::class, $phone->hearing());
 
-    expect(theCommandAWakeRuns())->toBe(0)
+    expect(theCommandAWakeRuns($options))->toBe(0)
         ->and($phone->hearing->asked())->toBe(1)
         ->and($phone->hearing->lettingsGo())->toBe(1);
-});
+})->with([
+    'with no stack option' => [[]],
+    'with an empty one' => [['--stack' => '']],
+]);
 
 /** What the composition root makes for a wake. */
 function whatTheContainerMakesForAWake(): HearingWhileAway

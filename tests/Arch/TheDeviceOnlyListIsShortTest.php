@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use Tests\Support\OurCode;
+use Tests\Support\Tree;
+
 // Every file excluded from coverage is one a suite genuinely cannot reach.
 //
 // `AGENTS.md` says the list is "listed by name in phpunit.xml with its reason,
@@ -204,57 +207,147 @@ it('stays short, because the list is the exception and not a budget', function (
 });
 
 /**
- * What `sonar-project.properties` says it does not measure coverage for.
+ * What one key of `sonar-project.properties` names, split at its commas.
  *
  * Read as text rather than parsed, because a properties file has no parser
  * here and the one line this needs is unambiguous. Absent is an empty list
- * rather than a failure — the assertion below is what says absent is wrong,
- * and it can then say so in its own words instead of through a missing file.
+ * rather than a failure, so the assertion reading it says what is wrong in its
+ * own words.
  *
  * @return list<string>
  */
-function whatSonarDoesNotMeasure(): array
+function whatSonarNames(string $key): array
 {
-    $path = sprintf('%s/sonar-project.properties', theRepositoryRoot());
-    $said = file_get_contents($path);
+    $said = file_get_contents(sprintf('%s/sonar-project.properties', theRepositoryRoot()));
 
     expect($said)->not->toBeFalse('sonar-project.properties could not be read, so nothing below was read');
 
-    if (! is_string($said) || preg_match('/^sonar\.coverage\.exclusions=(.*)$/m', $said, $matched) !== 1) {
+    if (! is_string($said) || preg_match(sprintf('/^%s=(.*)$/m', preg_quote($key, '/')), $said, $matched) !== 1) {
         return [];
     }
 
     return array_values(array_filter(array_map(trim(...), explode(',', $matched[1])), static fn(string $named): bool => $named !== ''));
 }
 
-it('excludes the same files from the report and from the gate that reads it', function (): void {
-    // Two files decide this and they are read by different tools. `phpunit.xml`
-    // says what the coverage report leaves out; SonarCloud reads that report
-    // and, unless told, treats a file missing from it as new code with no
-    // coverage. So a file this repository has already decided a suite cannot
-    // reach fails the quality gate the moment anybody edits it — a refusal for
-    // the one reason already argued and accepted, in a place that cannot see
-    // the argument.
-    //
-    // That is not hypothetical: it is what happened the first time the excluded
-    // file was touched, and the pull request was refused at 66.7% coverage on
-    // new code with every local gate green.
-    //
-    // Held to each other rather than kept in step by hand. Two lists that must
-    // agree and nothing comparing them is one list and a copy, and the copy is
-    // the one nobody updates.
-    $inTheReport = array_map(
-        static fn(array $entry): string => $entry['path'],
-        exclusionsIn(theExclusions()),
-    );
+/** Whether a path matches a Sonar wildcard pattern: `**` any number of directories, `*` and `?` within one. */
+function matchesTheSonarPattern(string $path, string $pattern): bool
+{
+    $regex = strtr(preg_quote($pattern, '#'), [
+        '\*\*/' => '(?:[^/]+/)*',
+        '/\*\*' => '(?:/[^/]+)*',
+        '\*' => '[^/]*',
+        '\?' => '[^/]',
+    ]);
 
-    expect(whatSonarDoesNotMeasure())->toBe($inTheReport, implode(PHP_EOL, [
-        'phpunit.xml and sonar-project.properties disagree about which files are',
-        'left out of coverage.',
-        '',
-        'A file in phpunit.xml and not in sonar.coverage.exclusions is one the',
-        'quality gate will refuse a pull request over. One in sonar and not in',
-        'phpunit is a file being measured and forgiven at once, which is the',
-        'exclusion nobody argued for.',
-    ]));
+    return preg_match(sprintf('#^%s$#', $regex), $path) === 1;
+}
+
+/**
+ * Whether a path matches any of these Sonar wildcard patterns.
+ *
+ * @param list<string> $patterns
+ */
+function matchesASonarPattern(string $path, array $patterns): bool
+{
+    return array_any($patterns, fn(string $pattern): bool => matchesTheSonarPattern($path, $pattern));
+}
+
+/**
+ * Each file the coverage gate and the coverage report disagree about, and which way.
+ *
+ * A file phpunit measures is one under a `<source>` directory and not named in
+ * its `<exclude>`; every other file Sonar reads is one phpunit does not measure,
+ * and those, and only those, are what Sonar is to forgive.
+ *
+ * @param list<string> $read     the PHP files Sonar reads, from the repository root
+ * @param list<string> $measured phpunit's `<source>` directories
+ * @param list<string> $excluded phpunit's `<exclude>` files
+ * @param list<string> $forgiven `sonar.coverage.exclusions`
+ *
+ * @return list<string>
+ */
+function whereTheGateAndTheReportDisagree(array $read, array $measured, array $excluded, array $forgiven): array
+{
+    $under = array_map(static fn(string $directory): string => sprintf('%s/**', $directory), $measured);
+    $disagree = [];
+
+    foreach ($read as $file) {
+        $isMeasured = matchesASonarPattern($file, $under) && ! in_array($file, $excluded, strict: true);
+
+        if ($isMeasured === matchesASonarPattern($file, $forgiven)) {
+            $disagree[] = sprintf($isMeasured ? '%s is measured and forgiven at once' : '%s is not measured and Sonar asks for its coverage', $file);
+        }
+    }
+
+    return $disagree;
+}
+
+/**
+ * Every PHP file Sonar reads as source, from the repository root.
+ *
+ * @return list<string>
+ */
+function thePhpSonarReads(): array
+{
+    $skipped = whatSonarNames('sonar.exclusions');
+    $read = [];
+
+    foreach (whatSonarNames('sonar.sources') as $tree) {
+        foreach (Tree::filesUnder(Tree::at($tree), '.php') as $file) {
+            $relative = substr($file, strlen(Tree::root()) + 1);
+
+            if (! matchesASonarPattern($relative, $skipped)) {
+                $read[] = $relative;
+            }
+        }
+    }
+
+    sort($read);
+
+    return $read;
+}
+
+it('forgives in the gate exactly what the report does not measure', function (): void {
+    // SonarCloud reads the report phpunit writes, and treats a file missing
+    // from it as code nobody covered. So the files it forgives are derived from
+    // phpunit.xml rather than chosen: every file Sonar reads that phpunit does
+    // not measure, and none it does.
+    $read = thePhpSonarReads();
+    $excluded = array_map(static fn(array $entry): string => $entry['path'], exclusionsIn(theExclusions()));
+
+    expect($read)->not->toBe([], 'Sonar reads no PHP file, so nothing below was compared.');
+
+    expect(whereTheGateAndTheReportDisagree($read, OurCode::sourceTrees(), $excluded, whatSonarNames('sonar.coverage.exclusions')))
+        ->toBe([], implode(PHP_EOL, [
+            'phpunit.xml and sonar.coverage.exclusions disagree.',
+            '',
+            'A file phpunit does not measure and Sonar asks about is one the quality',
+            'gate refuses a pull request over. One phpunit measures and Sonar forgives',
+            'is coverage nobody is held to.',
+        ]));
+
+    // Each file phpunit excludes is named one at a time in Sonar too, so the
+    // reason beside it in phpunit.xml is the reason for both.
+    expect(array_values(array_intersect($excluded, whatSonarNames('sonar.coverage.exclusions'))))->toBe($excluded);
+});
+
+it('finds a file forgiven while measured, and one asked about while not', function (): void {
+    $read = ['app-modules/a/src/Measured.php', 'app-modules/a/database/Unmeasured.php', 'bootstrap/Composition/Device.php', 'lang/en/words.php'];
+    $measured = ['app-modules/*/src', 'bootstrap/Composition'];
+    $excluded = ['bootstrap/Composition/Device.php'];
+
+    expect(whereTheGateAndTheReportDisagree($read, $measured, $excluded, ['app-modules/*/database/**', 'lang/**', 'bootstrap/Composition/Device.php']))
+        ->toBe([])
+        ->and(whereTheGateAndTheReportDisagree($read, $measured, $excluded, ['app-modules/**', 'lang/**', 'bootstrap/Composition/Device.php']))
+        ->toBe(['app-modules/a/src/Measured.php is measured and forgiven at once'])
+        ->and(whereTheGateAndTheReportDisagree($read, $measured, $excluded, ['app-modules/*/database/**']))
+        ->toBe([
+            'bootstrap/Composition/Device.php is not measured and Sonar asks for its coverage',
+            'lang/en/words.php is not measured and Sonar asks for its coverage',
+        ]);
+
+    expect(matchesTheSonarPattern('app-modules/health/database/migrations/x.php', 'app-modules/*/database/**'))->toBeTrue()
+        ->and(matchesTheSonarPattern('app-modules/health/src/database/x.php', 'app-modules/*/database/**'))->toBeFalse()
+        ->and(matchesTheSonarPattern('lang/en/stacks/a.php', '**/stacks/*.php'))->toBeTrue()
+        ->and(matchesTheSonarPattern('lang/en/a.php', 'lang/*.php'))->toBeFalse();
 });
