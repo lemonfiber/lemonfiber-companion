@@ -43,7 +43,7 @@ it('draws a raised 2:3 tile with its year and kind above its title, and nothing 
         ->and(data_get($tile, 'style.border_color'))->toBe(ThemeToken::Line->in(WhoseTheme::Member))
         ->and(data_get($tile, 'children.0.props.font_name'))->toBe('DMMono-Medium')
         ->and(data_get($tile, 'children.0.props.color'))->toBe(ThemeToken::Muted->in(WhoseTheme::Member))
-        ->and(data_get($tile, 'children.0.props.max_lines'))->toBe(1)
+        ->and(data_get($tile, 'children.0.props.max_lines'))->toBeNull()
         ->and(data_get($tile, 'children.1.props.font_name'))->toBe('GolosText-ExtraBold')
         ->and(data_get($tile, 'children.1.props.color'))->toBe(ThemeToken::Text->in(WhoseTheme::Member));
 });

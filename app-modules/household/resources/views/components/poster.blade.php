@@ -16,7 +16,7 @@
      a picture that is let go of leaves the lettered poster showing. --}}
 <native:stack class="w-full aspect-[2/3]">
 <native:column class="w-full h-full justify-between gap-2 rounded border border-theme-line bg-theme-raised p-3">
-    <native:text class="text-[12] font-medium text-theme-muted" font="DMMono-Medium" :fixed-size="true" :max-lines="1">{{ $above }}</native:text>
+    <native:text class="text-[12] font-medium text-theme-muted" font="DMMono-Medium" :fixed-size="true">{{ $above }}</native:text>
     @if ($poster->lettered === HowAPosterIsLettered::Large)
     <native:text class="text-[27] font-extrabold text-theme-text" font="GolosText-ExtraBold" :fixed-size="true" :max-lines="$lines">{{ $titled }}</native:text>
     @elseif ($poster->lettered === HowAPosterIsLettered::Middle)

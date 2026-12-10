@@ -85,7 +85,7 @@ final readonly class HowTheirOwnTitlesRead
 
     /**
      * One request, as the poster it is drawn as: where it stands, in their
-     * words, above its name.
+     * words, above its name, opening the screen that reads it whole.
      *
      * Folded rather than read, so the unnamed arm is one the type insists
      * on: it says what the Requests tab says of a request whose standing
@@ -110,6 +110,8 @@ final readonly class HowTheirOwnTitlesRead
             notYet: static fn(KindOfRequest $notYet): WhatOnePosterSays => WhatOnePosterSays::ofARequestNotYetNamed(HowWhatAMemberAskedForReads::notYetNamed($notYet), $standing),
         );
 
-        return $keptElsewhere ? $poster->opening($house->asked($wanted->id()))->pictured($coverOf($wanted->id())) : $poster;
+        $opening = $poster->opening($house->asked($wanted->id()));
+
+        return $keptElsewhere ? $opening->pictured($coverOf($wanted->id())) : $opening;
     }
 }
