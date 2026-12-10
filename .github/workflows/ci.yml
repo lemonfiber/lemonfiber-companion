@@ -319,35 +319,6 @@ jobs:
   # make — each rule, in both languages — and that every Swift file compiles
   # for iOS, and that is what these run.
 
-  # Every Swift file the bridge ships, compiled for iOS against the NativePHP
-  # sources installed beside it. `swift` builds only the files that need no
-  # iOS runtime; the rest meet a compiler here, or else first in the app build.
-  # The bridge's Kotlin is not compiled by this job: see
-  # `scripts/typecheck_native.sh`.
-  typecheck:
-    name: the bridge compiles for iOS
-    needs: scope
-    if: ${{ !cancelled() && (needs.scope.result != 'success' || needs.scope.outputs.typecheck == 'true') }}
-    # The one macOS image both Swift gates run on, so the harness and the
-    # typecheck read the same sources with the same compiler; `swift` names the
-    # same image, and tests/Arch/TheWorkflowsSpellEverythingOutTest holds the two to it.
-    runs-on: macos-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-          coverage: none
-      # The NativePHP sources the bridge is compiled against, as the lock
-      # installs and `scripts/patch_nativephp.php` patches them.
-      - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
-        env:
-          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
-      - run: scripts/typecheck_native.sh
-
   kotlin:
     name: kotlin
     needs: scope
@@ -380,18 +351,26 @@ jobs:
         working-directory: bridge/android
         run: gradle ktlintCheck detekt test koverVerify --console=plain
 
+  # Both Swift gates, on one macOS runner. The Swift package's lint, build and
+  # tests run where `scope` starts `swift`. Where it starts `typecheck`, every
+  # Swift file the bridge ships is compiled for iOS against the NativePHP sources
+  # installed beside it: the package builds only the files that need no iOS
+  # runtime, and the rest meet a compiler here, or else first in the app build.
+  # The bridge's Kotlin is not compiled by this job: see
+  # `scripts/typecheck_native.sh`.
   swift:
     name: swift
     needs: scope
-    if: ${{ !cancelled() && (needs.scope.result != 'success' || needs.scope.outputs.swift == 'true') }}
+    if: ${{ !cancelled() && (needs.scope.result != 'success' || needs.scope.outputs.swift == 'true' || needs.scope.outputs.typecheck == 'true') }}
     runs-on: macos-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: swift-format
+        if: ${{ needs.scope.result != 'success' || needs.scope.outputs.swift == 'true' }}
         working-directory: bridge
         run: swift format lint --strict --recursive --configuration .swift-format resources/ios ios
 
@@ -400,14 +379,31 @@ jobs:
       # because `unsafeFlags` there would make this package unusable as anybody
       # else's dependency.
       - name: build, with warnings blocking
+        if: ${{ needs.scope.result != 'success' || needs.scope.outputs.swift == 'true' }}
         working-directory: bridge
         run: swift build -Xswiftc -warnings-as-errors
 
       # Runs the tests and holds the 100% floor in one step, so a suite that
       # passes while covering less cannot be read as green.
       - name: the decision, in Swift, and the floor
+        if: ${{ needs.scope.result != 'success' || needs.scope.outputs.swift == 'true' }}
         working-directory: bridge
         run: ./ios/coverage.sh
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        if: ${{ needs.scope.result != 'success' || needs.scope.outputs.typecheck == 'true' }}
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          coverage: none
+      # The NativePHP sources the bridge is compiled against, as the lock
+      # installs and `scripts/patch_nativephp.php` patches them.
+      - uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        if: ${{ needs.scope.result != 'success' || needs.scope.outputs.typecheck == 'true' }}
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
+      - name: the bridge compiles for iOS
+        if: ${{ needs.scope.result != 'success' || needs.scope.outputs.typecheck == 'true' }}
+        run: scripts/typecheck_native.sh
 
   # The two halves must decide the same thing. Each rule is tested in its own
   # language on each side, and this is what notices if one file grows a case
@@ -734,11 +730,11 @@ jobs:
   # proved nothing. A bridge gate `scope` did not start had nothing to check.
   proved-tree:
     name: record the proven tree
-    needs: [scope, guards, checks, typecheck, kotlin, swift, agreement, tests, sonar, mutation]
+    needs: [scope, guards, checks, kotlin, swift, agreement, tests, sonar, mutation]
     if: >-
       ${{ !cancelled() && needs.scope.outputs.code == 'true'
       && needs.guards.result == 'success' && needs.checks.result == 'success' && needs.tests.result == 'success'
-      && (needs.scope.outputs.typecheck != 'true' || needs.typecheck.result == 'success')
+      && (needs.scope.outputs.typecheck != 'true' || needs.swift.result == 'success')
       && (needs.scope.outputs.kotlin != 'true' || needs.kotlin.result == 'success')
       && (needs.scope.outputs.swift != 'true' || needs.swift.result == 'success')
       && (needs.scope.outputs.agreement != 'true' || needs.agreement.result == 'success')
