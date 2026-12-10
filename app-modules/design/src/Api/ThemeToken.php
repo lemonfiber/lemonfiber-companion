@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Design\Api;
 
+use function array_all;
 use function array_filter;
 use function array_values;
 use function mb_strlen;
@@ -202,15 +203,10 @@ enum ThemeToken: string
     {
         $readOn = $this->readOn();
 
-        foreach (WhoseTheme::cases() as $theme) {
-            foreach ($readOn as $ground) {
-                if ($this->contrastWith($ground, $theme) < self::READABLE) {
-                    return false;
-                }
-            }
-        }
-
-        return $readOn !== [];
+        return $readOn !== [] && array_all(
+            WhoseTheme::cases(),
+            fn(WhoseTheme $theme): bool => array_all($readOn, fn(self $ground): bool => $this->contrastWith($ground, $theme) >= self::READABLE),
+        );
     }
 
     /**
