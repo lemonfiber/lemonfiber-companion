@@ -27,7 +27,7 @@ use Modules\Kernel\Api\WhoSetIt;
 use Modules\Operator\Internal\Presenters\HowTheLinksRead;
 use Modules\Operator\Internal\ViewModels\AClaimantAsShown;
 
-it('names a contest\'s candidates in the contest\'s order, and draws no origin for one the stack gave none', function (): void {
+it('names a contest\'s candidates in the contest\'s order, and one the stack gave no origin for as of unknown origin', function (): void {
     $contest = TheLinks::of(WhatNothingFills::none(), ALink::from(ServiceId::called('seerr'), HowItReaches::asked(
         Capability::called('media-server'),
         Services::none(),
@@ -42,7 +42,12 @@ it('names a contest\'s candidates in the contest\'s order, and draws no origin f
     expect($shown->isContested)->toBeTrue()
         ->and($shown->settledSaid)->toBe('stacks.wiring.fills.contested')
         ->and(array_map(static fn(AClaimantAsShown $claimant): string => $claimant->name, $shown->claimants))->toBe(['plex', 'emby', 'jellyfin'])
-        ->and(array_map(static fn(AClaimantAsShown $claimant): ?WhoSetIt => $claimant->from?->came, $shown->claimants))->toBe([WhoSetIt::Plugin, null, WhoSetIt::Bundled]);
+        ->and(array_map(static fn(AClaimantAsShown $claimant): WhoSetIt => $claimant->from->came, $shown->claimants))->toBe([WhoSetIt::Plugin, WhoSetIt::Unknown, WhoSetIt::Bundled])
+        ->and(array_map(static fn(AClaimantAsShown $claimant): string => $claimant->said, $shown->claimants))->toBe([
+            WhoSetIt::Plugin->ofAService(),
+            'stacks.outbound.theirs.origin.unsaid',
+            WhoSetIt::Bundled->ofAService(),
+        ]);
 });
 
 it('heads a link kept to a named service with the service it runs from, and no capability', function (): void {

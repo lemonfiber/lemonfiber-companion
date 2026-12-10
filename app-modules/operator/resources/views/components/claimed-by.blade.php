@@ -5,9 +5,7 @@
         <x-design::note>{{ __('stacks.wiring.fills.claimed_by') }}</x-design::note>
     @endif
     <x-design::body>{{ $claimant->name }}</x-design::body>
-    @if ($claimant->from !== null)
-        <x-operator::came-from :from="$claimant->from" :said="$claimant->from->came->ofAService()" />
-    @endif
+    <x-operator::came-from :from="$claimant->from" :said="$claimant->said" />
 @empty
     {{-- Nothing claims it, which the line above already says: an unfilled ask
          answers *nothing answers this*, and a link kept by name has no
