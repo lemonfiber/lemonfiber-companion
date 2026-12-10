@@ -183,6 +183,7 @@
             @endforelse
 
             @if ($this->adopting === WhereAdoptingStands::Rehearsed)
+                <x-design::note>{{ __('health.disturbance_not_said') }}</x-design::note>
                 <x-operator::offered-action :label="__('stacks.wiring.adopt')" tap="adopt()" :offer="$this->offered(WhatToDoAboutWiring::Adopt)" />
             @endif
         @endif
@@ -192,6 +193,7 @@
                  by hand, so it is offered as it is: the screen's one way
                  forward. --}}
             <x-design::note>{{ __('stacks.wiring.what_a_run_does') }}</x-design::note>
+            <x-design::note>{{ __('health.disturbance_not_said') }}</x-design::note>
             <x-operator::offered-action :label="__('stacks.wiring.wire')" tap="wire()" :offer="$this->offered(WhatToDoAboutWiring::Wire)" />
             <x-design::note>{{ __('stacks.wiring.what_adopting_does') }}</x-design::note>
             <x-operator::offered-action :label="__('stacks.wiring.rehearse_adopting')" tap="rehearseAdopting()" tone="tonal" :offer="$this->offered(WhatToDoAboutWiring::Adopt)" />

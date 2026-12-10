@@ -6,6 +6,7 @@
 @if ($this->toRun !== null)
     <x-design::title>{{ __('scheduled.now.about_to', ['service' => $this->runNamed]) }}</x-design::title>
     <x-design::body>{{ __('scheduled.now.whatever_is_due') }}</x-design::body>
+    <x-design::note>{{ __('health.disturbance_not_said') }}</x-design::note>
     <x-operator::offered-action :label="__('scheduled.now.run')" tap="runItNow()" :offer="$this->offered(RunningItNow::Run)" />
     <x-design::action :label="__('scheduled.now.leave_it')" tap="leaveTheRun()" tone="tonal" />
 @else

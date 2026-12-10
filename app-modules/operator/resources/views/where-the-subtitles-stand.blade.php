@@ -93,6 +93,9 @@
         @endforelse
     </x-design::section>
 
+    @if ($this->answer()->missing !== [] && ! $this->howTheWorkGoes()->stands->isWorking())
+        <x-design::note>{{ __('subtitles.now.fetching_has_no_bound') }}</x-design::note>
+    @endif
     <x-design::section :label="__('subtitles.missing')">
         @forelse ($this->answer()->missing as $missing)
             <x-design::row :headline="__($missing->item->said, ['id' => $missing->item->id, 'season' => $missing->item->season, 'episode' => $missing->item->episode])" :supporting="__('subtitles.misses', ['languages' => implode(', ', $missing->languages)])" />
@@ -108,6 +111,7 @@
         @if ($this->answer()->missing !== [])
             <x-operator::offered-action :label="__('subtitles.now.fetch_all')" tap="fetchEveryMissing()" :offer="$this->offered(FetchingSubtitles::Fetch)" />
         @endif
+        <x-design::note>{{ __('subtitles.now.the_proof_is_one_fetch') }}</x-design::note>
         <x-operator::offered-action :label="__('subtitles.now.prove')" tap="prove()" tone="tonal" :offer="$this->offered(FetchingSubtitles::Prove)" />
     @endunless
     <x-design::action :label="__('health.ask_again')" tap="askAgain()" tone="tonal" />

@@ -615,3 +615,11 @@ it('says a yes no job is followed for did nothing, and asks for no preview', fun
     expect($screen->answer()->stands->hasEnded())->toBeTrue()
         ->and($screen->followed)->toBe([]);
 });
+
+it('says beside the yes that the stack gives no bound for what putting it back disturbs, and says it nowhere else', function (): void {
+    $offered = WhatTheDeviceWouldDraw::by(thePuttingItAllBackScreen(aStackPreviewingTheReset()))->said();
+    $nothingToAgree = WhatTheDeviceWouldDraw::by(thePuttingItAllBackScreen(AStackThatResets::previewing(HowTheResetIsGoing::done(aPreviewRevertingNothing()), HowTheResetIsGoing::stillRunning())))->said();
+
+    expect($offered)->toContain(__('health.disturbance_not_said'))
+        ->and($nothingToAgree)->not->toContain(__('health.disturbance_not_said'));
+});

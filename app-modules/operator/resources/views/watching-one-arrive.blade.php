@@ -175,6 +175,9 @@
             />
             <x-design::note>{{ __('health.walkthrough.blank_picks') }}</x-design::note>
         </x-design::card>
+        {{-- A walk fetches, so it is said as a fetch is: open-ended. --}}
+        <x-design::note>{{ __('health.fetch_may_take_long') }}</x-design::note>
+        <x-design::note>{{ __('health.fetch_unbounded') }}</x-design::note>
         <x-operator::offered-action :label="__('health.walkthrough.walk')" tap="walk()" :offer="$this->offered(WhatToWalk::called($this->looking))" />
     @endunless
 

@@ -57,6 +57,8 @@ return [
         'fetch_one' => 'Fetch now',
         'fetch_for' => 'Fetch subtitles for :item now',
         'prove' => 'Run the proof',
+        'fetching_has_no_bound' => 'Fetching asks the subtitle providers. The stack does not say beforehand what that disturbs or for how long, so nothing is guessed here.',
+        'the_proof_is_one_fetch' => 'The proof fetches one subtitle, which the stack picks, and nothing more.',
         'running' => [
             'subtitles-fetch' => 'Fetching subtitles',
             'subtitles-prove' => 'Running the proof',

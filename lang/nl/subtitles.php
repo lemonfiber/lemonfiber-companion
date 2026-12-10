@@ -57,6 +57,8 @@ return [
         'fetch_one' => 'Nu ophalen',
         'fetch_for' => 'Ondertitels voor :item nu ophalen',
         'prove' => 'Bewijs draaien',
+        'fetching_has_no_bound' => 'Ophalen vraagt het de ondertitelbronnen. Wat dat verstoort of hoe lang, zegt de stack vooraf niet, dus hier wordt niets geschat.',
+        'the_proof_is_one_fetch' => 'Het bewijs haalt één ondertitel op, die de stack kiest, en verder niets.',
         'running' => [
             'subtitles-fetch' => 'Ondertitels ophalen',
             'subtitles-prove' => 'Bewijs draait',

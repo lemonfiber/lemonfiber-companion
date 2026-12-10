@@ -378,6 +378,86 @@ const VERBS_THE_APP_ASKS_FOR = [
     'watch' => 'guards the data location for the forms named, while the screen that started it asks',
 ];
 
+/** A verb that takes nothing away from what runs. */
+const A_VERB_DISTURBS_NOTHING = 'nothing';
+
+/** A verb whose screen names, before the yes, the bound of what it takes away. */
+const A_VERB_DISTURBS_BOUNDED = 'bounded';
+
+/** A verb whose screen says, before the yes, that no bound is given and none is guessed. */
+const A_VERB_DISTURBS_OPEN_ENDED = 'open-ended';
+
+/**
+ * Every verb this application asks for, with what it disturbs, what bounds it,
+ * and the screen test that shows the operator or member says so before acting.
+ *
+ * @var array<string, array{string, string, string}>
+ */
+const WHAT_EACH_VERB_DISTURBS = [
+    'config-set' => [A_VERB_DISTURBS_BOUNDED, 'the services the staged change stops or interrupts, in the stack\'s words', 'tests/Feature/SeeingWhatAStackIsSetToTest.php::draws what a staged change would disturb before the yes, each in the stack\'s words'],
+    'reset' => [A_VERB_DISTURBS_OPEN_ENDED, 'the stack says nothing beforehand of what putting it back disturbs', 'tests/Feature/PuttingTheConfigurationBackTest.php::says beside the yes that the stack gives no bound for what putting it back disturbs, and says it nowhere else'],
+    'up' => [A_VERB_DISTURBS_NOTHING, 'a start takes nothing away, so it is a tap', 'tests/Feature/DecidingWhatToDoWithOneThingTest.php::a start is not asked about, because it disturbs nothing'],
+    'pull' => [A_VERB_DISTURBS_OPEN_ENDED, 'a fetch may take long and use the line, with no length unless the stack reports one', 'tests/Feature/DecidingWhatToDoWithOneThingTest.php::draws the fetch\'s warning where a length would stand, and no length'],
+    'down' => [A_VERB_DISTURBS_BOUNDED, 'the length the stack reports, or until the downloads named finish', 'tests/Feature/DecidingWhatToDoWithOneThingTest.php::the confirmation says how long the verb takes it away for'],
+    'restart' => [A_VERB_DISTURBS_BOUNDED, 'the length the stack reports for a restart, its own figure', 'tests/Feature/DecidingWhatToDoWithOneThingTest.php::a stop and a restart are not held to the same clock'],
+    'grant' => [A_VERB_DISTURBS_NOTHING, 'a grant for this device to play; nothing on the machine changes', 'tests/Feature/PlayingATitleTest.php::hands the player the location and door the core states, the grant it answered, from the start, under the title\'s name'],
+    'watched' => [A_VERB_DISTURBS_NOTHING, 'the member\'s own place in a title; nothing on the machine changes', 'tests/Feature/KeepingTheMembersPlaceTest.php::tells the core where the member is while it plays and when it pauses'],
+    'tune' => [A_VERB_DISTURBS_BOUNDED, 'one channel\'s stream, closed when it stops playing', 'tests/Feature/WatchingLiveTvTest.php::tells the core a channel closed on the player stopped, and says nothing'],
+    'household-approve' => [A_VERB_DISTURBS_BOUNDED, 'the size of what it fetches, measured or labelled an estimate', 'tests/Feature/SeeingWhatTheHouseholdAskedForTest.php::an estimate is labelled as one, and a measurement is not'],
+    'household-decline' => [A_VERB_DISTURBS_NOTHING, 'a sentence to the member; nothing on the machine changes', 'tests/Feature/SeeingWhatTheHouseholdAskedForTest.php::turning one down asks for the sentence before it sends anything'],
+    'update' => [A_VERB_DISTURBS_BOUNDED, 'the services named stop and start again', 'tests/Feature/SeeingHowCurrentAStackIsTest.php::asks before it takes one, and names what it would change'],
+    'invite' => [A_VERB_DISTURBS_NOTHING, 'an account and what it grants; nothing running changes', 'tests/Feature/AskingSomebodyInTest.php::says what the invitation would grant, and when it lapses, before anything is sent'],
+    'reissue' => [A_VERB_DISTURBS_BOUNDED, 'one member\'s password, named', 'tests/Feature/AskingSomebodyInTest.php::takes a password off only once asked twice, for somebody listed, naming them and nothing else'],
+    'household-handoff' => [A_VERB_DISTURBS_NOTHING, 'a code shown for one member; nothing on the machine changes', 'tests/Feature/ConnectingADeviceTest.php::asks nothing on open, and offers to show the code for the member it names'],
+    'companion-pair' => [A_VERB_DISTURBS_NOTHING, 'a pairing code that admits nobody; nothing on the machine changes', 'tests/Feature/PairingAPhoneTest.php::asks nothing on open, and offers to make a code'],
+    'remove' => [A_VERB_DISTURBS_BOUNDED, 'one member, and the requests named that go with them', 'tests/Feature/TakingSomebodyOutTest.php::draws what taking them out would cost, said to be only that, and offers the yes beneath it'],
+    'quality-set' => [A_VERB_DISTURBS_NOTHING, 'a preset recorded; one the machine would transcode is held and said', 'tests/Feature/ChoosingHowGoodItShouldBeTest.php::shows a held choice with why it was held, and confirming is a tap of its own'],
+    'quality-upgrade' => [A_VERB_DISTURBS_BOUNDED, 'what it fetches again, kind by kind', 'tests/Feature/ChoosingHowGoodItShouldBeTest.php::describes upgrading kind by kind before anything is fetched, and upgrades only on a second tap'],
+    'subtitles-fetch' => [A_VERB_DISTURBS_OPEN_ENDED, 'the providers are asked, and the stack says nothing beforehand of what that disturbs or for how long', 'tests/Feature/SeeingWhereTheSubtitlesStandTest.php::says before any fetch that the stack gives no bound for it, and that the proof is one fetch the stack picks'],
+    'subtitles-prove' => [A_VERB_DISTURBS_BOUNDED, 'one test fetch the stack picks', 'tests/Feature/SeeingWhereTheSubtitlesStandTest.php::says before any fetch that the stack gives no bound for it, and that the proof is one fetch the stack picks'],
+    'quality-sync' => [A_VERB_DISTURBS_BOUNDED, 'every create, removal and score change previewed', 'tests/Feature/SeeingWhatTheAutomationIsDoingTest.php::previews every create, removal and score change, and applies only after that preview'],
+    'backup' => [A_VERB_DISTURBS_BOUNDED, 'the copy named, and that older copies may be removed', 'tests/Feature/TakingACopyTest.php::names the whole stack before anything is taken, and takes nothing until the yes'],
+    'restore' => [A_VERB_DISTURBS_BOUNDED, 'what the rehearsal lists it puts back, overwrites and moves', 'tests/Feature/PuttingACopyBackTest.php::rehearses first, labelled as one, with the scope, what wrote it, what it holds and where the data would go'],
+    'stop-seeding' => [A_VERB_DISTURBS_BOUNDED, 'one download, and nothing else on the machine', 'tests/Feature/StoppingSeedingOneDownloadTest.php::asks what stopping seeding would cost first, and draws all of it as its own act before the yes'],
+    'space' => [A_VERB_DISTURBS_BOUNDED, 'one category, its size and its files', 'tests/Feature/GivingRoomBackTest.php::confirms once, naming the category, its size, how many files it holds and that it cannot be undone'],
+    'downloads-pause' => [A_VERB_DISTURBS_BOUNDED, 'every download client, each listed', 'tests/Feature/PausingTheDownloadsTest.php::rehearses first, and draws what every client is doing and the one it could not reach, before the yes'],
+    'ask' => [A_VERB_DISTURBS_NOTHING, 'a request the core weighs; nothing on the machine changes before it does', 'tests/Feature/SearchingForATitleTest.php::rehearses on its first frame and shows the core\'s sentence on approval and allowance before the member asks'],
+    'device-approve' => [A_VERB_DISTURBS_NOTHING, 'one device of the member\'s may play; nothing on the machine changes', 'tests/Feature/WatchingOnAnotherDeviceTest.php::opens one field for the code over the tab, and closes it without sending anything'],
+    'downloads-resume' => [A_VERB_DISTURBS_BOUNDED, 'every download client, each listed', 'tests/Feature/PausingTheDownloadsTest.php::rehearses a resume as a resume, with the caution a spent cap carries'],
+    'bandwidth' => [A_VERB_DISTURBS_BOUNDED, 'each client\'s limit, and a lift lasting at most four hours', 'tests/Feature/ChangingHowTheLineIsSharedTest.php::rehearses every part as typed, follows the work, and draws it labelled as a rehearsal with each client'],
+    'household-allow' => [A_VERB_DISTURBS_NOTHING, 'what the household may ask for; nothing running changes', 'tests/Feature/ChangingWhatTheHouseholdMayAskTest.php::rehearses for the member chosen, follows the work, and draws the stack\'s words labelled as a rehearsal'],
+    'plugin-prove' => [A_VERB_DISTURBS_BOUNDED, 'what the proof would ask, read first', 'tests/Feature/ProvingAPluginAgainTest.php::reads what the proof would ask and which capability a pass would clear, before the yes'],
+    'plugin-run' => [A_VERB_DISTURBS_BOUNDED, 'every step of the recipe, rehearsed first', 'tests/Feature/RunningAPluginsRecipeTest.php::rehearses the run first, labelled a rehearsal, with every step and each pair it carries off the machine on a switch of its own, all off'],
+    'settings-set' => [A_VERB_DISTURBS_BOUNDED, 'the services named restart', 'tests/Feature/ChangingAPluginsSettingTest.php::rehearses what is typed, follows the work, and draws it labelled as a rehearsal with every service it restarts'],
+    'settings-clear' => [A_VERB_DISTURBS_BOUNDED, 'the services named restart, or none', 'tests/Feature/ChangingAPluginsSettingTest.php::rehearses putting a setting back to its default, and says where that restarts nothing'],
+    'adopt' => [A_VERB_DISTURBS_OPEN_ENDED, 'the stack says nothing beforehand of what adopting disturbs', 'tests/Feature/AdoptingTheEditsTest.php::says beside the adopting yes that the stack gives no bound for what adopting disturbs'],
+    'switch' => [A_VERB_DISTURBS_BOUNDED, 'what would stop, start and keep running', 'tests/Feature/SwitchingTheFormsTest.php::rehearses, follows the work, and draws what would stop, start and keep labelled as a rehearsal'],
+    'forget' => [A_VERB_DISTURBS_NOTHING, 'what this app keeps; the library, the downloads and the running containers are not touched', 'tests/Feature/RemovingEverythingKeptTest.php::says what is not touched and that this app\'s session ends, before anything is asked'],
+    'accept' => [A_VERB_DISTURBS_NOTHING, 'an acceptance recorded, with what the choice costs in the stack\'s words', 'tests/Feature/AcceptingAChoiceTest.php::says what the choice costs in the stack\'s words before anything is sent, and offers accepting it'],
+    'search' => [A_VERB_DISTURBS_BOUNDED, 'what the search spends and covers, in the stack\'s words', 'tests/Feature/SeeingWhereThisGotToTest.php::offers asking the indexers only where the stack says a search would settle the trace, with what it spends and covers first'],
+    'credentials-revoke' => [A_VERB_DISTURBS_BOUNDED, 'the services named restart', 'tests/Feature/EndingAGrantTest.php::reads what ending a grant would do first, labelled as nothing ended yet, with what restarts and what stays'],
+    'internal-certificate-replace' => [A_VERB_DISTURBS_BOUNDED, 'the media server, and who is watching on it now', 'tests/Feature/ReplacingTheInternalCertificateTest.php::reads what replacing it would do first, labelled as nothing replaced yet, in the stack\'s words, with who is watching now'],
+    'diagnose' => [A_VERB_DISTURBS_BOUNDED, 'the bound the stack gives each check, or that it gives none and none is guessed', 'tests/Feature/RunningACheckThatDisturbsTest.php::says what running it disturbs and the bound the stack gives before anything is sent, never as a rehearsal'],
+    'run' => [A_VERB_DISTURBS_OPEN_ENDED, 'the stack says nothing beforehand of what a run disturbs or how long it takes', 'tests/Feature/SeeingWhatRunsOnAScheduleTest.php::says before the yes that the stack gives no bound for what a run disturbs or how long it takes'],
+    'undo' => [A_VERB_DISTURBS_BOUNDED, 'the record\'s rows for the run', 'tests/Feature/PuttingARunBackTest.php::shows what goes with the run from the record\'s own rows, before anything is agreed to'],
+    'uninstall' => [A_VERB_DISTURBS_BOUNDED, 'every line going, and what is kept', 'tests/Feature/TakingItOffThisMachineTest.php::says how much of it was read before anything else, then every line going, what is kept and why, and what goes takes'],
+    'hosting-install' => [A_VERB_DISTURBS_BOUNDED, 'one command, handed to the machine\'s service manager', 'tests/Feature/SeeingWhatKeepsRunningTest.php::says before the yes what handing one command over or back does to the machine, and to that command alone'],
+    'hosting-remove' => [A_VERB_DISTURBS_BOUNDED, 'one command, taken back from the machine\'s service manager', 'tests/Feature/SeeingWhatKeepsRunningTest.php::says before the yes what handing one command over or back does to the machine, and to that command alone'],
+    'plugin-install' => [A_VERB_DISTURBS_BOUNDED, 'the changes the rehearsal lists, or none', 'tests/Feature/WhatExtendsThisStackTest.php::rehearses an install and draws all of it as a rehearsal, every proof not asked'],
+    'plugin-update' => [A_VERB_DISTURBS_BOUNDED, 'the services named stop', 'tests/Feature/WhatExtendsThisStackTest.php::rehearses an update and draws it as a rehearsal: from and to, what stops, what comes off, and the new version'],
+    'plugin-remove' => [A_VERB_DISTURBS_BOUNDED, 'the services named stop, and the capabilities named are left unfilled', 'tests/Feature/WhatExtendsThisStackTest.php::rehearses a removal with what it would leave unfilled, and says one whose record was not written is partial and not removed'],
+    'walkthrough' => [A_VERB_DISTURBS_OPEN_ENDED, 'a walk fetches, which may take long and use the line, with no length said', 'tests/Feature/WatchingOneThingArriveTest.php::says before a walk that it fetches as a fetch does, open-ended, and says it no more while the walk runs'],
+    'support' => [A_VERB_DISTURBS_NOTHING, 'one file written where the description says; nothing leaves the machine', 'tests/Feature/AskingForHelpTest.php::draws the description whole, what it reveals and what is missing among it, and writes nothing'],
+    'migrate-adopt' => [A_VERB_DISTURBS_NOTHING, 'what is already running is left as it is, as the stack says of the mode', 'tests/Feature/MovingInBesideWhatIsHereTest.php::says what it copies first before the yes, and sends the yes only beneath a pending answer'],
+    'migrate-import' => [A_VERB_DISTURBS_NOTHING, 'records carried across; the stack says of each mode whether it disturbs', 'tests/Feature/SeeingWhatIsAlreadyHereTest.php::offers the modes in the stack\'s order, each with what it comes to and whether it disturbs, and chooses only adopting'],
+    'migrate-beside' => [A_VERB_DISTURBS_BOUNDED, 'the services named move to the ports named', 'tests/Feature/SeeingWhatIsAlreadyHereTest.php::names what holds a port in the way, and where a moved service would be reached'],
+    'migrate-replace' => [A_VERB_DISTURBS_BOUNDED, 'what is already running that it would stop, each named', 'tests/Feature/MovingInBesideWhatIsHereTest.php::says what replacing would stop, or what would not stop ahead of what it stopped'],
+    'notify-choose' => [A_VERB_DISTURBS_NOTHING, 'the member\'s own choice of how they are told; nothing on the machine changes', 'tests/Feature/SeeingWhatYouAreOwedTest.php::sends the whole choice when a way is pressed, and draws what the core answered'],
+    'seed' => [A_VERB_DISTURBS_OPEN_ENDED, 'the stack says nothing beforehand of what a run disturbs', 'tests/Feature/WiringTheServicesTest.php::says beside the run it offers that the stack gives no bound for what a run disturbs, and says it no more while one runs'],
+    'wiring-fill' => [A_VERB_DISTURBS_BOUNDED, 'what answers the capability now, what would after, and what is left unfilled', 'tests/Feature/ChoosingWhoAnswersTest.php::a tap asks what the choice would come to, writes nothing, and draws all of it before the yes'],
+    'watch' => [A_VERB_DISTURBS_BOUNDED, 'the forms named, only while this screen asks', 'tests/Feature/GuardingWhileYouWatchTest.php::says, before any guard starts, that it lives only while this screen asks and is not hosted, and what one does'],
+];
+
 /**
  * Every action the application builds, by the name the contract gives it.
  *
@@ -689,4 +769,27 @@ it('every action this app asks for has a reason, and every reason an action', fu
         implode(', ', $asked),
         implode(', ', $explained),
     ));
+});
+
+it('says of every verb what it disturbs, and names the screen test that shows it before the act', function (): void {
+    $classes = [A_VERB_DISTURBS_NOTHING, A_VERB_DISTURBS_BOUNDED, A_VERB_DISTURBS_OPEN_ENDED];
+    $unproven = [];
+
+    foreach (WHAT_EACH_VERB_DISTURBS as $verb => [, $bound, $shown]) {
+        [$file, $title] = explode('::', $shown, 2);
+        $source = is_file(Tree::at($file)) ? (string) file_get_contents(Tree::at($file)) : '';
+
+        if (trim($bound) === '' || ! str_contains($source, sprintf("it('%s'", str_replace("'", "\\'", $title)))) {
+            $unproven[] = sprintf('%s: %s', $verb, $shown);
+        }
+    }
+
+    expect(array_keys(WHAT_EACH_VERB_DISTURBS))->toBe(array_keys(VERBS_THE_APP_ASKS_FOR))
+        ->and(array_values(array_diff(array_unique(array_column(WHAT_EACH_VERB_DISTURBS, 0)), $classes)))->toBe([])
+        ->and($unproven)->toBe([], sprintf(
+            "These verbs do not class what they disturb, or name no screen test that exists:\n  %s\n\n"
+            . 'Every verb states before it acts whether what it disturbs is nothing, bounded (naming the bound) '
+            . 'or open-ended, and names the test that shows its screen says so (B2-R16).',
+            implode("\n  ", $unproven),
+        ));
 });
