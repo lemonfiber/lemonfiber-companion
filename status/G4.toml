@@ -7,11 +7,11 @@
 # request that changes whether a requirement is met changes its row.
 
 requirement = [
-  { id = "G4-R1", state = "partial", evidence = ["tests/Feature/EveryObstacleSaysSomethingOfItsOwnTest.php"] },
-  { id = "G4-R2", state = "partial", evidence = ["app-modules/kernel/tests/Api/SeverityTest.php"] },
-  { id = "G4-R3", state = "partial", evidence = ["app-modules/health/tests/Api/Queries/TheCauseBeforeItsSymptomsTest.php"] },
-  { id = "G4-R4", state = "partial", evidence = ["app-modules/kernel/src/Api/WentWrong.php", "app-modules/sdk/src/Api/Reports.php", "app-modules/kernel/tests/Api/FindingTest.php", "app-modules/sdk/tests/Api/ReportsTest.php"] },
-  { id = "G4-R6", state = "partial", evidence = ["app-modules/kernel/tests/Api/ObstacleTest.php"] },
-  { id = "G4-R7", state = "partial", evidence = ["app-modules/operator/src/View/Components/SomebodyToAsk.php", "tests/Feature/SeeingHowAStackIsTest.php::offers somebody to ask once, at the foot of the findings, where any said nothing to try", "tests/Feature/HearingHowAStackIsTest.php::offers somebody to ask under what it counts, where an item said nothing to try"] },
-  { id = "G4-R8", state = "partial", evidence = ["tests/Templates/NothingSecretReachesAScreenTest.php"] },
+  { id = "G4-R1", state = "done", evidence = ["tests/Feature/EveryObstacleSaysSomethingOfItsOwnTest.php", "app-modules/kernel/tests/Api/ObstacleTest.php::gives each one its own sentence and its own advice", "app-modules/kernel/tests/Api/FindingTest.php::a finding carries the code, the meaning and the remedy the core produced"] },
+  { id = "G4-R2", state = "done", evidence = ["app-modules/kernel/tests/Api/SeverityTest.php"] },
+  { id = "G4-R3", state = "done", evidence = ["app-modules/health/tests/Api/Queries/TheCauseBeforeItsSymptomsTest.php", "tests/Feature/SeeingHowAStackIsTest.php::a row names the service it is about, and what explains it"] },
+  { id = "G4-R4", state = "done", evidence = ["app-modules/kernel/src/Api/WentWrong.php", "app-modules/sdk/src/Api/Reports.php", "app-modules/kernel/tests/Api/FindingTest.php", "app-modules/sdk/tests/Api/ReportsTest.php", "tests/Feature/SeeingHowAStackIsTest.php::the detail is on the row, under everything that leads"] },
+  { id = "G4-R6", state = "done", evidence = ["app-modules/kernel/tests/Api/ObstacleTest.php", "app-modules/kernel/tests/Api/ObstacleTest.php::names each one differently in the identifier an operator searches for"] },
+  { id = "G4-R7", state = "done", evidence = ["app-modules/operator/src/View/Components/SomebodyToAsk.php", "tests/Feature/SeeingHowAStackIsTest.php::offers somebody to ask once, at the foot of the findings, where any said nothing to try", "tests/Feature/HearingHowAStackIsTest.php::offers somebody to ask under what it counts, where an item said nothing to try", "tests/Feature/SeeingHowAStackIsTest.php::says so where the machine knows what is wrong and has nothing to suggest"] },
+  { id = "G4-R8", state = "done", evidence = ["tests/Templates/NothingSecretReachesAScreenTest.php"] },
 ]

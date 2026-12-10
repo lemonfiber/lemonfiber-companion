@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Modules\Design\Api\ThemeToken;
 use Modules\Design\View\Tone;
+use Modules\Kernel\Api\HowItStands;
 use Modules\Kernel\Api\Severity;
 
 it('gives every tone a glyph of its own on both platforms', function (): void {
@@ -50,4 +51,17 @@ it('draws a finding the operator must be shown now as broken, and the rest as wa
     'error' => [Severity::Error, Tone::Trouble],
     'warning' => [Severity::Warning, Tone::Attention],
     'advisory' => [Severity::Advisory, Tone::Attention],
+]);
+
+it('draws a stopped stack and failures only advisory as wanting a look, a healthy one as fine, and one nobody can tell as unknown', function (HowItStands $standing, Tone $tone): void {
+    expect(Tone::ofAStanding($standing))->toBe($tone);
+})->with([
+    'healthy' => [HowItStands::Healthy, Tone::Fine],
+    'stopped' => [HowItStands::Stopped, Tone::Attention],
+    'unconfigured' => [HowItStands::Unconfigured, Tone::Attention],
+    'advisory' => [HowItStands::Advisory, Tone::Attention],
+    'degraded' => [HowItStands::Degraded, Tone::Attention],
+    'broken' => [HowItStands::Broken, Tone::Trouble],
+    'critical' => [HowItStands::Critical, Tone::Trouble],
+    'unknown' => [HowItStands::Unknown, Tone::Unknown],
 ]);
