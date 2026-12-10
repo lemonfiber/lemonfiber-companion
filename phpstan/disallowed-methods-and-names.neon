@@ -67,9 +67,6 @@ parameters:
             allowIn:
                 - bootstrap/Composition/*
                 - config/*
-                # routes/console.php is Artisan's own registration file: the
-                # facade there IS the composition, not a reach into one.
-                - routes/*
                 - tests/*
                 - app-modules/*/tests/*
                 - bridge/tests/*
@@ -86,7 +83,6 @@ parameters:
                 - app-modules/*/database/migrations/*
                 - bootstrap/Composition/*
                 - config/*
-                - routes/*
                 - tests/*
                 - app-modules/*/tests/*
                 - bridge/tests/*

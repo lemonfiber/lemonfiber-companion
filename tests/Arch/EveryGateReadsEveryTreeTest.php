@@ -326,10 +326,10 @@ it('every tree the scanner is pointed at is on disk', function (): void {
     // PHP, XML, YAML and neon and missed this one, because a `.properties` file
     // was in nobody's pattern.
     //
-    // Both keys, because the exclusions are as able to name a tree that moved
-    // as the sources are — and an exclusion matching nothing is the quieter
-    // half: it does not fail the scan, it just stops excluding whatever it was
-    // written to exclude.
+    // Every key naming paths, because the exclusions are as able to name a
+    // tree that moved as the sources are — and an exclusion matching nothing is
+    // the quieter half: it does not fail the scan, it just stops excluding
+    // whatever it was written to exclude.
     //
     // What is asked is whether the fixed part of each entry is there, not
     // whether the pattern matches a file. `bootstrap/cache/**` matches nothing
@@ -345,7 +345,7 @@ it('every tree the scanner is pointed at is on disk', function (): void {
 
     $missing = [];
 
-    foreach (['sonar.sources', 'sonar.exclusions'] as $key) {
+    foreach (['sonar.sources', 'sonar.exclusions', 'sonar.coverage.exclusions'] as $key) {
         if (preg_match(sprintf('/^%s=(.*)$/m', preg_quote($key, '/')), (string) $properties, $said) !== 1) {
             continue;
         }
