@@ -221,5 +221,9 @@ return [
         'ask' => 'Ask about ‘:word’',
         'unexplained' => 'This machine has no entry for ‘:word’ either, so it is shown as it came',
         'ask_in_place' => 'Ask about ‘:word’',
+        'on_this_screen' => 'Words on this screen',
+        'on_this_screen_heading' => 'The words on that screen',
+        'on_this_screen_unexplained' => 'This machine has no entry for: :words',
+        'every_word' => 'Every word',
     ],
 ];

@@ -31,6 +31,7 @@ use Modules\Kernel\Api\TheAppsSettings;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\WhatWasFoundOfTheAreasLeftAlone;
 use Modules\Operator\Internal\AwaitsAnOutcome;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowTheSettingsRead;
 use Modules\Operator\Internal\ProposesAChange;
@@ -74,6 +75,7 @@ use function view;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class WhatThisStackIsSetTo extends NativeComponent implements AwaitsAnOutcome
 {
+    use NamesTheWordsItDraws;
     use WritesItsTaps;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;

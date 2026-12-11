@@ -15,6 +15,7 @@ use Modules\Kernel\Api\StackId;
 use Modules\Kernel\Api\StackIsUnidentified;
 use Modules\Kernel\Api\StackName;
 use Modules\Kernel\Api\TheGlossary;
+use Modules\Kernel\Api\TheWordsOnAScreen;
 use Modules\Kernel\Api\WhatElseItIsCalled;
 use Modules\Kernel\Api\Whose;
 use Modules\Operator\Internal\Screens\WhatTheWordsMean;
@@ -396,4 +397,47 @@ it('draws what is typed in the search box', function (): void {
     $screen->looking = 'seed';
 
     expect(WhatTheFieldsHold::on($screen))->toBe(['seed']);
+});
+
+it('lists only the words another screen draws, in its order, with no search, and the way to every word', function (): void {
+    $screen = theWordsScreen(AStackThatExplainsItsWords::with(aFewWords()));
+    $screen->mount(TheWordsOnAScreen::named('sharing', 'pin')->namedInAPath());
+    $drawn = WhatTheDeviceWouldDraw::by($screen)->said();
+
+    expect(array_map(static fn(AWordAsShown $word): string => $word->word, $screen->answer()->words))->toBe(['seeding', 'pin'])
+        ->and($screen->answer()->notExplained)->toBe('')
+        ->and(WhatTheFieldsHold::on($screen))->toBe([])
+        ->and($drawn)->toContain(__('stacks.words.on_this_screen_heading'))
+        ->and($drawn)->toContain(__('stacks.words.every_word'))
+        ->and($drawn)->not->toContain(__('stacks.words.heading'))
+        ->and($drawn)->not->toContain('Everything lemonfiber runs on a machine');
+});
+
+it('names a word another screen draws that the glossary has no entry for, and lists each entry once', function (): void {
+    $screen = theWordsScreen(AStackThatExplainsItsWords::with(aFewWords()));
+    $screen->mount(TheWordsOnAScreen::named('seeding', 'sharing', 'tracker', 'ratio')->namedInAPath());
+
+    expect(array_map(static fn(AWordAsShown $word): string => $word->word, $screen->answer()->words))->toBe(['seeding'])
+        ->and($screen->answer()->notExplained)->toBe('tracker, ratio')
+        ->and(WhatTheDeviceWouldDraw::by($screen)->said())->toContain(__('stacks.words.on_this_screen_unexplained', ['words' => 'tracker, ratio']));
+});
+
+it('opens and closes a word in a screen\'s list, and asks again for the same list', function (): void {
+    $explaining = AStackThatExplainsItsWords::with(aFewWords());
+    $screen = theWordsScreen($explaining);
+    $screen->mount(TheWordsOnAScreen::named('seeding', 'pin')->namedInAPath());
+    $screen->toggle('1');
+
+    expect($screen->answer()->words[1]->isOpen)->toBeTrue();
+
+    $screen->again();
+
+    expect(array_map(static fn(AWordAsShown $word): string => $word->word, $screen->answer()->words))->toBe(['seeding', 'pin']);
+});
+
+it('carries a screen\'s words to this screen as they were drawn', function (): void {
+    $screen = theWordsScreen(AStackThatExplainsItsWords::with(aFewWords()));
+    $words = TheWordsOnAScreen::named('download client', 'down/up ratio');
+
+    expect(NativeRouter::resolve($screen->goes()->about(AStacksScreen::WordAbout, $words)))->toHaveKey('params.about', "download client\ndown/up ratio");
 });

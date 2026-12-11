@@ -182,5 +182,9 @@ return [
         'ask' => 'Vraag naar ‘:word’',
         'unexplained' => 'Ook deze machine heeft geen uitleg bij ‘:word’, dus het staat er zoals het kwam',
         'ask_in_place' => 'Vraag naar ‘:word’',
+        'on_this_screen' => 'Woorden op dit scherm',
+        'on_this_screen_heading' => 'De woorden op dat scherm',
+        'on_this_screen_unexplained' => 'Deze machine heeft geen uitleg bij: :words',
+        'every_word' => 'Elk woord',
     ],
 ];

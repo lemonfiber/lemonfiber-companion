@@ -18,6 +18,7 @@ use Modules\Kernel\Api\TheAppsSettings;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\WhereTheRoomWent;
 use Modules\Operator\Internal\LooksAgainWhileOpen;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowTheRoomReads;
 use Modules\Operator\Internal\ShowsWhatItsWordsMean;
@@ -54,6 +55,7 @@ use function view;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class HowFullThisMachineIs extends NativeComponent
 {
+    use NamesTheWordsItDraws;
     use AsksTheStackAgain;
     use LooksAgainWhileOpen;
     use OffersTheAppsSettings;

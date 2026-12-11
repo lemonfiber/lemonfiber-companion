@@ -25,6 +25,7 @@ use Modules\Kernel\Api\WhichRemoval;
 use Modules\Kernel\Api\WhyTheWorkEnded;
 use Modules\Operator\Internal\AwaitsAnOutcome;
 use Modules\Operator\Internal\FollowsOneJobAtATime;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowTakingItOffReads;
 use Modules\Operator\Internal\ViewModels\TakingItOffTurnedOutToBe;
@@ -64,6 +65,7 @@ use Native\Mobile\Edge\NativeComponent;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class TakingItOffThisMachine extends NativeComponent implements AwaitsAnOutcome
 {
+    use NamesTheWordsItDraws;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;
     use LetsGoOfARefusedSession;

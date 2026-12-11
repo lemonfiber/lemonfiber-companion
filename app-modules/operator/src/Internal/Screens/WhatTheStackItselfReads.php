@@ -23,6 +23,7 @@ use Modules\Kernel\Api\TheServicesSettings;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Operator\Internal\AwaitsAnOutcome;
 use Modules\Operator\Internal\ChangesASetting;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowTheStacksOwnSettingsRead;
 use Modules\Operator\Internal\ViewModels\WhatTheStackItselfReadsShows;
@@ -49,6 +50,7 @@ use function view;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class WhatTheStackItselfReads extends NativeComponent implements AwaitsAnOutcome
 {
+    use NamesTheWordsItDraws;
     use WritesItsTaps;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;

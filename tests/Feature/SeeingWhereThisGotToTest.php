@@ -99,9 +99,9 @@ it('follows what the route names, and says how sure it is before anything else',
 
     expect($tracing->followed())->toBe('Severance')
         ->and($drawn)->toContain(__('health.trace.following', ['item' => 'Severance']))
-        ->and(array_keys($drawn, __(HowSureTheTraceIs::Uncertain->saidOnTheScreen()), strict: true))->toBe([5])
-        ->and(array_keys($drawn, __('health.trace.following', ['item' => 'Severance']), strict: true))->toBe([4])
-        ->and(array_keys($drawn, __('health.trace.furthest', ['stage' => 'downloading']), strict: true))->toBe([6]);
+        ->and(array_keys($drawn, __(HowSureTheTraceIs::Uncertain->saidOnTheScreen()), strict: true))->toBe([6])
+        ->and(array_keys($drawn, __('health.trace.following', ['item' => 'Severance']), strict: true))->toBe([5])
+        ->and(array_keys($drawn, __('health.trace.furthest', ['stage' => 'downloading']), strict: true))->toBe([7]);
 });
 
 it('draws the furthest stage as the stack\'s word with the sentence beside it, and why it stopped', function (): void {

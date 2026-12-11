@@ -1,5 +1,6 @@
+@use('Modules\Operator\Internal\AGlossedWord')
 @use('Modules\Operator\Internal\TheOfferAndItsYes')
-<x-wayfinding::stack-opens :back="$this->hasAWayBack()" :title="$this->stack()->name()->shown()" :stacks="$this->stacksToChooseFrom()" :choosing="$this->choosingAStack" />
+<x-wayfinding::stack-opens :back="$this->hasAWayBack()" :title="$this->stack()->name()->shown()" :stacks="$this->stacksToChooseFrom()" :choosing="$this->choosingAStack" :words="$this->wordsOnThisScreen(AGlossedWord::DownloadClient)" />
 
 @if ($this->answer()->stands->went->cameBack())
 <x-operator::content>

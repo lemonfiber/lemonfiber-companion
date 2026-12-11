@@ -15,6 +15,7 @@ use Modules\Kernel\Api\Supervising;
 use Modules\Kernel\Api\TheAppsSettings;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Operator\Internal\LooksAgainWhileOpen;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowSomethingElseReads;
 use Modules\Operator\Internal\ViewModels\WhatElseTurnedOutToBe;
@@ -54,6 +55,7 @@ use Native\Mobile\Edge\NativeComponent;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class WhatElseIsRunningHere extends NativeComponent
 {
+    use NamesTheWordsItDraws;
     use AsksTheStackAgain;
     use LooksAgainWhileOpen;
     use OffersTheAppsSettings;

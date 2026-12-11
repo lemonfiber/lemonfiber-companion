@@ -46,6 +46,7 @@ use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\WhyTheWorkEnded;
 use Modules\Operator\Internal\AwaitsAnOutcome;
 use Modules\Operator\Internal\ChoosesFromTheCatalogue;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\NamesWhoSignsItsImages;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\PluginActFollowed;
@@ -100,6 +101,7 @@ use UnitEnum;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class WhatExtendsThisStack extends NativeComponent implements AwaitsAnOutcome
 {
+    use NamesTheWordsItDraws;
     use WritesItsTaps;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;

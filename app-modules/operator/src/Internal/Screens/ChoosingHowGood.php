@@ -26,6 +26,7 @@ use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\WhatTheChoiceCameTo;
 use Modules\Kernel\Api\WhatTheUpgradeCameTo;
 use Modules\Operator\Internal\ChoosesFromTheStacksWords;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowAnUpgradeReads;
 use Modules\Operator\Internal\Presenters\HowTheQualityReads;
@@ -64,6 +65,7 @@ use function trim;
 #[ItsContent(WhatItShowsDoes::ChangesOnlyWhenAsked)]
 final class ChoosingHowGood extends NativeComponent
 {
+    use NamesTheWordsItDraws;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;
     use LetsGoOfARefusedSession;

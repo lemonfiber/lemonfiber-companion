@@ -27,6 +27,7 @@ use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\TheAppsSettings;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\Zone;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowAScrollbackReads;
 use Modules\Operator\Internal\ViewModels\WhatTheServiceTurnedOutToSay;
@@ -75,6 +76,7 @@ use function view;
 #[ItsContent(WhatItShowsDoes::ChangesOnlyWhenAsked)]
 final class WhatThisServiceSaid extends NativeComponent
 {
+    use NamesTheWordsItDraws;
     use WritesItsTaps;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;

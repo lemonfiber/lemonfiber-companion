@@ -71,8 +71,8 @@ KOTLIN,
     ],
     'an action in the top bar' => [
         'vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootStackRenderer.kt',
-        'IconButton(onClick = pressed, modifier = Modifier.saidAsAControl(action.props.getString("label", ""), Role.Button, onPress = pressed)) {',
-        'IconButton(onClick = { expanded = true }, modifier = Modifier.saidAsAControl(action.props.getString("label", ""), Role.Button) { expanded = true }) {',
+        'IconButton(onClick = pressed, modifier = Modifier.nuiMinTapTarget().saidAsAControl(action.props.getString("label", ""), Role.Button, onPress = pressed)) {',
+        'IconButton(onClick = { expanded = true }, modifier = Modifier.nuiMinTapTarget().saidAsAControl(action.props.getString("label", ""), Role.Button) { expanded = true }) {',
     ],
     'the back arrow over a tab' => [
         'vendor/nativephp/mobile/resources/androidstudio/app/src/main/java/com/nativephp/mobile/ui/nativerender/NativeRootTabsRenderer.kt',

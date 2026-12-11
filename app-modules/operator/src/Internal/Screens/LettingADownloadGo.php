@@ -21,6 +21,7 @@ use Modules\Kernel\Api\WhatLettingItGoCosts;
 use Modules\Kernel\Api\WhyTheWorkEnded;
 use Modules\Operator\Internal\AwaitsAnOutcome;
 use Modules\Operator\Internal\FollowsAJob;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowLettingItGoReads;
 use Modules\Operator\Internal\TheOfferAndItsYes;
@@ -65,6 +66,7 @@ use UnitEnum;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class LettingADownloadGo extends NativeComponent implements AwaitsAnOutcome
 {
+    use NamesTheWordsItDraws;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;
     use LetsGoOfARefusedSession;

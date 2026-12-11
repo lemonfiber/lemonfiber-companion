@@ -22,6 +22,7 @@ use Modules\Kernel\Api\WhatAStreamSaid;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\WhatTheHouseholdIsPlaying;
 use Modules\Kernel\Api\Whose;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowWhatIsPlayingReads;
 use Modules\Operator\Internal\ViewModels\WhatIsPlayingAsShown;
@@ -47,6 +48,7 @@ use Native\Mobile\Edge\NativeComponent;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class WhatIsPlayingNow extends NativeComponent
 {
+    use NamesTheWordsItDraws;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;
     use LetsGoOfARefusedSession;

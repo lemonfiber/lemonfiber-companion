@@ -20,6 +20,7 @@ use Modules\Kernel\Api\WhatToDoWithTheDownloads;
 use Modules\Kernel\Api\WhyTheWorkEnded;
 use Modules\Operator\Internal\AwaitsAnOutcome;
 use Modules\Operator\Internal\FollowsAJob;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowPausingReads;
 use Modules\Operator\Internal\TheOfferAndItsYes;
@@ -58,6 +59,7 @@ use UnitEnum;
 #[ItsContent(WhatItShowsDoes::ChangesOnItsOwn)]
 final class PausingTheDownloads extends NativeComponent implements AwaitsAnOutcome
 {
+    use NamesTheWordsItDraws;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;
     use LetsGoOfARefusedSession;

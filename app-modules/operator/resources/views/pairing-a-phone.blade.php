@@ -1,7 +1,8 @@
+@use('Modules\Operator\Internal\AGlossedWord')
 @use('Modules\Kernel\Api\WhatToDoAboutPairing')
 @use('Modules\Operator\Internal\ViewModels\WhyThePairingCodeIsNotShown')
 @use('Modules\Stacks\Api\AStacksScreen')
-<x-wayfinding::stack-opens :back="$this->hasAWayBack()" :title="$this->stack()->name()->shown()" :stacks="$this->stacksToChooseFrom()" :choosing="$this->choosingAStack" />
+<x-wayfinding::stack-opens :back="$this->hasAWayBack()" :title="$this->stack()->name()->shown()" :stacks="$this->stacksToChooseFrom()" :choosing="$this->choosingAStack" :words="$this->wordsOnThisScreen(AGlossedWord::Certificate)" />
 
 <x-operator::content>
     <x-design::title>{{ __('stacks.pairing.heading') }}</x-design::title>

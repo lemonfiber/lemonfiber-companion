@@ -28,9 +28,10 @@ use function view;
 final class ScreenOpens extends Component
 {
     /**
-     * @param bool $back whether the bar offers the way back, which a screen with a menu draws beside the menu's control instead
+     * @param bool   $back  whether the bar offers the way back, which a screen with a menu draws beside the menu's control instead
+     * @param string $words where the words this screen draws are explained, or nothing where it draws none
      */
-    public function __construct(public readonly string $title, public readonly bool $back) {}
+    public function __construct(public readonly string $title, public readonly bool $back, public readonly string $words = '') {}
 
     public function render(): View
     {

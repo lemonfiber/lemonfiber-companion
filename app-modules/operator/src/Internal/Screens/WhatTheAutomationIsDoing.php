@@ -22,6 +22,7 @@ use Modules\Kernel\Api\WatchingTheAutomations;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Kernel\Api\WhatWasFoundOfTheQuality;
 use Modules\Operator\Internal\ExplainsAReleasesScore;
+use Modules\Operator\Internal\NamesTheWordsItDraws;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowTheAutomationsRead;
 use Modules\Operator\Internal\Presenters\HowTheSyncReads;
@@ -42,6 +43,7 @@ use Native\Mobile\Edge\NativeComponent;
 #[ItsContent(WhatItShowsDoes::ChangesOnlyWhenAsked)]
 final class WhatTheAutomationIsDoing extends NativeComponent
 {
+    use NamesTheWordsItDraws;
     use WritesItsTaps;
     use AsksTheStackAgain;
     use OffersTheAppsSettings;

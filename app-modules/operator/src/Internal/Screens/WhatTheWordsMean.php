@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Operator\Internal\Screens;
 
+use function count;
+
 use Illuminate\View\View;
 use Modules\Connection\Api\LetsGoOfARefusedSession;
 use Modules\Design\Api\WritesItsTaps;
@@ -19,6 +21,7 @@ use Modules\Kernel\Api\Session;
 use Modules\Kernel\Api\Stack;
 use Modules\Kernel\Api\TheAppsSettings;
 use Modules\Kernel\Api\TheGlossary;
+use Modules\Kernel\Api\TheWordsOnAScreen;
 use Modules\Kernel\Api\WhatItShowsDoes;
 use Modules\Operator\Internal\OffersTheAppsSettings;
 use Modules\Operator\Internal\Presenters\HowTheWordsRead;
@@ -57,6 +60,10 @@ use function view;
  * and is drawn as every other word is; one it has no entry for either is shown
  * as it came, and not offered again.
  *
+ * **A screen's own words are listed apart.** Opened from the bar of a screen
+ * that draws several words the glossary explains, it lists those words alone,
+ * in that screen's order, and names any the glossary has no entry for.
+ *
  * `Concealed` for the reason every stack-facing screen here is.
  */
 #[Lazy]
@@ -83,6 +90,9 @@ final class WhatTheWordsMean extends NativeComponent
     /** The word whose longer gloss is open, by any name it goes by, or empty. By name, so a search does not move it to another word. */
     public string $open = '';
 
+    /** The words one screen draws, as its path named them, where it was opened from that screen's bar. */
+    public string $on = '';
+
     /** What asking the stack for one word came to, where it did not explain it. */
     public ?AWordAskedAbout $asked = null;
 
@@ -106,16 +116,16 @@ final class WhatTheWordsMean extends NativeComponent
             return;
         }
 
+        if (count(TheWordsOnAScreen::fromThePath($about)) > 1) {
+            $this->on = $about;
+
+            return;
+        }
+
         $this->looking = $about;
         $this->open = $about;
     }
 
-    /**
-     * Open or close the longer gloss of the word at a place in the list as drawn.
-     *
-     * A place rather than the word, because a word is the stack's text and a
-     * tap carries it through markup; the word is what is held.
-     */
     public function toggle(string $place): void
     {
         foreach ($this->answer()->words as $index => $word) {
@@ -173,7 +183,7 @@ final class WhatTheWordsMean extends NativeComponent
         $held = $this->held;
 
         if ($held instanceof TheGlossary) {
-            return new HowTheWordsRead()->this($held, LookingFor::text($this->looking), $this->open, $this->asked);
+            return $this->read($held);
         }
 
         return $this->ask();
@@ -191,13 +201,23 @@ final class WhatTheWordsMean extends NativeComponent
     }
 
     /** What the machine said its words mean, or what the operator met instead. */
+    /** The glossary held, as the words one screen draws or as the search narrows it. */
+    private function read(TheGlossary $words): TheWordsTurnedOutToBe
+    {
+        if ($this->on !== '') {
+            return new HowTheWordsRead()->onAScreen($words, TheWordsOnAScreen::fromThePath($this->on), $this->open);
+        }
+
+        return new HowTheWordsRead()->this($words, LookingFor::text($this->looking), $this->open, $this->asked);
+    }
+
     private function asked(Stack $stack, Session $session): TheWordsTurnedOutToBe
     {
         return $this->explaining->glossaryOn($stack, $session)->either(
             found: function (TheGlossary $words): TheWordsTurnedOutToBe {
                 $this->held = $words;
 
-                return new HowTheWordsRead()->this($words, LookingFor::text($this->looking), $this->open);
+                return $this->read($words);
             },
             met: $this->lettingGoIfRefused($stack, new HowTheWordsRead()->met(...)),
         );

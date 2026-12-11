@@ -21,6 +21,7 @@ use Modules\Kernel\Api\StackIsNotConfigured;
 use Modules\Kernel\Api\StackIsUnidentified;
 use Modules\Kernel\Api\StackName;
 use Modules\Kernel\Api\Stream;
+use Modules\Kernel\Api\TheWordsOnAScreen;
 use Modules\Kernel\Api\Whose;
 use Modules\Operator\Internal\Screens\WhatThisServiceSaid;
 use Modules\Operator\Internal\ViewModels\AFoldOfLinesAsShown;
@@ -34,6 +35,7 @@ use Tests\Support\Fakes\AppsSettingsThatOpen;
 use Tests\Support\Fakes\AServiceThatSpoke;
 use Tests\Support\Fakes\AZoneThatIsSet;
 use Tests\Support\Fakes\StacksInMemory;
+use Tests\Support\TheWayToItsWords;
 use Tests\Support\WhatTheDeviceWouldDraw;
 use Tests\Support\WhatTheFieldsHold;
 
@@ -815,3 +817,12 @@ function linesOnTheLogScreen(array $node): array
 
     return $found;
 }
+
+it('carries the way to the words it draws in its bar', function (): void {
+    $screen = theLogScreen(AServiceThatSpoke::saying(aWindowWorthReading()));
+
+    expect(TheWayToItsWords::on($screen))->toBe([[
+        'label' => __('stacks.words.on_this_screen'),
+        'url' => $screen->goes()->about(AStacksScreen::WordAbout, TheWordsOnAScreen::named('certificate')),
+    ]]);
+});
