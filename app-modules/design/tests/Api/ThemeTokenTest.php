@@ -4,47 +4,19 @@ declare(strict_types=1);
 
 namespace Modules\Design\Tests\Api;
 
+use function array_filter;
+use function array_values;
 use function expect;
-use function hexdec;
 use function implode;
 use function it;
-use function max;
-use function min;
 
+use Modules\Design\Api\DrawnAs;
 use Modules\Design\Api\ThemeToken;
 use Modules\Design\Api\WhoseTheme;
 
 use function preg_match;
 use function round;
 use function sprintf;
-use function substr;
-
-// Driven off `cases()` where the rule is general, so a role added later is
-// checked the moment it exists; written out where the rule is the brand's
-// decision itself.
-
-/** One channel of a hex colour, linearised as WCAG 2 defines it. */
-function linearChannel(string $hex, int $offset): float
-{
-    $channel = hexdec(substr($hex, $offset, 2)) / 255;
-
-    return $channel <= 0.03928 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4;
-}
-
-/** The WCAG 2 relative luminance of a `#RRGGBB` colour. */
-function luminance(string $hex): float
-{
-    return 0.2126 * linearChannel($hex, 1) + 0.7152 * linearChannel($hex, 3) + 0.0722 * linearChannel($hex, 5);
-}
-
-/** The WCAG 2 contrast ratio between two `#RRGGBB` colours. */
-function contrast(string $one, string $other): float
-{
-    $lighter = max(luminance($one), luminance($other));
-    $darker = min(luminance($one), luminance($other));
-
-    return ($lighter + 0.05) / ($darker + 0.05);
-}
 
 /**
  * Every pairing this surface sets text in, as foreground => grounds.
@@ -94,10 +66,13 @@ function glyphsOnTheirGrounds(): array
     return $pairs;
 }
 
-it('measures contrast as WCAG does', function (): void {
-    expect(contrast('#000000', '#FFFFFF'))->toBe(21.0)
-        ->and(round(contrast('#767676', '#FFFFFF'), 2))->toBe(4.54)
-        ->and(round(contrast('#777777', '#FFFFFF'), 2))->toBe(4.48);
+it('measures contrast as the brand publishes it', function (): void {
+    expect(round(ThemeToken::Text->contrastWith(ThemeToken::Surface, WhoseTheme::Operator), 2))->toBe(16.92)
+        ->and(round(ThemeToken::Accent->contrastWith(ThemeToken::Surface, WhoseTheme::Member), 2))->toBe(11.52)
+        ->and(round(ThemeToken::Faint->contrastWith(ThemeToken::Raised, WhoseTheme::Operator), 2))->toBe(4.65)
+        ->and(ThemeToken::Surface->contrastWith(ThemeToken::Text, WhoseTheme::Operator))
+        ->toBe(ThemeToken::Text->contrastWith(ThemeToken::Surface, WhoseTheme::Operator))
+        ->and(ThemeToken::Line->contrastWith(ThemeToken::Line, WhoseTheme::Member))->toBe(1.0);
 });
 
 it('answers every role with a hex the parser can paint, in both themes', function (WhoseTheme $theme): void {
@@ -118,9 +93,9 @@ it('sets every text pairing at AA or better, in both themes', function (WhoseThe
     $short = [];
 
     foreach (pairingsSetAsText() as [$text, $ground]) {
-        $ratio = contrast($text->in($theme), $ground->in($theme));
+        $ratio = $text->contrastWith($ground, $theme);
 
-        if ($ratio < 4.5) {
+        if ($ratio < ThemeToken::READABLE) {
             $short[] = sprintf('%s on %s: %.2f', $text->value, $ground->value, $ratio);
         }
     }
@@ -151,13 +126,52 @@ it('sets as text only the roles that are foregrounds', function (): void {
         ->and(ThemeToken::AlarmTint->safeAsText())->toBeFalse();
 });
 
+it('computes the words from what each role is drawn as and what it measures', function (): void {
+    $words = [];
+
+    foreach (ThemeToken::cases() as $role) {
+        if ($role->safeAsText()) {
+            $words[] = $role;
+        }
+    }
+
+    expect($words)->toBe([ThemeToken::OnAccent, ThemeToken::Text, ThemeToken::Muted, ThemeToken::Faint, ThemeToken::OwnAction]);
+});
+
+it('never sets a fill, a ground or a glyph as words, however well it measures', function (): void {
+    expect(ThemeToken::Accent->contrastWith(ThemeToken::Surface, WhoseTheme::Operator))->toBeGreaterThan(ThemeToken::READABLE)
+        ->and(ThemeToken::Accent->drawnAs())->toBe(DrawnAs::Fill)
+        ->and(ThemeToken::Ok->contrastWith(ThemeToken::Raised, WhoseTheme::Operator))->toBeGreaterThan(ThemeToken::READABLE)
+        ->and(ThemeToken::Ok->drawnAs())->toBe(DrawnAs::Glyph)
+        ->and(ThemeToken::Surface->contrastWith(ThemeToken::Accent, WhoseTheme::Operator))->toBeGreaterThan(ThemeToken::READABLE)
+        ->and(ThemeToken::Surface->drawnAs())->toBe(DrawnAs::Ground);
+});
+
+it('reads a foreground on every ground and a role on a fill on that fill alone', function (WhoseTheme $theme): void {
+    expect(ThemeToken::OnAccent->drawnAs())->toBe(DrawnAs::OnAFill)
+        ->and(ThemeToken::OnAccent->contrastWith(ThemeToken::Surface, $theme))->toBeLessThan(ThemeToken::READABLE)
+        ->and(ThemeToken::OnAccent->contrastWith(ThemeToken::Accent, $theme))->toBeGreaterThan(ThemeToken::READABLE)
+        ->and(ThemeToken::OnAccent->safeAsText())->toBeTrue();
+})->with(WhoseTheme::cases());
+
+it('declares what every role is drawn as, and draws every screen on a ground', function (): void {
+    $drawnAs = static fn(DrawnAs $as): array => array_values(array_filter(
+        ThemeToken::cases(),
+        static fn(ThemeToken $role): bool => $role->drawnAs() === $as,
+    ));
+
+    expect($drawnAs(DrawnAs::Ground))->toBe([ThemeToken::Surface, ThemeToken::Raised])
+        ->and($drawnAs(DrawnAs::OnAFill))->toBe([ThemeToken::OnAccent])
+        ->and(array_filter(DrawnAs::cases(), static fn(DrawnAs $as): bool => $drawnAs($as) === []))->toBe([]);
+});
+
 it('draws every severity glyph at 3:1 or better on every ground it sits on, in both themes', function (WhoseTheme $theme): void {
     $short = [];
 
     foreach (glyphsOnTheirGrounds() as [$glyph, $ground]) {
-        $ratio = contrast($glyph->in($theme), $ground->in($theme));
+        $ratio = $glyph->contrastWith($ground, $theme);
 
-        if ($ratio < 3.0) {
+        if ($ratio < ThemeToken::VISIBLE) {
             $short[] = sprintf('%s on %s: %.2f', $glyph->value, $ground->value, $ratio);
         }
     }
