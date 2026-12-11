@@ -235,7 +235,7 @@ return [
         'invite_them' => 'Nodig ze uit',
         'on_their_device' => 'Op hun apparaat',
         'which_app' => 'Welke app',
-        'opens_at_this_server' => 'Een link die :client op deze server opent',
+        'opens_at_this_server' => 'Een link die :client op deze stack opent',
         'signed_in_devices' => 'Aangemelde apparaten',
         'last_seen' => 'Voor het laatst gezien :when',
         'first_given' => 'Code voor het eerst gegeven :when',

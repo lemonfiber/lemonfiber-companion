@@ -199,7 +199,7 @@ it('says above the grid what came of a channel that would not play', function ()
     $screen = theGuideScreen($tuner, aMemberReadingTheGuide(), APlayerOnAHandset::refusing(WhyPlayingDidNotStart::ThereIsNoPlayerHere));
     $screen->tuneTo('c1');
 
-    expect(WhatTheDeviceWouldDraw::by($screen)->said())->toContain('NPO 1: Playing isn\'t possible on this device.');
+    expect(WhatTheDeviceWouldDraw::by($screen)->said())->toContain('NPO 1: Playing isn\'t possible on this phone.');
 });
 
 it('says above the grid how a channel tuned here stopped at its lapse, and nothing for one that closed', function (): void {

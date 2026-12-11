@@ -77,7 +77,7 @@ return [
         'phone_not_woken' => 'This phone is not told.',
     ],
     'your_ask' => [
-        'heading' => 'Your ask',
+        'heading' => 'Your request',
         'not_among' => 'This is not among what you asked for any more.',
         'in_the_music' => "In the house's music. Play it where the house keeps its music.",
         'in_the_books' => "In the house's books. Read it where the house keeps its books.",
@@ -190,7 +190,7 @@ return [
         'ask' => 'Ask for it',
         'ask_named' => 'Ask for :title',
         'to_requests' => 'See your requests',
-        'may_have_gone' => 'Your ask may or may not have reached the house. Asking again will not ask twice, and Requests shows whether it arrived.',
+        'may_have_gone' => 'Your request may or may not have reached the house. Asking again will not ask twice, and Requests shows whether it arrived.',
         'became' => [
             'asked' => 'Asked',
             'waiting' => 'Asked, and waiting for a yes',
@@ -404,10 +404,10 @@ return [
     // a member can do about it.
     'play' => [
         'cannot_be_played' => 'This can\'t be played right now. Let whoever looks after the house know.',
-        'no_player' => 'Playing isn\'t possible on this device.',
+        'no_player' => 'Playing isn\'t possible on this phone.',
         'out_of_reach' => 'The house can\'t be reached from here. Playing works when you\'re at home.',
         'not_the_house' => 'This stopped because something other than the house answered. Let whoever looks after the house know.',
-        'not_on_this_device' => 'This device can\'t play this one.',
+        'not_on_this_device' => 'This phone can\'t play this one.',
         'not_let_in' => 'This stopped because the house wouldn\'t let it play here. Press Play to try again.',
     ],
 
